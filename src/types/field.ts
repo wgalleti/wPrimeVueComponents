@@ -106,6 +106,8 @@ export interface FieldDef {
    *  - 0.5 → metade da linha (independe do nº de colunas)
    *  - inteiro ≥ 1 → ocupa N colunas do grid (limitado ao total de colunas) */
   colSpan?: number | 'full'
+  /** Começa uma linha nova na grade, mesmo que caiba ao lado do anterior. */
+  newRow?: boolean
   defaultValue?: unknown | (() => unknown)
   disabled?: boolean | ((formData: Record<string, unknown>, isEditing: boolean) => boolean)
   disabledOnEdit?: boolean

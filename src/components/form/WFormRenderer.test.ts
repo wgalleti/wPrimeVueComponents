@@ -943,3 +943,24 @@ describe('update:field — escrita automática', () => {
     expect(emitido(w).at(-1)).toEqual(['nome', 'x'])
   })
 })
+
+describe('WFormRenderer — newRow', () => {
+  it('só o campo com `newRow` recebe --w-col-start: 1, dentro de fieldGroup também', () => {
+    const grupo = { id: 'g', title: 'Grupo' }
+    const w = montar(
+      [
+        { field: 'a', label: 'A', colSpan: 0.5 },
+        { field: 'b', label: 'B', colSpan: 0.5, newRow: true },
+        { field: 'c', label: 'C', colSpan: 0.5, fieldGroup: grupo },
+        { field: 'd', label: 'D', colSpan: 0.5, fieldGroup: grupo, newRow: true },
+      ],
+      { a: '', b: '', c: '', d: '' },
+    )
+    const campo = (id: string) =>
+      w.find(`[id$="-${id}"]`).element.closest('[style*="--w-col-span"]') as HTMLElement
+    expect(campo('a').style.getPropertyValue('--w-col-start')).toBe('')
+    expect(campo('b').style.getPropertyValue('--w-col-start')).toBe('1')
+    expect(campo('c').style.getPropertyValue('--w-col-start')).toBe('')
+    expect(campo('d').style.getPropertyValue('--w-col-start')).toBe('1')
+  })
+})

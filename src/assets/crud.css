@@ -697,11 +697,12 @@
 /* Grid span helpers — span resolvido pelo WFormRenderer via --w-col-span
    (colSpan do FieldDef). Fallbacks preservam o comportamento legado. */
 .w-crud-form-col-full {
-  grid-column: span var(--w-col-span, 2); /* knob por campo, via :style */
+  grid-column: var(--w-col-start, auto) / span var(--w-col-span, 2); /* knob por campo, via :style */
 }
 
+/* `--w-col-start: 1` (FieldDef.newRow) abre linha nova sem perder o span. */
 .w-crud-form-col-half {
-  grid-column: span var(--w-col-span, 1); /* knob por campo, via :style */
+  grid-column: var(--w-col-start, auto) / span var(--w-col-span, 1); /* knob por campo, via :style */
 }
 
 /* Tablet em pé: no máximo duas colunas — quatro em 800px dá 170px por
@@ -714,7 +715,7 @@
   .w-crud-form-col-full,
   .w-crud-form-col-half,
   .w-crud-form-switch {
-    grid-column: span min(var(--w-col-span, 1), 2); /* knob por campo, via :style */
+    grid-column: var(--w-col-start, auto) / span min(var(--w-col-span, 1), 2); /* knob por campo, via :style */
   }
 }
 
@@ -768,7 +769,7 @@
    base da linha do grid, na altura do controle vizinho, para o switch ficar
    na linha dos inputs e não do rótulo deles. */
 .w-crud-form-switch {
-  grid-column: span var(--w-col-span, 2); /* knob por campo, via :style */
+  grid-column: var(--w-col-start, auto) / span var(--w-col-span, 2); /* knob por campo, via :style */
   display: flex;
   align-items: center;
   align-self: end;

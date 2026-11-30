@@ -620,7 +620,10 @@ function fieldSpan(field: FieldDef, cols: number): number {
 }
 
 function fieldSpanStyle(field: FieldDef, group: FieldGroup) {
-  return { '--w-col-span': fieldSpan(field, groupColumns(group)) }
+  const span = { '--w-col-span': fieldSpan(field, groupColumns(group)) }
+  // `--w-col-start: 1` força linha nova; o CSS monta `início / span` (sobrescrever o
+  // grid-column-start em linha zeraria o span das classes).
+  return field.newRow ? { ...span, '--w-col-start': 1 } : span
 }
 
 function warnUnknownType(field: FieldDef) {
