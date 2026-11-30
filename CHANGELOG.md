@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.7.2](https://github.com/wgalleti/wPrimeVueComponents/compare/v2.7.1...v2.7.2) (2026-11-30)
+
+### Funcionalidades
+
+* **form:** let the choice field pick several options with multiple ([344e3cd](https://github.com/wgalleti/wPrimeVueComponents/commit/344e3cd32eaf030ec38da2f217d2aa56a4630980))
+* **form:** start a field on a new grid row with FieldDef.newRow ([2374afd](https://github.com/wgalleti/wPrimeVueComponents/commit/2374afd6f015fa5788a9fe527d42ce7be4de8c51))
+
+### Correções
+
+* **crud:** keep the form dialog actions in view while the form scrolls ([e9de524](https://github.com/wgalleti/wPrimeVueComponents/commit/e9de524fcb66f9bd34ecace85ebad63520168674))
 ## [2.7.1](https://github.com/wgalleti/wPrimeVueComponents/compare/v2.7.0...v2.7.1) (2026-11-28)
 
 ### Correções
