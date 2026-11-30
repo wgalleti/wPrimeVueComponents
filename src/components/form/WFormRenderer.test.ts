@@ -98,6 +98,22 @@ describe('FieldDef type: choice', () => {
     expect(emitido(w)).toEqual([['umidade_solo', 'BAIXA']])
   })
 
+  it('multiple marca várias e clicar alterna a opção no array', async () => {
+    const w = montar([{ ...umidade, multiple: true }], { umidade_solo: ['PO', 'ADEQUADA'] })
+    const opcoes = w.findAll('.w-choice__option')
+    expect(opcoes.map((o) => o.classes().includes('w-choice__option--on'))).toEqual([
+      true,
+      false,
+      true,
+    ])
+    await opcoes[1].trigger('click')
+    await opcoes[0].trigger('click')
+    expect(emitido(w)).toEqual([
+      ['umidade_solo', ['PO', 'ADEQUADA', 'BAIXA']],
+      ['umidade_solo', ['ADEQUADA']],
+    ])
+  })
+
   it('required mostra o asterisco do label', () => {
     const w = montar([{ ...umidade, required: true }], {})
     expect(w.find('.w-crud-form-required').exists()).toBe(true)

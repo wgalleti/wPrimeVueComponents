@@ -386,13 +386,25 @@ function isOptionDisabled(option: Record<string, unknown>): boolean {
 }
 
 function isOptionSelected(field: FieldDef, option: Record<string, unknown>): boolean {
-  return props.formData[field.field] === optionValueOf(field, option)
+  const atual = props.formData[field.field]
+  const valor = optionValueOf(field, option)
+  return field.multiple ? Array.isArray(atual) && atual.includes(valor) : atual === valor
 }
 
-/** Escolha única: clicar na opção ativa mantém a escolha (não desmarca). */
+/** Escolha única: clicar na opção ativa mantém a escolha; com `multiple`, alterna. */
 function pickOption(field: FieldDef, option: Record<string, unknown>) {
   if (isFieldDisabled(field) || isOptionDisabled(option)) return
-  emit('update:field', field.field, optionValueOf(field, option))
+  const valor = optionValueOf(field, option)
+  if (!field.multiple) return emit('update:field', field.field, valor)
+  // Várias escolhas: alterna a opção sem mutar o array recebido.
+  const atual = Array.isArray(props.formData[field.field])
+    ? (props.formData[field.field] as unknown[])
+    : []
+  emit(
+    'update:field',
+    field.field,
+    atual.includes(valor) ? atual.filter((v) => v !== valor) : [...atual, valor],
+  )
 }
 
 // --- Chips (valor múltiplo, removível) ---
@@ -1163,7 +1175,7 @@ defineExpose({ validateAll, clearErrors })
                 </button>
               </div>
 
-              <!-- Choice (escolha única em chips, N opções) -->
+              <!-- Choice (escolha em chips, N opções; `multiple` para várias) -->
               <div
                 v-else-if="field.type === 'choice'"
                 class="w-choice"

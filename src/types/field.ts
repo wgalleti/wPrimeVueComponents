@@ -237,6 +237,8 @@ export interface FieldDef {
   /** Ícone no chip selecionado do `type: 'choice'` (default `pi pi-check-circle`).
    *  `''` desliga o ícone. */
   choiceIcon?: string
+  /** `type: 'choice'` — várias escolhas: o valor é um array e clicar alterna a opção. */
+  multiple?: boolean
 
   // chips
   /** `type: 'chips'` — mensagem no lugar dos chips quando o valor está vazio. */
