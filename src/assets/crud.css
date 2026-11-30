@@ -847,6 +847,13 @@
   padding-bottom: var(--w-space-2);
   border-top: 1px solid var(--w-border);
   margin-top: var(--w-space-1);
+  /* Fixo no fim da área que rola: Cancelar/Salvar nunca saem de vista. A sombra sólida cobre o
+     respiro inferior do .p-dialog-content, senão o campo rolado aparece por baixo dos botões. */
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  background: var(--p-dialog-background, var(--w-surface));
+  box-shadow: 0 var(--w-space-6) 0 var(--p-dialog-background, var(--w-surface));
 }
 
 /* ==========================================================
