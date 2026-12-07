@@ -140,6 +140,23 @@ export default defineComponentMeta({
       },
     },
     {
+      name: 'Ponto de medição com raio',
+      description:
+        'Com `pointEditable`, clique no mapa (ou sobre um talhão) define o ponto, o marcador ' +
+        'arrasta e a alça na borda leste muda o raio — `update:point` e `update:radius`. ' +
+        '`pulse` faz o círculo pulsar. O mapa não tem operação por teclado: ofereça campos ' +
+        'numéricos na tela.',
+      props: {
+        features: talhoes,
+        modelValue: [],
+        point: { lat: -27.8525, lng: -52.8435 },
+        radius: 350,
+        pointEditable: true,
+        pulse: true,
+        height: '380px',
+      },
+    },
+    {
       name: 'Mapa baixo',
       description: 'A altura é do consumidor (o componente vive dentro de um Dialog).',
       props: {

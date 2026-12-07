@@ -9,6 +9,7 @@ import { toRaw } from 'vue'
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import PrimeVue from 'primevue/config'
 import type { MapSelectFeature, MapSelectId } from '@/types/mapSelect'
+import { formatRadius } from '@/utils/mapRadius'
 
 // --- Mock do Leaflet --------------------------------------------------------
 
@@ -40,6 +41,8 @@ interface FakeMap {
 
 const registro = vi.hoisted(() => ({
   mapas: [] as unknown[],
+  /** Marcadores e círculos do ponto de medição, na ordem de criação. */
+  pontos: [] as unknown[],
   camadas: [] as unknown[],
   /** Pixels por grau do mapa falso — é o "zoom" que os testes de rótulo mexem. */
   escala: 100,
@@ -94,6 +97,10 @@ vi.mock('leaflet', () => {
       // Conversão linear de mentira: containerPoint [x, y] → { lng: x, lat: y }.
       containerPointToLatLng(point: [number, number]) {
         return { lng: point[0], lat: point[1] }
+      },
+      // Metros em linha reta sobre a projeção linear (1 grau = 111.000 m).
+      distance(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
+        return Math.hypot(a.lat - b.lat, a.lng - b.lng) * 111000
       },
     }
     registro.mapas.push(mapa)
@@ -154,8 +161,91 @@ vi.mock('leaflet', () => {
     return camada
   }
 
+  function emissor() {
+    const eventos: Record<string, ((payload?: unknown) => void)[]> = {}
+    return {
+      on(evento: string, fn: (payload?: unknown) => void) {
+        ;(eventos[evento] ??= []).push(fn)
+        return this
+      },
+      fire(evento: string, payload?: unknown) {
+        for (const fn of eventos[evento] ?? []) fn(payload)
+      },
+    }
+  }
+
+  function fakeMarker(latlng: [number, number], opcoes: Record<string, unknown> = {}) {
+    const el = document.createElement('div')
+    const marcador = {
+      ...emissor(),
+      tipo: 'marker',
+      opcoes,
+      latlng: { lat: latlng[0], lng: latlng[1] },
+      removida: false,
+      tooltip: '',
+      setLatLng(p: [number, number]) {
+        marcador.latlng = { lat: p[0], lng: p[1] }
+        return marcador
+      },
+      getLatLng: () => marcador.latlng,
+      bindTooltip(content: string) {
+        marcador.tooltip = content
+        return marcador
+      },
+      setTooltipContent(content: string) {
+        marcador.tooltip = content
+        return marcador
+      },
+      getElement: () => el,
+      addTo: () => marcador,
+      remove() {
+        marcador.removida = true
+        return marcador
+      },
+    }
+    registro.pontos.push(marcador)
+    return marcador
+  }
+
+  function fakeCircle(latlng: [number, number], opcoes: Record<string, unknown> = {}) {
+    const el = document.createElement('div')
+    const circulo = {
+      tipo: 'circle',
+      opcoes,
+      latlng,
+      raio: opcoes.radius as number,
+      setRadiusCalls: 0,
+      removida: false,
+      setLatLng(p: [number, number]) {
+        circulo.latlng = p
+        return circulo
+      },
+      setRadius(r: number) {
+        circulo.raio = r
+        circulo.setRadiusCalls++
+        return circulo
+      },
+      getElement: () => el,
+      getBounds: bounds,
+      getRadius: () => circulo.raio,
+      getLatLng: () => ({ toBounds: bounds }),
+      addTo: () => circulo,
+      remove() {
+        circulo.removida = true
+        return circulo
+      },
+    }
+    registro.pontos.push(circulo)
+    return circulo
+  }
+
   const api = {
     map: fakeMap,
+    marker: fakeMarker,
+    circle: fakeCircle,
+    divIcon: (o: unknown) => o,
+    svg: () => ({}),
+    latLng: (lat: number, lng: number) => ({ lat, lng }),
     tileLayer: () => ({ addTo: () => ({}) }),
     geoJSON: fakeGeoJSON,
     latLngBounds: () => bounds(),
@@ -1164,5 +1254,141 @@ describe('WMapSelect — rótulo e cartão de detalhe', () => {
       expect(w.emitted('feature-click')?.length).toBe(1)
       expect(w.emitted('update:modelValue')).toBeUndefined()
     })
+  })
+})
+
+describe('formatRadius', () => {
+  it('metros até 999, quilômetros com vírgula a partir de 1000', () => {
+    expect(formatRadius(350)).toBe('350 m')
+    expect(formatRadius(999)).toBe('999 m')
+    expect(formatRadius(1000)).toBe('1 km')
+    expect(formatRadius(1200)).toBe('1,2 km')
+    expect(formatRadius(12500)).toBe('12,5 km')
+  })
+})
+
+describe('WMapSelect — ponto de medição', () => {
+  interface Ponto {
+    tipo: 'marker' | 'circle'
+    opcoes: Record<string, unknown>
+    latlng: { lat: number; lng: number } | [number, number]
+    removida: boolean
+    tooltip?: string
+    raio?: number
+    setRadiusCalls?: number
+    fire: (evento: string, payload?: unknown) => void
+    setLatLng: (p: [number, number]) => void
+    getElement: () => HTMLElement
+  }
+
+  beforeEach(() => {
+    registro.mapas.length = 0
+    registro.camadas.length = 0
+    registro.pontos.length = 0
+    registro.escala = 100
+    registro.semView = false
+    registro.zoom = 10
+  })
+
+  const base = { point: { lat: -27.85, lng: -52.84 }, radius: 350 }
+
+  async function montarPonto(props: Record<string, unknown> = {}) {
+    const w = montar({ ...base, ...props })
+    await flushPromises()
+    return w
+  }
+
+  const vivos = () => (registro.pontos as Ponto[]).filter((p) => !p.removida)
+  const circulo = () => vivos().find((p) => p.tipo === 'circle')
+  const marcadores = () => vivos().filter((p) => p.tipo === 'marker')
+  const pin = () => marcadores().find((m) => m.opcoes.title)
+  const alca = () => marcadores().find((m) => !m.opcoes.title)
+  const mapa = () => registro.mapas[registro.mapas.length - 1] as FakeMap
+
+  it('point + radius criam círculo, marcador e alça com o rótulo do raio', async () => {
+    await montarPonto()
+    expect(circulo()?.raio).toBe(350)
+    expect(pin()?.opcoes.title).toBe('Ponto de medição')
+    expect(pin()?.opcoes.alt).toBe('Ponto de medição')
+    expect(alca()?.tooltip).toBe('350 m')
+    // A alça fica na borda leste: mesma latitude, longitude maior que a do centro.
+    const a = alca()?.latlng as { lat: number; lng: number }
+    expect(a.lat).toBe(-27.85)
+    expect(a.lng).toBeGreaterThan(-52.84)
+  })
+
+  it('sem point nada é desenhado; point null remove tudo', async () => {
+    const w = await montarPonto({ point: null })
+    expect(vivos()).toHaveLength(0)
+    await w.setProps({ point: base.point })
+    expect(vivos()).toHaveLength(3)
+    await w.setProps({ point: null })
+    expect(vivos()).toHaveLength(0)
+  })
+
+  it('o enquadramento inclui o círculo quando só há ponto', async () => {
+    await montarPonto({ features: [] })
+    expect(mapa().fitBoundsCalls.length).toBeGreaterThan(0)
+  })
+
+  it('clique no mapa com pointEditable emite update:point', async () => {
+    const w = await montarPonto({ pointEditable: true })
+    mapa().fire('click', { latlng: { lat: -27.9, lng: -52.8 } })
+    expect(w.emitted('update:point')).toEqual([[{ lat: -27.9, lng: -52.8 }]])
+  })
+
+  it('sem pointEditable o clique no mapa não emite', async () => {
+    const w = await montarPonto()
+    mapa().fire('click', { latlng: { lat: -27.9, lng: -52.8 } })
+    expect(w.emitted('update:point')).toBeUndefined()
+  })
+
+  it('clique no polígono com pointEditable não alterna a seleção', async () => {
+    const w = await montarPonto({ pointEditable: true })
+    const camada = (registro.camadas as FakeLayer[]).find((c) => c.mapa)
+    camada?.fire('click')
+    expect(w.emitted('update:modelValue')).toBeUndefined()
+  })
+
+  it('soltar o marcador emite update:point', async () => {
+    const w = await montarPonto({ pointEditable: true })
+    expect(pin()?.opcoes.draggable).toBe(true)
+    pin()?.setLatLng([-27.8, -52.7])
+    pin()?.fire('dragend')
+    expect(w.emitted('update:point')).toEqual([[{ lat: -27.8, lng: -52.7 }]])
+  })
+
+  it('arrasto da alça emite update:radius arredondado e limitado', async () => {
+    const w = await montarPonto({ pointEditable: true, radiusMax: 1000, radiusMin: 50 })
+    // 0,005 grau a leste = 555 m
+    alca()?.setLatLng([-27.85, -52.835])
+    alca()?.fire('dragend')
+    // acima do máximo → 1000
+    alca()?.setLatLng([-27.85, -52.8])
+    alca()?.fire('dragend')
+    // abaixo do mínimo → 50
+    alca()?.setLatLng([-27.85, -52.8399])
+    alca()?.fire('dragend')
+    expect(w.emitted('update:radius')).toEqual([[555], [1000], [50]])
+  })
+
+  it('mudar radius por prop atualiza o círculo sem recriar', async () => {
+    const w = await montarPonto()
+    const antes = circulo()
+    const mapas = registro.mapas.length
+    await w.setProps({ radius: 1200 })
+    expect(circulo()).toBe(antes)
+    expect(antes?.raio).toBe(1200)
+    expect(antes?.setRadiusCalls).toBeGreaterThan(0)
+    expect(alca()?.tooltip).toBe('1,2 km')
+    expect(registro.mapas.length).toBe(mapas)
+  })
+
+  it('a classe de pulso só existe com pulse', async () => {
+    await montarPonto()
+    expect(String(circulo()?.opcoes.className)).not.toContain('pulse')
+    registro.pontos.length = 0
+    await montarPonto({ pulse: true })
+    expect(String(circulo()?.opcoes.className)).toContain('w-map-select__radius--pulse')
   })
 })

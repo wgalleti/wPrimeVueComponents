@@ -47,6 +47,7 @@ export type {
   MapSelectFeatureStyle,
   MapSelectGeometry,
   MapSelectId,
+  MapSelectPoint,
   MapSelectPolygonStyle,
   MapSelectPosition,
   MapSelectSelectionMode,

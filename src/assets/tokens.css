@@ -278,6 +278,7 @@
   --w-motion: var(--motion, 220ms);
   --w-motion-slow: var(--motion-slow, 380ms);
   --w-motion-loop: var(--motion-loop, 1.2s); /* ciclo do WProgress indeterminado */
+  --w-motion-pulse: var(--motion-pulse, 2s); /* ciclo do pulso do círculo do WMapSelect */
   --w-ease: var(--ease, ease);
   --w-ease-spring: var(--ease-spring, cubic-bezier(0.16, 1, 0.3, 1));
 

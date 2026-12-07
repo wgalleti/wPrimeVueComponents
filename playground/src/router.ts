@@ -48,6 +48,11 @@ export const router = createRouter({
       component: () => import('./views/RecomendacaoView.vue'),
     },
     {
+      path: '/ponto-medicao',
+      name: 'ponto-medicao',
+      component: () => import('./views/PontoMedicaoView.vue'),
+    },
+    {
       path: '/datepicker',
       name: 'datepicker',
       component: () => import('./views/DatePickerView.vue'),

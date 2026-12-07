@@ -126,6 +126,7 @@ export type {
 
 // Utils
 export { filterPaletteItems } from './utils/paletteFilter'
+export { formatRadius } from './utils/mapRadius'
 
 // Data providers
 export { createAxiosDataProvider, createSupabaseDataProvider } from './data-providers'
@@ -190,6 +191,7 @@ export type {
   MapSelectFeature,
   MapSelectGeometry,
   MapSelectId,
+  MapSelectPoint,
   MapSelectPolygonStyle,
   MapSelectPosition,
   RowAction,

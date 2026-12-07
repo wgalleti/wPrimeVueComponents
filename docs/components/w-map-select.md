@@ -181,6 +181,54 @@ já está desenhado — a regra não vale só para as features que chegarem depo
 Como o restyle percorre as layers do mapa, a feature precisa continuar em `features` para ser
 encontrada; item que saiu da lista some do mapa junto.
 
+## Ponto de medição e raio (`point` + `radius`)
+
+Marcador com círculo de raio em metros sobre o mapa, para quem precisa **escolher onde medir**
+(estação, pluviômetro, área de cobertura). Tudo opcional — sem essas props o mapa é o de sempre.
+
+```vue
+<WMapSelect
+  v-model:point="ponto"
+  v-model:radius="raio"
+  :features="talhoes"
+  point-editable
+  pulse
+  :radius-min="50"
+  :radius-max="20000"
+/>
+```
+
+| Prop / evento | O que faz |
+|---|---|
+| `point` / `update:point` | `{ lat, lng }` em graus (WGS84) ou `null`. `null` remove marcador, círculo e alça. |
+| `radius` / `update:radius` | Raio em metros. Sem ele, só o marcador. |
+| `pointEditable` | Liga a edição (padrão `false`: só exibe). |
+| `radiusMin` / `radiusMax` | Limites da alça (padrão 10 m e 50.000 m). |
+| `pulse` | O círculo pulsa. |
+
+Com `pointEditable`:
+
+- **Clique no mapa** emite `update:point` — em área vazia **ou sobre um talhão**; neste caso o
+  clique define o ponto e **não** alterna a seleção.
+- **Marcador arrastável** emite `update:point` ao soltar.
+- **Alça** na borda leste do círculo: arrastar muda o raio ao vivo e emite `update:radius` ao
+  soltar (distância ao centro, arredondada a 1 m, dentro de `[radiusMin, radiusMax]`).
+
+O rótulo do raio fica sempre à vista ao lado da alça: `350 m` até 999 m, `1,2 km` a partir de
+1000 (função `formatRadius`, exportada). O enquadramento automático e o `fitToScope()` incluem o
+círculo. Mudar `point`/`radius` por prop move tudo sem recriar o mapa; se o pai não acatar o
+evento, o desenho volta ao valor da prop.
+
+O `pulse` anima só a opacidade do traço e do preenchimento (nunca `transform`, que o Leaflet
+reprojeta no zoom) e é desligado com `prefers-reduced-motion: reduce`. A cor é o token de acento
+(`--w-accent`).
+
+::: warning Acessibilidade
+O marcador tem `title`/`aria-label` "Ponto de medição", mas **o mapa não tem operação por
+teclado** (arrastar marcador e alça é só por ponteiro). A tela que usa `pointEditable` deve
+oferecer campos numéricos de latitude, longitude e raio ligados aos mesmos `v-model`.
+:::
+
 ## Cartão de detalhe (`featureDetail` + slot `#feature-detail`)
 
 O tooltip do polígono é uma linha de texto — dá para o nome e a área, não para "quais documentos

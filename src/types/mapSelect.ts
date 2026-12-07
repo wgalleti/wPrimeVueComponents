@@ -93,3 +93,10 @@ export type MapSelectFeatureStyle = (
   feature: MapSelectFeature,
   selected: boolean,
 ) => Partial<MapSelectPolygonStyle> | null | undefined
+
+/** Ponto de medição do WMapSelect (`v-model:point`) — graus decimais, WGS84.
+ *  Note a ordem: aqui é `lat`/`lng` nomeados, ao contrário do `[lng, lat]` do GeoJSON. */
+export interface MapSelectPoint {
+  lat: number
+  lng: number
+}

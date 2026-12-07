@@ -17,6 +17,7 @@ const links = [
   { label: 'Teclado', to: '/keyboard', icon: 'pi pi-bolt' },
   { label: 'DatePicker', to: '/datepicker', icon: 'pi pi-calendar' },
   { label: 'Recomendação (novos)', to: '/recomendacao', icon: 'pi pi-map' },
+  { label: 'Ponto de medição', to: '/ponto-medicao', icon: 'pi pi-map-marker' },
   { label: 'Markdown & Kanban', to: '/markdown-kanban', icon: 'pi pi-objects-column' },
   { label: 'Paleta (Ctrl+K)', to: '/paleta', icon: 'pi pi-search' },
   { label: 'Novidades visuais', to: '/novidades-visuais', icon: 'pi pi-palette' },

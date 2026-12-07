@@ -16,9 +16,17 @@ import IconField from 'primevue/iconfield'
 import InputIcon from 'primevue/inputicon'
 import InputText from 'primevue/inputtext'
 import type { Geometry } from 'geojson'
-import type { GeoJSON as LeafletGeoJSON, LatLng, Map as LeafletMap } from 'leaflet'
+import type {
+  Circle as LeafletCircle,
+  GeoJSON as LeafletGeoJSON,
+  LatLng,
+  Map as LeafletMap,
+  Marker as LeafletMarker,
+  Renderer as LeafletRenderer,
+} from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { useFormatters } from '@/composables/useFormatters'
+import { formatRadius, metrosParaGrausLng } from '@/utils/mapRadius'
 import { escolherNivelRotulo, FOLGA_ROTULO_PADRAO, type MedidaRotulo } from '@/utils/mapLabels'
 import type {
   MapSelectDetailPlacement,
@@ -28,6 +36,7 @@ import type {
   MapSelectFeatureStyle,
   MapSelectGeometry,
   MapSelectId,
+  MapSelectPoint,
   MapSelectPolygonStyle,
   MapSelectPosition,
   MapSelectSelectionMode,
@@ -38,6 +47,7 @@ import type {
  *  ali não existe lista ao lado para onde mandar o usuário. */
 const ERRO_MAPA_PADRAO = 'O mapa não pôde ser carregado. Selecione os talhões pela lista ao lado.'
 const ERRO_MAPA_READONLY = 'O mapa não pôde ser carregado.'
+const ROTULO_PONTO = 'Ponto de medição'
 
 /**
  * Seleção múltipla de polígonos num mapa de satélite, com painel lateral de busca.
@@ -170,6 +180,23 @@ const props = withDefaults(
     featureDetail?: MapSelectFeatureDetail
     /** Onde o cartão de detalhe aparece: junto do cursor ou fixo no canto. */
     detailPlacement?: MapSelectDetailPlacement
+    /** Ponto de medição (`v-model:point`): marcador + círculo de `radius` metros.
+     *  `null` remove marcador, círculo e alça. Mudar por prop move tudo sem
+     *  recriar o mapa. */
+    point?: MapSelectPoint | null
+    /** Raio do círculo em metros (`v-model:radius`). Sem ele só o marcador. */
+    radius?: number | null
+    /** Liga a edição: clique no mapa (vazio OU sobre polígono — aí NÃO alterna
+     *  seleção) emite `update:point`; o marcador arrasta e emite ao soltar; a
+     *  alça na borda leste do círculo emite `update:radius`. O mapa não tem
+     *  operação por teclado — a tela deve oferecer campos numéricos. */
+    pointEditable?: boolean
+    /** Menor raio (m) que a alça aceita. */
+    radiusMin?: number
+    /** Maior raio (m) que a alça aceita. */
+    radiusMax?: number
+    /** O círculo pulsa (só opacidade, por CSS; desligado com movimento reduzido). */
+    pulse?: boolean
   }>(),
   {
     modelValue: () => [],
@@ -225,6 +252,12 @@ const props = withDefaults(
     labelFullFromZoom: 13,
     featureDetail: 'none',
     detailPlacement: 'cursor',
+    point: null,
+    radius: null,
+    pointEditable: false,
+    radiusMin: 10,
+    radiusMax: 50000,
+    pulse: false,
   },
 )
 
@@ -240,6 +273,10 @@ const emit = defineEmits<{
   'feature-leave': []
   /** O painel foi recolhido/reaberto — o outro lado do `v-model:collapsed`. */
   'update:collapsed': [collapsed: boolean]
+  /** Novo ponto de medição (clique no mapa ou fim do arrasto do marcador). */
+  'update:point': [point: MapSelectPoint]
+  /** Novo raio em metros, inteiro, dentro de `[radiusMin, radiusMax]` (fim do arrasto da alça). */
+  'update:radius': [radius: number]
 }>()
 
 const slots = useSlots()
@@ -534,11 +571,13 @@ function createLayer(feature: MapSelectFeature) {
     interactive: layersInteractive.value,
   })
   layer.on('click', (evento) => {
-    toggle(feature.id)
+    // Editando o ponto, o clique sobre o polígono define o ponto (o evento
+    // borbulha até o `map.on('click')`) e não alterna a seleção.
+    if (!props.pointEditable) toggle(feature.id)
     // Clique SEMPRE avisa quem chama — inclusive no mapa de leitura, onde
     // `toggle` não faz nada. Abrir dialog é decisão da tela, não do componente.
     emit('feature-click', feature)
-    if (props.featureDetail === 'click') alternarDetalhe(feature, comoPonto(evento))
+    if (props.featureDetail === 'click' && !props.pointEditable) alternarDetalhe(feature, comoPonto(evento))
   })
   if (props.featureDetail === 'hover') {
     layer.on('mouseover', (evento) => abrirDetalhe(feature, comoPonto(evento)))
@@ -593,7 +632,7 @@ function drawFeatures() {
 
   syncStyles()
 
-  if (!fitted && (layers.size || props.scopeGeometry)) {
+  if (!fitted && (layers.size || props.scopeGeometry || props.point)) {
     fitToScope()
     fitted = true
     fittedToScope = Boolean(props.scopeGeometry)
@@ -713,6 +752,16 @@ function fitToScope() {
     })
   }
 
+  // O ponto de medição (e o círculo) entram no enquadramento junto do resto.
+  // `circle.getBounds()` precisa do círculo já no mapa (e o mapa ainda sem vista não o liga):
+  // `LatLng.toBounds` calcula a caixa só com centro e raio.
+  if (radiusCircle) {
+    const bounds = radiusCircle.getLatLng().toBounds(radiusCircle.getRadius() * 2)
+    corners.push(bounds.getSouthWest(), bounds.getNorthEast())
+  } else if (props.point) {
+    corners.push(leaflet.latLng(props.point.lat, props.point.lng))
+  }
+
   if (corners.length) map.fitBounds(leaflet.latLngBounds(corners), { padding: [20, 20] })
   else map.setView([0, 0], 2)
 }
@@ -727,6 +776,139 @@ function fitToFeature(id: MapSelectId, options?: { padding?: [number, number]; m
   // `maxZoom` limita a aproximação: enquadrar UM talhão sem teto cola a câmera
   // nele e o usuário perde a vizinhança — quem chama escolhe o quão perto.
   if (bounds.isValid()) map.fitBounds(bounds, { padding: [20, 20], ...options })
+}
+
+// --- Ponto de medição: marcador + círculo + alça de raio ---------------------
+//
+// O círculo vai num renderer SVG próprio: o mapa usa `preferCanvas`, onde um
+// path não tem nó DOM e a `className` (o pulso) não teria onde pousar.
+
+let pointMarker: LeafletMarker | null = null
+let radiusCircle: LeafletCircle | null = null
+let radiusHandle: LeafletMarker | null = null
+let svgRenderer: LeafletRenderer | null = null
+
+const CLASSE_CIRCULO = 'w-map-select__radius'
+const CLASSE_PULSO = 'w-map-select__radius--pulse'
+
+const raioValido = computed(() => (props.radius != null && props.radius > 0 ? props.radius : null))
+
+function limitarRaio(metros: number): number {
+  return Math.min(props.radiusMax, Math.max(props.radiusMin, Math.round(metros)))
+}
+
+function posicaoAlca(ponto: MapSelectPoint, raio: number): [number, number] {
+  return [ponto.lat, ponto.lng + metrosParaGrausLng(raio, ponto.lat)]
+}
+
+function limparPonto() {
+  pointMarker?.remove()
+  radiusCircle?.remove()
+  radiusHandle?.remove()
+  pointMarker = radiusCircle = radiusHandle = null
+}
+
+function criarMarcador(ponto: MapSelectPoint) {
+  if (!leaflet || !map) return
+  const marcador = leaflet.marker([ponto.lat, ponto.lng], {
+    draggable: props.pointEditable,
+    title: ROTULO_PONTO,
+    alt: ROTULO_PONTO,
+    // Sem operação por teclado no mapa: um foco que não faz nada é pior que nenhum.
+    keyboard: false,
+    icon: leaflet.divIcon({ className: 'w-map-select__pin', iconSize: [20, 20] }),
+  })
+  marcador.on('dragend', () => {
+    const { lat, lng } = marcador.getLatLng()
+    emit('update:point', { lat, lng })
+    // Pai que não acatou: devolve o marcador ao valor da prop.
+    void nextTick(desenharPonto)
+  })
+  marcador.addTo(map)
+  marcador.getElement()?.setAttribute('aria-label', ROTULO_PONTO)
+  pointMarker = marcador
+}
+
+function criarAlca(ponto: MapSelectPoint, raio: number) {
+  if (!leaflet || !map) return
+  const alca = leaflet.marker(posicaoAlca(ponto, raio), {
+    draggable: props.pointEditable,
+    interactive: props.pointEditable,
+    keyboard: false,
+    icon: leaflet.divIcon({ className: 'w-map-select__handle', iconSize: [14, 14] }),
+  })
+  alca.bindTooltip(formatRadius(raio), {
+    permanent: true,
+    direction: 'right',
+    offset: [10, 0],
+    className: 'w-map-select__tip w-map-select__tip--on w-map-select__tip--raio',
+    opacity: 1,
+  })
+  // Durante o arrasto só o desenho local acompanha; quem decide é o `dragend`.
+  alca.on('drag', () => {
+    if (!radiusCircle || !pointMarker || !map) return
+    const raioNovo = limitarRaio(map.distance(pointMarker.getLatLng(), alca.getLatLng()))
+    radiusCircle.setRadius(raioNovo)
+    alca.setTooltipContent(formatRadius(raioNovo))
+  })
+  alca.on('dragend', () => {
+    if (!pointMarker || !map) return
+    emit('update:radius', limitarRaio(map.distance(pointMarker.getLatLng(), alca.getLatLng())))
+    void nextTick(desenharPonto)
+  })
+  alca.addTo(map)
+  radiusHandle = alca
+}
+
+/** Sincroniza marcador, círculo e alça com `point`/`radius` — move o que existe,
+ *  cria o que falta e remove o que sobrou. Não toca no enquadramento. */
+function desenharPonto() {
+  if (!leaflet || !map) return
+  const ponto = props.point
+  if (!ponto) {
+    limparPonto()
+    return
+  }
+  const latlng: [number, number] = [ponto.lat, ponto.lng]
+
+  if (pointMarker) {
+    pointMarker.setLatLng(latlng)
+    pointMarker.dragging?.[props.pointEditable ? 'enable' : 'disable']()
+  } else criarMarcador(ponto)
+
+  const raio = raioValido.value
+  if (raio == null) {
+    radiusCircle?.remove()
+    radiusHandle?.remove()
+    radiusCircle = radiusHandle = null
+    return
+  }
+
+  if (radiusCircle) {
+    radiusCircle.setLatLng(latlng)
+    radiusCircle.setRadius(raio)
+    radiusCircle.getElement()?.classList.toggle(CLASSE_PULSO, props.pulse)
+  } else {
+    svgRenderer ??= leaflet.svg()
+    radiusCircle = leaflet
+      .circle(latlng, {
+        radius: raio,
+        renderer: svgRenderer,
+        interactive: false,
+        weight: 2,
+        fillOpacity: 0.15,
+        className: props.pulse ? `${CLASSE_CIRCULO} ${CLASSE_PULSO}` : CLASSE_CIRCULO,
+      })
+      .addTo(map)
+  }
+
+  if (radiusHandle) {
+    radiusHandle.setLatLng(posicaoAlca(ponto, raio))
+    radiusHandle.setTooltipContent(formatRadius(raio))
+    radiusHandle.dragging?.[props.pointEditable ? 'enable' : 'disable']()
+    radiusHandle.getElement()?.classList.toggle('w-map-select__handle--off', !props.pointEditable)
+  } else criarAlca(ponto, raio)
+  radiusHandle?.getElement()?.classList.toggle('w-map-select__handle--off', !props.pointEditable)
 }
 
 // --- Hit-test por coordenada ------------------------------------------------
@@ -852,6 +1034,12 @@ async function setupMap() {
     // O rótulo do `'auto'` depende da escala: cada zoom refaz a conta de quem
     // cabe. `zoomend` basta — pan move os rótulos, não muda o tamanho deles.
     map.on('zoomend', ajustarRotulos)
+    map.on('click', (evento) => {
+      if (!props.pointEditable || props.disabled) return
+      emit('update:point', { lat: evento.latlng.lat, lng: evento.latlng.lng })
+    })
+    // Antes das features: o primeiro fit já precisa enxergar o círculo.
+    desenharPonto()
     drawFeatures()
     // Sem feature e sem escopo ainda não houve fit: o mapa precisa de UMA view
     // inicial (o Leaflet não opera sem centro/zoom definidos).
@@ -887,6 +1075,7 @@ onBeforeUnmount(() => {
   layers.clear()
   layerGeoms.clear()
   layerBounds.clear()
+  pointMarker = radiusCircle = radiusHandle = svgRenderer = null
   medidas.clear()
   medidor?.remove()
   medidor = null
@@ -917,6 +1106,25 @@ watch(
     fitToScope()
     fitted = true
     fittedToScope = true
+  },
+)
+
+// Ponto/raio vêm por prop: move o que já está desenhado. Se o mapa ainda não
+// tinha enquadramento (sem features nem escopo), o primeiro ponto o define.
+watch(
+  [
+    () => props.point?.lat,
+    () => props.point?.lng,
+    () => props.radius,
+    () => props.pointEditable,
+    () => props.pulse,
+  ],
+  () => {
+    desenharPonto()
+    if (map && !fitted && props.point) {
+      fitToScope()
+      fitted = true
+    }
   },
 )
 

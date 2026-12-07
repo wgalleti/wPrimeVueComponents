@@ -1523,3 +1523,56 @@
     transform: none;
   }
 }
+
+/* WMapSelect — ponto de medição (marcador, círculo de raio e alça).
+   Cor pelo acento da suíte; o CSS vence os atributos stroke/fill que o Leaflet
+   grava no path. */
+.w-map-select__radius {
+  stroke: var(--w-accent);
+  fill: var(--w-accent);
+}
+
+/* Pulso: SÓ opacidade. `transform` no path SVG o Leaflet reprojeta a cada zoom
+   e a animação brigaria com ele. */
+.w-map-select__radius--pulse {
+  animation: w-map-select-pulso var(--w-motion-pulse) var(--w-ease) infinite;
+}
+
+@keyframes w-map-select-pulso {
+  0%,
+  100% {
+    stroke-opacity: 1;
+    fill-opacity: 0.2;
+  }
+  50% {
+    stroke-opacity: 0.35;
+    fill-opacity: 0.05;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w-map-select__radius--pulse {
+    animation: none;
+  }
+}
+
+.w-map-select__pin {
+  border-radius: var(--w-radius-full);
+  background: var(--w-accent);
+  border: 3px solid var(--w-surface);
+  box-shadow: var(--w-shadow-md);
+}
+
+.w-map-select__handle {
+  border-radius: var(--w-radius-full);
+  background: var(--w-surface);
+  border: 2px solid var(--w-accent);
+  box-shadow: var(--w-shadow-md);
+  cursor: ew-resize;
+}
+
+/* Sem edição a alça só ancora o rótulo do raio. */
+.w-map-select__handle--off {
+  opacity: 0;
+  pointer-events: none;
+}

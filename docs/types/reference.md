@@ -168,6 +168,17 @@ interface MapSelectGeometry {
 }
 ```
 
+## MapSelectPoint
+
+Ponto de medicao do [WMapSelect](/components/w-map-select) (`v-model:point`).
+
+```ts
+interface MapSelectPoint {
+  lat: number  // graus decimais, WGS84 (nomeado: ao contrario do [lng, lat] do GeoJSON)
+  lng: number
+}
+```
+
 ## RowAction
 
 Acao customizada por linha.

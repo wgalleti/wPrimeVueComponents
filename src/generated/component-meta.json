@@ -3475,6 +3475,48 @@
           "required": false,
           "default": "\"cursor\"",
           "description": "Onde o cartão de detalhe aparece: junto do cursor ou fixo no canto."
+        },
+        {
+          "name": "point",
+          "type": "MapSelectPoint | null | undefined",
+          "required": false,
+          "default": "null",
+          "description": "Ponto de medição (`v-model:point`): marcador + círculo de `radius` metros.\n`null` remove marcador, círculo e alça. Mudar por prop move tudo sem\nrecriar o mapa."
+        },
+        {
+          "name": "radius",
+          "type": "number | null | undefined",
+          "required": false,
+          "default": "null",
+          "description": "Raio do círculo em metros (`v-model:radius`). Sem ele só o marcador."
+        },
+        {
+          "name": "pointEditable",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false",
+          "description": "Liga a edição: clique no mapa (vazio OU sobre polígono — aí NÃO alterna\nseleção) emite `update:point`; o marcador arrasta e emite ao soltar; a\nalça na borda leste do círculo emite `update:radius`. O mapa não tem\noperação por teclado — a tela deve oferecer campos numéricos."
+        },
+        {
+          "name": "radiusMin",
+          "type": "number | undefined",
+          "required": false,
+          "default": "10",
+          "description": "Menor raio (m) que a alça aceita."
+        },
+        {
+          "name": "radiusMax",
+          "type": "number | undefined",
+          "required": false,
+          "default": "50000",
+          "description": "Maior raio (m) que a alça aceita."
+        },
+        {
+          "name": "pulse",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false",
+          "description": "O círculo pulsa (só opacidade, por CSS; desligado com movimento reduzido)."
         }
       ],
       "events": [
@@ -3501,6 +3543,16 @@
         {
           "name": "feature-leave",
           "type": "[]",
+          "description": ""
+        },
+        {
+          "name": "update:point",
+          "type": "[point: MapSelectPoint]",
+          "description": ""
+        },
+        {
+          "name": "update:radius",
+          "type": "[radius: number]",
           "description": ""
         }
       ],
