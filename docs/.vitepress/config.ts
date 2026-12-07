@@ -113,6 +113,7 @@ export default defineConfig({
               { text: 'WSegmented', link: '/components/w-segmented' },
               { text: 'WSkeleton', link: '/components/w-skeleton' },
               { text: 'WSplitBar', link: '/components/w-split-bar' },
+              { text: 'WStackDialog', link: '/components/w-stack-dialog' },
               { text: 'WStackDrawer', link: '/components/w-stack-drawer' },
               { text: 'WStatusTag', link: '/components/w-status-tag' },
               { text: 'WStepFlow / WStepSection', link: '/components/w-step-flow' },

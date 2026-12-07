@@ -4498,6 +4498,78 @@
       "events": [],
       "slots": []
     },
+    "WStackDialog": {
+      "file": "src/components/ui/WStackDialog.vue",
+      "props": [
+        {
+          "name": "stack",
+          "type": "StackDrawerItem[]",
+          "required": true,
+          "default": null,
+          "description": ""
+        },
+        {
+          "name": "backLabel",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Voltar para\"",
+          "description": "Texto antes do nome do nível anterior no botão de voltar."
+        },
+        {
+          "name": "closeLabel",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Fechar\"",
+          "description": "Nome acessível do botão de fechar."
+        },
+        {
+          "name": "visible",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false",
+          "description": ""
+        }
+      ],
+      "events": [
+        {
+          "name": "update:visible",
+          "type": "[value: boolean]",
+          "description": ""
+        },
+        {
+          "name": "close",
+          "type": "[]",
+          "description": ""
+        },
+        {
+          "name": "navigate",
+          "type": "[index: number]",
+          "description": ""
+        }
+      ],
+      "slots": [
+        {
+          "name": "header",
+          "type": "{ item: StackDrawerItem; }",
+          "description": ""
+        },
+        {
+          "name": "tabs",
+          "type": "{ item: StackDrawerItem; }",
+          "description": ""
+        },
+        {
+          "name": "default",
+          "type": "{ item: StackDrawerItem; index: number; }",
+          "description": ""
+        },
+        {
+          "name": "footer",
+          "type": "{ item: StackDrawerItem; }",
+          "description": ""
+        }
+      ]
+    },
     "WStackDrawer": {
       "file": "src/components/ui/WStackDrawer.vue",
       "props": [

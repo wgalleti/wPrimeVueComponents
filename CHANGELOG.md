@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## Unreleased
+
+### Funcionalidades
+
+* **ui:** add WStackDialog, a fixed-size centered modal with a trail
+
 ## [2.10.0](https://github.com/wgalleti/wPrimeVueComponents/compare/v2.8.0...v2.10.0) (2026-12-07)
 
 ### Funcionalidades

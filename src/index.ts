@@ -77,6 +77,7 @@ export {
   WCalendarGrid,
   WDock,
   WStackDrawer,
+  WStackDialog,
   WOccupancyRing,
   WSplitBar,
   WFrequencyDots,

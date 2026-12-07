@@ -225,6 +225,10 @@
   --w-dock-h: var(--dock-h, 3rem); /* altura dos botões da WDock */
   --w-dock-gap: var(--dock-gap, 0.875rem); /* distância da WDock à borda de baixo */
   --w-drawer-w: var(--drawer-w, 29.5rem); /* largura do WStackDrawer */
+  --w-stack-dialog-w: var(--stack-dialog-w, min(44rem, 92vw)); /* WStackDialog de 840 a 1279 px */
+  --w-stack-dialog-w-lg: var(--stack-dialog-w-lg, 56rem); /* WStackDialog de 1280 a 1599 px */
+  --w-stack-dialog-w-xl: var(--stack-dialog-w-xl, 64rem); /* WStackDialog a partir de 1600 px */
+  --w-stack-dialog-h: var(--stack-dialog-h, min(46rem, 88dvh)); /* altura fixa do WStackDialog */
   --w-ring-sm: var(--ring-sm, 3rem); /* WOccupancyRing sm */
   --w-ring-md: var(--ring-md, 4rem); /* WOccupancyRing md */
   --w-ring-lg: var(--ring-lg, 6rem); /* WOccupancyRing lg */
