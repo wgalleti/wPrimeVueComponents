@@ -3089,6 +3089,18 @@
 .w-dock--compact {
   width: max-content;
   max-width: calc(100% - var(--w-space-6));
+  /* Compacta fica à direita: a busca recolhida não disputa o centro com o conteúdo. */
+  left: auto;
+  right: calc(var(--w-space-3) + env(safe-area-inset-right, 0rem));
+  transform: none;
+  animation-name: w-dock-in-right;
+}
+
+@keyframes w-dock-in-right {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
 }
 
 .w-dock__command--compact {
