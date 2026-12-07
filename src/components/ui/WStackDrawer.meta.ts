@@ -17,5 +17,9 @@ export default defineComponentMeta({
         ],
       },
     },
+    {
+      name: 'Folha de baixo',
+      props: { visible: true, position: 'bottom', handle: true, stack: [{ id: 1, label: 'Marina Souza' }] },
+    },
   ],
 })

@@ -7,7 +7,8 @@ import type { StackDrawerItem } from '@/types/viz'
 /**
  * Gaveta de pilha: a ficha aberta sobre a ficha (aluno → responsável → cobrança). Mostra o item
  * do topo e uma trilha para voltar a qualquer nível. Sobre o `Drawer` do PrimeVue (foco preso,
- * Esc fecha, máscara); até 839 px sobe de baixo, como folha.
+ * Esc fecha, máscara). Com `position="right"` (padrão) vira folha de baixo até 839 px; com
+ * `position="bottom"` é folha de baixo em qualquer largura.
  *
  * A pilha é do app: a trilha só emite `navigate(index)` e o app corta `stack`. `index` é o nível
  * pedido (0 = primeiro item); `-1` é a raiz (`rootLabel`).
@@ -19,8 +20,12 @@ const props = withDefaults(
     rootLabel?: string
     /** Nome da trilha para leitor de tela. */
     trailLabel?: string
+    /** Lado de onde a gaveta abre. `bottom` é folha de baixo em qualquer largura (até 90dvh). */
+    position?: 'right' | 'bottom'
+    /** Alça visual no topo da folha de baixo (só decoração; não é arrastável). */
+    handle?: boolean
   }>(),
-  { rootLabel: 'Início', trailLabel: 'Trilha' },
+  { rootLabel: 'Início', trailLabel: 'Trilha', position: 'right', handle: false },
 )
 
 const visible = defineModel<boolean>('visible', { default: false })
@@ -33,6 +38,7 @@ const emit = defineEmits<{
 }>()
 
 const { isRetrato } = useBreakpoint()
+const embaixo = computed(() => props.position === 'bottom' || isRetrato.value)
 const topo = computed(() => props.stack[props.stack.length - 1])
 
 function atualizar(aberto: boolean) {
@@ -44,14 +50,16 @@ function atualizar(aberto: boolean) {
 <template>
   <Drawer
     :visible="visible"
-    :position="isRetrato ? 'bottom' : 'right'"
-    class="w-stack-drawer"
+    :position="embaixo ? 'bottom' : 'right'"
+    :class="['w-stack-drawer', { 'w-stack-drawer--bottom': position === 'bottom' }]"
     :header="topo?.label"
     @update:visible="atualizar"
   >
     <template v-if="$slots.header" #header>
       <slot name="header" :item="topo" />
     </template>
+
+    <span v-if="handle && embaixo" class="w-stack-drawer__handle" aria-hidden="true" />
 
     <nav v-if="stack.length" class="w-stack-drawer__trail" :aria-label="trailLabel">
       <ol class="w-stack-drawer__trail-list">
@@ -62,7 +70,11 @@ function atualizar(aberto: boolean) {
         </li>
         <li v-for="(item, i) in stack" :key="item.id">
           <i class="pi pi-angle-right w-stack-drawer__sep" aria-hidden="true" />
-          <span v-if="i === stack.length - 1" class="w-stack-drawer__crumb w-stack-drawer__crumb--current" aria-current="page">
+          <span
+            v-if="i === stack.length - 1"
+            class="w-stack-drawer__crumb w-stack-drawer__crumb--current"
+            aria-current="page"
+          >
             {{ item.label }}
           </span>
           <button v-else type="button" class="w-stack-drawer__crumb" @click="emit('navigate', i)">

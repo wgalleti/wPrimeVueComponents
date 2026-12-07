@@ -59,4 +59,31 @@ describe('WStackDrawer', () => {
     expect(w.emitted('close')).toHaveLength(1)
     expect(w.emitted('update:visible')?.[0]).toEqual([false])
   })
+
+  it('position padrão (right) não leva a classe de baixo nem alça', async () => {
+    await montar({ handle: true })
+    const el = document.body.querySelector('.w-stack-drawer')
+    expect(el?.classList.contains('w-stack-drawer--bottom')).toBe(false)
+    expect(document.body.querySelector('.w-stack-drawer__handle')).toBeNull()
+  })
+
+  it('position="bottom" sobe de baixo, com a classe e a alça opcional', async () => {
+    await montar({ position: 'bottom', handle: true })
+    const el = document.body.querySelector('.w-stack-drawer')
+    expect(el?.classList.contains('w-stack-drawer--bottom')).toBe(true)
+    expect(
+      document.body.querySelector('.w-stack-drawer__handle')?.getAttribute('aria-hidden'),
+    ).toBe('true')
+  })
+
+  it('position="bottom" mantém a trilha e o navigate', async () => {
+    const w = await montar({ position: 'bottom' })
+    document.body.querySelectorAll<HTMLButtonElement>('.w-stack-drawer__crumb')[0].click()
+    expect(w.emitted('navigate')).toEqual([[-1]])
+  })
+
+  it('sem handle a alça não aparece, mesmo embaixo', async () => {
+    await montar({ position: 'bottom' })
+    expect(document.body.querySelector('.w-stack-drawer__handle')).toBeNull()
+  })
 })

@@ -4471,6 +4471,20 @@
           "description": "Nome da trilha para leitor de tela."
         },
         {
+          "name": "position",
+          "type": "\"right\" | \"bottom\" | undefined",
+          "required": false,
+          "default": "\"right\"",
+          "description": "Lado de onde a gaveta abre. `bottom` é folha de baixo em qualquer largura (até 90dvh)."
+        },
+        {
+          "name": "handle",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false",
+          "description": "Alça visual no topo da folha de baixo (só decoração; não é arrastável)."
+        },
+        {
           "name": "visible",
           "type": "boolean | undefined",
           "required": false,

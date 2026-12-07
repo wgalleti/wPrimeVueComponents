@@ -3220,6 +3220,23 @@
   }
 }
 
+/* position="bottom": folha de baixo em qualquer largura. */
+.p-drawer-mask .p-drawer.w-stack-drawer.w-stack-drawer--bottom {
+  width: 100%;
+  height: auto;
+  max-height: 90dvh;
+  border-radius: var(--w-radius-xl) var(--w-radius-xl) 0 0;
+}
+
+.w-stack-drawer__handle {
+  display: block;
+  width: var(--w-space-8);
+  height: var(--w-space-1);
+  margin: 0 auto var(--w-space-3);
+  border-radius: var(--w-radius-full);
+  background: var(--w-border-strong);
+}
+
 /* ===== WQuestionCard ===================================================== */
 .w-question-card {
   --w-qc-bg: var(--w-surface);

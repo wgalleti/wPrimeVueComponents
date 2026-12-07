@@ -4,6 +4,10 @@
 do topo e uma trilha para voltar a qualquer nível. Construída sobre o `Drawer` do PrimeVue: foco
 preso, Esc fecha, máscara. Até 839 px sobe de baixo, como folha.
 
+- **`position`**: `"right"` (padrão) ou `"bottom"`. `bottom` é folha que sobe de baixo em qualquer
+  largura, com até 90dvh e cantos superiores arredondados pelo raio do tema. `handle` põe uma alça
+  visual no topo (decoração, não arrasta). A trilha e o `navigate` são os mesmos.
+
 - **A pilha é do app.** A trilha só emite `navigate(index)`; o app corta `stack` até aquele nível.
   `index` 0 é o primeiro item e `-1` é a raiz (`rootLabel`).
 - O último degrau da trilha é a página atual (`aria-current="page"`); a trilha é um `nav` com nome
