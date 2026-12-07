@@ -3046,6 +3046,12 @@
   color: var(--w-on-highlight);
 }
 
+/* Em linha, o invólucro some do layout: o padrão fica como era. */
+.w-dock__reveal,
+.w-dock__reveal-inner {
+  display: contents;
+}
+
 .w-dock__text {
   flex: 1;
   overflow: hidden;
@@ -3079,6 +3085,44 @@
   color: var(--w-fg);
 }
 
+/* compactSearch: só o ícone, à direita; abre ao clicar ou focar. */
+.w-dock__command--compact {
+  flex: 0 1 auto;
+  margin-left: auto;
+  order: 2;
+  padding-left: var(--w-space-05);
+}
+
+.w-dock__command--compact .w-dock__reveal {
+  display: grid;
+  grid-template-columns: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-columns var(--w-motion) ease-out,
+    opacity var(--w-motion) ease-out;
+}
+
+.w-dock__command--compact.is-open {
+  padding-right: var(--w-space-2);
+}
+
+.w-dock__command--compact.is-open .w-dock__reveal {
+  grid-template-columns: 1fr;
+  opacity: 1;
+}
+
+.w-dock__command--compact .w-dock__reveal-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--w-space-2);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.w-dock__command--compact.is-open .w-dock__reveal-inner {
+  padding-left: var(--w-space-15);
+}
+
 .w-dock__menu:focus-visible,
 .w-dock__command:focus-visible {
   outline: 2px solid var(--w-primary);
@@ -3098,6 +3142,10 @@
 @media (prefers-reduced-motion: reduce) {
   .w-dock {
     animation: none;
+  }
+
+  .w-dock__command--compact .w-dock__reveal {
+    transition: none;
   }
 }
 

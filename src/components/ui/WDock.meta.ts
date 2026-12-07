@@ -8,5 +8,6 @@ export default defineComponentMeta({
   examples: [
     { name: 'Padrão', props: { shortcut: 'Ctrl K' } },
     { name: 'Texto próprio', props: { commandLabel: 'Buscar aluno, turma ou cobrança', shortcut: '⌘K' } },
+    { name: 'Busca compacta', props: { compactSearch: true, shortcut: 'Ctrl K' } },
   ],
 })

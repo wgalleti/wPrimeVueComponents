@@ -2468,6 +2468,13 @@
           "required": false,
           "default": "\"Barra de comando\"",
           "description": "Nome da barra para leitor de tela."
+        },
+        {
+          "name": "compactSearch",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false",
+          "description": "Comando recolhido à direita (só o ícone); abre ao clicar ou focar. Padrão: desligado."
         }
       ],
       "events": [

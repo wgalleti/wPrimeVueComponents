@@ -30,4 +30,45 @@ describe('WDock', () => {
   it('sem contexto não renderiza a região', () => {
     expect(mount(WDock).find('.w-dock__context').exists()).toBe(false)
   })
+
+  describe('compactSearch', () => {
+    it('sem a prop o padrão não muda: sem classe compacta nem aria-label', () => {
+      const cmd = mount(WDock, { props: { shortcut: 'Ctrl K' } }).find('.w-dock__command')
+      expect(cmd.classes()).not.toContain('w-dock__command--compact')
+      expect(cmd.attributes('aria-label')).toBeUndefined()
+      expect(cmd.attributes('title')).toBeUndefined()
+    })
+
+    it('recolhido: só o ícone, com aria-label e atalho no title', () => {
+      const cmd = mount(WDock, { props: { compactSearch: true, shortcut: 'Ctrl K' } }).find(
+        '.w-dock__command',
+      )
+      expect(cmd.classes()).toContain('w-dock__command--compact')
+      expect(cmd.classes()).not.toContain('is-open')
+      expect(cmd.attributes('aria-label')).toBe('Para onde você quer ir? (Ctrl K)')
+      expect(cmd.attributes('title')).toBe('Para onde você quer ir? (Ctrl K)')
+    })
+
+    it('expande no foco e no clique, e recolhe ao sair', async () => {
+      const w = mount(WDock, { props: { compactSearch: true } })
+      const cmd = w.find('.w-dock__command')
+      await cmd.trigger('focus')
+      expect(cmd.classes()).toContain('is-open')
+      await cmd.trigger('blur')
+      expect(cmd.classes()).not.toContain('is-open')
+      await cmd.trigger('click')
+      expect(cmd.classes()).toContain('is-open')
+      expect(w.emitted('command')).toHaveLength(1)
+      await cmd.trigger('pointerleave')
+      expect(cmd.classes()).not.toContain('is-open')
+    })
+
+    it('as ações do slot context seguem visíveis com a busca recolhida', () => {
+      const w = mount(WDock, {
+        props: { compactSearch: true },
+        slots: { context: '<b class="n">3</b>' },
+      })
+      expect(w.find('.w-dock__context .n').exists()).toBe(true)
+    })
+  })
 })
