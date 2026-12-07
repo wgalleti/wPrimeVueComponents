@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.9.0](https://github.com/wgalleti/wPrimeVueComponents/compare/v2.8.0...v2.9.0) (2026-12-07)
+
+### Funcionalidades
+
+* **ui:** add compact collapsible search to WDock ([16e203a](https://github.com/wgalleti/wPrimeVueComponents/commit/16e203a5e6d8c424cce1be7323ebe95b72159248))
+* **ui:** open WStackDrawer from the bottom ([95b8baa](https://github.com/wgalleti/wPrimeVueComponents/commit/95b8baa1c5edd3ac2773ad4eed268ba877cded84))
+
 ## [2.8.0](https://github.com/wgalleti/wPrimeVueComponents/compare/v2.7.2...v2.8.0) (2026-12-07)
 
 ### Funcionalidades
