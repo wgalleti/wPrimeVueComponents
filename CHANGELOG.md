@@ -2,12 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
-## Unreleased
+## [2.11.0](https://github.com/wgalleti/wPrimeVueComponents/compare/v2.10.0...v2.11.0) (2026-12-07)
 
 ### Funcionalidades
 
-* **ui:** add WStackDialog, a fixed-size centered modal with a trail
+* **ui:** add WStackDialog, a fixed-size centered modal with a trail ([4d08af6](https://github.com/wgalleti/wPrimeVueComponents/commit/4d08af67ba66e253bf724a2f1b4570ce68405d18))
 
+### Correções
+
+* **ui:** pin the compact WDock to the right edge ([6d37d27](https://github.com/wgalleti/wPrimeVueComponents/commit/6d37d270917fe7fc2cf7a5e324487a7c3972ab90))
 ## [2.10.0](https://github.com/wgalleti/wPrimeVueComponents/compare/v2.8.0...v2.10.0) (2026-12-07)
 
 ### Funcionalidades
