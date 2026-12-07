@@ -2321,6 +2321,34 @@
       ],
       "slots": []
     },
+    "WCountUp": {
+      "file": "src/components/ui/WCountUp.vue",
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "required": true,
+          "default": null,
+          "description": ""
+        },
+        {
+          "name": "duration",
+          "type": "number | undefined",
+          "required": false,
+          "default": "800",
+          "description": "Duração da contagem em ms."
+        },
+        {
+          "name": "format",
+          "type": "((n: number) => string) | undefined",
+          "required": false,
+          "default": null,
+          "description": "Como o número vira texto (moeda, percentual…). Padrão: inteiro em pt-BR."
+        }
+      ],
+      "events": [],
+      "slots": []
+    },
     "WDetailHeader": {
       "file": "src/components/ui/WDetailHeader.vue",
       "props": [
@@ -2409,6 +2437,58 @@
         }
       ],
       "slots": []
+    },
+    "WDock": {
+      "file": "src/components/ui/WDock.vue",
+      "props": [
+        {
+          "name": "commandLabel",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Para onde você quer ir?\"",
+          "description": "Texto do botão de comando."
+        },
+        {
+          "name": "shortcut",
+          "type": "string | undefined",
+          "required": false,
+          "default": null,
+          "description": "Atalho exibido ao lado do texto (\"Ctrl K\"). Sem ele, nada é exibido."
+        },
+        {
+          "name": "menuLabel",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Abrir menu\"",
+          "description": "Nome do botão de menu (visível só até 839 px)."
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Barra de comando\"",
+          "description": "Nome da barra para leitor de tela."
+        }
+      ],
+      "events": [
+        {
+          "name": "command",
+          "type": "[]",
+          "description": ""
+        },
+        {
+          "name": "menu",
+          "type": "[]",
+          "description": ""
+        }
+      ],
+      "slots": [
+        {
+          "name": "context",
+          "type": "{}",
+          "description": ""
+        }
+      ]
     },
     "WEmptyState": {
       "file": "src/components/ui/WEmptyState.vue",
@@ -2547,6 +2627,41 @@
           "description": ""
         }
       ]
+    },
+    "WFrequencyDots": {
+      "file": "src/components/ui/WFrequencyDots.vue",
+      "props": [
+        {
+          "name": "values",
+          "type": "(FrequencyState | null)[]",
+          "required": true,
+          "default": null,
+          "description": ""
+        },
+        {
+          "name": "columns",
+          "type": "number | undefined",
+          "required": false,
+          "default": null,
+          "description": "Pontos por linha; sem ele, uma fila só."
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "default": null,
+          "description": "Prefixo da descrição acessível (\"Frequência de maio\")."
+        },
+        {
+          "name": "unit",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"aulas\"",
+          "description": "Nome da ocorrência na descrição (\"6 de 8 aulas\")."
+        }
+      ],
+      "events": [],
+      "slots": []
     },
     "WGroupedSelectList": {
       "file": "src/components/ui/WGroupedSelectList.vue",
@@ -3631,6 +3746,54 @@
         }
       ]
     },
+    "WOccupancyRing": {
+      "file": "src/components/ui/WOccupancyRing.vue",
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "required": true,
+          "default": null,
+          "description": ""
+        },
+        {
+          "name": "total",
+          "type": "number",
+          "required": true,
+          "default": null,
+          "description": ""
+        },
+        {
+          "name": "size",
+          "type": "\"md\" | \"sm\" | \"lg\" | undefined",
+          "required": false,
+          "default": "\"md\"",
+          "description": ""
+        },
+        {
+          "name": "severity",
+          "type": "\"success\" | \"info\" | \"danger\" | \"primary\" | \"warning\" | \"neutral\" | \"highlight\" | undefined",
+          "required": false,
+          "default": null,
+          "description": "Tom do arco. Sem ele: primário, e perigo quando `value` passa de `total`."
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "default": null,
+          "description": "Nome do que se mede (\"Turma Kids\"): vira o prefixo da descrição acessível."
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}",
+          "description": ""
+        }
+      ]
+    },
     "WPageHeader": {
       "file": "src/components/ui/WPageHeader.vue",
       "props": [
@@ -3867,6 +4030,138 @@
           "name": "step",
           "type": "{ step: ProgressStep; index: number; state: string; }",
           "description": ""
+        }
+      ]
+    },
+    "WQuestionCard": {
+      "file": "src/components/ui/WQuestionCard.vue",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": ""
+        },
+        {
+          "name": "question",
+          "type": "string | undefined",
+          "required": false,
+          "default": null,
+          "description": "Linha de apoio sob o título."
+        },
+        {
+          "name": "tone",
+          "type": "QuestionCardTone | undefined",
+          "required": false,
+          "default": "\"default\"",
+          "description": ""
+        },
+        {
+          "name": "to",
+          "type": "string | et | X | undefined",
+          "required": false,
+          "default": null,
+          "description": "Destino ao clicar: o cartão vira um RouterLink (exige vue-router)."
+        },
+        {
+          "name": "headingLevel",
+          "type": "1 | 2 | 3 | 4 | 5 | 6 | undefined",
+          "required": false,
+          "default": "3",
+          "description": "Nível do título (1 a 6)."
+        }
+      ],
+      "events": [
+        {
+          "name": "click",
+          "type": "[event: MouseEvent | KeyboardEvent]",
+          "description": ""
+        }
+      ],
+      "slots": [
+        {
+          "name": "aside",
+          "type": "{}",
+          "description": ""
+        },
+        {
+          "name": "default",
+          "type": "{}",
+          "description": ""
+        },
+        {
+          "name": "actions",
+          "type": "{}",
+          "description": ""
+        }
+      ]
+    },
+    "WResourceTimeline": {
+      "file": "src/components/ui/WResourceTimeline.vue",
+      "props": [
+        {
+          "name": "resources",
+          "type": "TimelineResource[]",
+          "required": true,
+          "default": null,
+          "description": ""
+        },
+        {
+          "name": "events",
+          "type": "TimelineEvent<Record<string, unknown>>[]",
+          "required": true,
+          "default": null,
+          "description": ""
+        },
+        {
+          "name": "from",
+          "type": "string | Date",
+          "required": true,
+          "default": null,
+          "description": "Início da régua."
+        },
+        {
+          "name": "to",
+          "type": "string | Date",
+          "required": true,
+          "default": null,
+          "description": "Fim da régua."
+        },
+        {
+          "name": "now",
+          "type": "string | Date | undefined",
+          "required": false,
+          "default": null,
+          "description": "Instante atual: desenha a linha do \"agora\" e define a rolagem inicial."
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Linha do tempo\"",
+          "description": "Nome da região rolável."
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Nada para mostrar\"",
+          "description": "Texto quando não há recursos."
+        }
+      ],
+      "events": [
+        {
+          "name": "select",
+          "type": "[event: TimelineEvent<Record<string, unknown>>]",
+          "description": ""
+        }
+      ],
+      "slots": [
+        {
+          "name": "event",
+          "type": "{ event: TimelineEvent<Record<string, unknown>>; }",
+          "description": "Conteúdo de um bloco; sem ele: ícone de estado e título."
         }
       ]
     },
@@ -4122,6 +4417,94 @@
       ],
       "events": [],
       "slots": []
+    },
+    "WSplitBar": {
+      "file": "src/components/ui/WSplitBar.vue",
+      "props": [
+        {
+          "name": "segments",
+          "type": "SplitSegment[]",
+          "required": true,
+          "default": null,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "default": null,
+          "description": "Nome do que a barra mede (\"Chamada de hoje\"): prefixo da descrição acessível."
+        }
+      ],
+      "events": [],
+      "slots": []
+    },
+    "WStackDrawer": {
+      "file": "src/components/ui/WStackDrawer.vue",
+      "props": [
+        {
+          "name": "stack",
+          "type": "StackDrawerItem[]",
+          "required": true,
+          "default": null,
+          "description": ""
+        },
+        {
+          "name": "rootLabel",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Início\"",
+          "description": "Nome do primeiro degrau da trilha, antes do primeiro item."
+        },
+        {
+          "name": "trailLabel",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Trilha\"",
+          "description": "Nome da trilha para leitor de tela."
+        },
+        {
+          "name": "visible",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false",
+          "description": ""
+        }
+      ],
+      "events": [
+        {
+          "name": "update:visible",
+          "type": "[value: boolean]",
+          "description": ""
+        },
+        {
+          "name": "close",
+          "type": "[]",
+          "description": ""
+        },
+        {
+          "name": "navigate",
+          "type": "[index: number]",
+          "description": ""
+        }
+      ],
+      "slots": [
+        {
+          "name": "header",
+          "type": "{ item: StackDrawerItem; }",
+          "description": ""
+        },
+        {
+          "name": "default",
+          "type": "{ item: StackDrawerItem; index: number; }",
+          "description": ""
+        },
+        {
+          "name": "footer",
+          "type": "{ item: StackDrawerItem; }",
+          "description": ""
+        }
+      ]
     },
     "WStatusTag": {
       "file": "src/components/ui/WStatusTag.vue",

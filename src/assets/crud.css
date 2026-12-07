@@ -853,8 +853,8 @@
   position: sticky;
   bottom: 0;
   z-index: 1;
-  background: var(--p-dialog-background, var(--w-surface));
-  box-shadow: 0 var(--w-space-6) 0 var(--p-dialog-background, var(--w-surface));
+  background: var(--w-dialog-bg);
+  box-shadow: 0 var(--w-space-6) 0 var(--w-dialog-bg);
 }
 
 /* ==========================================================

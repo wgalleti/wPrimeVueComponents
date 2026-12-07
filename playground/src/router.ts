@@ -68,6 +68,11 @@ export const router = createRouter({
       component: () => import('./views/PaletaView.vue'),
     },
     {
+      path: '/novidades-visuais',
+      name: 'novidades-visuais',
+      component: () => import('./views/NovidadesVisuaisView.vue'),
+    },
+    {
       path: '/carregamento',
       name: 'carregamento',
       component: () => import('./views/CarregamentoView.vue'),

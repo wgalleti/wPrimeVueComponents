@@ -19,6 +19,7 @@ const links = [
   { label: 'Recomendação (novos)', to: '/recomendacao', icon: 'pi pi-map' },
   { label: 'Markdown & Kanban', to: '/markdown-kanban', icon: 'pi pi-objects-column' },
   { label: 'Paleta (Ctrl+K)', to: '/paleta', icon: 'pi pi-search' },
+  { label: 'Novidades visuais', to: '/novidades-visuais', icon: 'pi pi-palette' },
   { label: 'Carregamento suave', to: '/carregamento', icon: 'pi pi-spinner' },
 ]
 

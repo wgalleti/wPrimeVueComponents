@@ -88,3 +88,13 @@ export { W_TAB_HOST_KEY, useTabHost } from './routeTabs'
 export type { PaletteItem } from './commandPalette'
 
 export type { ButtonSize, ButtonVariant, MenuMode } from './button'
+
+export type {
+  VizTone,
+  SplitSegment,
+  FrequencyState,
+  TimelineResource,
+  TimelineEvent,
+  StackDrawerItem,
+  QuestionCardTone,
+} from './viz'

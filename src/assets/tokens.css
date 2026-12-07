@@ -66,6 +66,22 @@
   --w-info: var(--info, var(--p-sky-500));
   --w-info-soft: var(--info-soft, color-mix(in oklch, var(--w-info) 12%, transparent));
 
+  /* ---- Destaque, "ao vivo" e casca escura: o app define --destaque, --vivo e --shell;
+     sem eles a suíte cai em valores próprios. Destaque é área com texto escuro
+     (--w-on-highlight), nunca texto nem traço fino sobre fundo claro. ------- */
+  --w-highlight: var(--destaque, oklch(88% 0.19 98));
+  --w-on-highlight: var(--on-destaque, oklch(24% 0.01 260));
+  --w-live: var(--vivo, var(--w-success));
+  --w-shell: var(--shell, oklch(27% 0.04 250));
+  --w-on-shell: var(--on-shell, oklch(99% 0 0));
+  --w-on-shell-muted: var(--on-shell-muted, oklch(85% 0.02 250));
+  /* Hachura de "não aconteceu / sem valor": listra pela forma, além da cor. */
+  --w-hatch: repeating-linear-gradient(
+    -45deg,
+    transparent 0 0.25rem,
+    color-mix(in oklch, var(--w-fg) 22%, transparent) 0.25rem 0.5rem
+  );
+
   /* ---- Série categórica (gráficos, grupos de abas) — nunca cor de status.
      OKLCH de croma contido alinhado à direção Carbon & Terracotta. --------- */
   --w-viz-1: var(--viz-1, oklch(55% 0.16 38)); /* cobre / terracota */
@@ -140,6 +156,9 @@
     0 24px 60px -12px rgb(15 23 42 / 26%),
     0 0 0 1px rgb(15 23 42 / 8%)
   );
+  --w-shadow-hover: var(--shadow-hover, 0 18px 40px -26px rgb(15 23 42 / 50%));
+  /* Fundo do diálogo do tema: o rodapé fixo do formulário precisa casar com ele. */
+  --w-dialog-bg: var(--p-dialog-background, var(--w-surface));
   --w-overlay-shadow: var(--p-overlay-popover-shadow, var(--w-shadow-md));
   /* Véu atrás de overlay modal: o do tema do PrimeVue (escuro nos dois temas), ou o do app. */
   --w-scrim: var(--scrim, var(--p-mask-background, rgb(0 0 0 / 40%)));
@@ -202,6 +221,20 @@
   --w-col-remove: var(--col-remove, 2.75rem); /* coluna da lixeira da tabela editável */
 
   /* ---- Knobs de componente (o consumidor ajusta por instância via :style) - */
+  --w-dock-w: var(--dock-w, 45rem); /* largura máxima da WDock */
+  --w-dock-h: var(--dock-h, 3rem); /* altura dos botões da WDock */
+  --w-dock-gap: var(--dock-gap, 0.875rem); /* distância da WDock à borda de baixo */
+  --w-drawer-w: var(--drawer-w, 29.5rem); /* largura do WStackDrawer */
+  --w-ring-sm: var(--ring-sm, 3rem); /* WOccupancyRing sm */
+  --w-ring-md: var(--ring-md, 4rem); /* WOccupancyRing md */
+  --w-ring-lg: var(--ring-lg, 6rem); /* WOccupancyRing lg */
+  --w-ring-stroke: 7; /* traço do anel, em unidades do viewBox (0-100) */
+  --w-split-h: var(--split-h, 0.625rem); /* altura da WSplitBar */
+  --w-dot-w: var(--dot-w, 0.5rem); /* ponto da WFrequencyDots: largura */
+  --w-dot-h: var(--dot-h, 1.25rem); /* ponto da WFrequencyDots: altura */
+  --w-timeline-min: 44rem; /* largura mínima da WResourceTimeline antes de rolar */
+  --w-timeline-label-w: 6.5rem; /* coluna de rótulos da WResourceTimeline */
+  --w-col-span: 1; /* colunas que o WQuestionCard ocupa na grade; o consumidor ajusta por instância */
   --w-form-cols: 2; /* colunas do grid do formulário */
   --w-form-aside: 18rem; /* largura do painel #aside do form */
   --w-fk-chip-max: 6rem; /* largura máxima do chip da FK múltipla */
