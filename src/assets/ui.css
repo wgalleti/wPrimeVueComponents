@@ -3085,7 +3085,12 @@
   color: var(--w-fg);
 }
 
-/* compactSearch: só o ícone, à direita; abre ao clicar ou focar. */
+/* compactSearch: a doca tem a largura do conteúdo (ações + botão), não a fixa; o botão fica à direita. */
+.w-dock--compact {
+  width: max-content;
+  max-width: calc(100% - var(--w-space-6));
+}
+
 .w-dock__command--compact {
   flex: 0 1 auto;
   margin-left: auto;
@@ -3093,13 +3098,19 @@
   padding-left: var(--w-space-05);
 }
 
+.w-dock__command--compact {
+  gap: 0;
+}
+
 .w-dock__command--compact .w-dock__reveal {
   display: grid;
   grid-template-columns: 0fr;
   opacity: 0;
+  visibility: hidden;
   transition:
     grid-template-columns var(--w-motion) ease-out,
-    opacity var(--w-motion) ease-out;
+    opacity var(--w-motion) ease-out,
+    visibility 0s linear var(--w-motion);
 }
 
 .w-dock__command--compact.is-open {
@@ -3109,6 +3120,8 @@
 .w-dock__command--compact.is-open .w-dock__reveal {
   grid-template-columns: 1fr;
   opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
 }
 
 .w-dock__command--compact .w-dock__reveal-inner {

@@ -32,6 +32,22 @@ describe('WDock', () => {
   })
 
   describe('compactSearch', () => {
+    it('a doca ganha a classe de largura intrínseca só com a prop', () => {
+      expect(mount(WDock).classes()).not.toContain('w-dock--compact')
+      expect(mount(WDock, { props: { compactSearch: true } }).classes()).toContain('w-dock--compact')
+    })
+
+    it('recolhido não reserva o texto; expandir mostra o campo', async () => {
+      const w = mount(WDock, { props: { compactSearch: true } })
+      const cmd = w.find('.w-dock__command')
+      expect(cmd.classes()).not.toContain('is-open')
+      expect(w.find('.w-dock__reveal').attributes('aria-hidden')).toBe('true')
+      await cmd.trigger('focus')
+      expect(cmd.classes()).toContain('is-open')
+      await cmd.trigger('blur')
+      expect(cmd.classes()).not.toContain('is-open')
+    })
+
     it('sem a prop o padrão não muda: sem classe compacta nem aria-label', () => {
       const cmd = mount(WDock, { props: { shortcut: 'Ctrl K' } }).find('.w-dock__command')
       expect(cmd.classes()).not.toContain('w-dock__command--compact')

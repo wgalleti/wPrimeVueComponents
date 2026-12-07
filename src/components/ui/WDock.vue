@@ -51,7 +51,7 @@ function ponteiroSaiu(e: PointerEvent) {
 </script>
 
 <template>
-  <div class="w-dock" role="toolbar" :aria-label="label">
+  <div :class="['w-dock', { 'w-dock--compact': compactSearch }]" role="toolbar" :aria-label="label">
     <button type="button" class="w-dock__menu" :aria-label="menuLabel" @click="emit('menu')">
       <i class="pi pi-bars" aria-hidden="true" />
     </button>
