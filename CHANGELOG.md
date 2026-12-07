@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.8.0](https://github.com/wgalleti/wPrimeVueComponents/compare/v2.7.2...v2.8.0) (2026-12-07)
+
+### Funcionalidades
+
+* **ui:** add dock, stack drawer, occupancy ring, split bar, frequency dots, count up, question card and resource timeline ([544cded](https://github.com/wgalleti/wPrimeVueComponents/commit/544cdedd109e19b63b1677fa6056d7151914d438))
 ## [2.7.2](https://github.com/wgalleti/wPrimeVueComponents/compare/v2.7.1...v2.7.2) (2026-11-30)
 
 ### Funcionalidades
