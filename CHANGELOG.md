@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.10.0](https://github.com/wgalleti/wPrimeVueComponents/compare/v2.8.0...v2.10.0) (2026-12-07)
+
+### Funcionalidades
+
+* **ui:** add compact collapsible search to WDock ([16e203a](https://github.com/wgalleti/wPrimeVueComponents/commit/16e203a5e6d8c424cce1be7323ebe95b72159248))
+* **ui:** edit a point and a radius on WMapSelect ([1a9b9e0](https://github.com/wgalleti/wPrimeVueComponents/commit/1a9b9e0aa7ac101c0d82868f430a5645ee92fe29))
+* **ui:** open WStackDrawer from the bottom ([95b8baa](https://github.com/wgalleti/wPrimeVueComponents/commit/95b8baa1c5edd3ac2773ad4eed268ba877cded84))
+
+### Correções
+
+* **ui:** let the compact WDock search take only its icon width ([2984d22](https://github.com/wgalleti/wPrimeVueComponents/commit/2984d2290eeb02eb5c84b499afc28cc8827d197d))
 ## [2.9.0](https://github.com/wgalleti/wPrimeVueComponents/compare/v2.8.0...v2.9.0) (2026-12-07)
 
 ### Funcionalidades
