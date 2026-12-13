@@ -212,6 +212,30 @@ const fields = [
 Os três respeitam `disabled`, `visible`, `required` e `colSpan` como qualquer outro tipo, e nenhum
 deles é candidato a foco inicial (não têm campo de digitação).
 
+### Cadastro embutido da FK — slot `fk-after-fields-{campo}`
+
+Um campo `fk` com cadastro embutido (`crud`/`crudFields`) abre o form da entidade num sub-dialog.
+Para pôr conteúdo abaixo dos campos desse sub-dialog (um mapa, uma prévia), use o slot
+`fk-after-fields-{campo}`: o renderer o repassa ao `after-fields` do `WAutoCompleteFK`. Recebe
+`formData` e `isEditing` **do sub-dialog** (não do form da tela) e `setFormField(campo, valor)`.
+
+```vue
+<WFormRenderer :fields="fields" :form-data="form" :is-editing="false" @update:field="set">
+  <template #fk-after-fields-ponto="{ formData, isEditing, setFormField }">
+    <MeuMapa
+      :latitude="formData.latitude"
+      :longitude="formData.longitude"
+      @update:coordenada="({ latitude, longitude }) => {
+        setFormField('latitude', latitude)
+        setFormField('longitude', longitude)
+      }"
+    />
+  </template>
+</WFormRenderer>
+```
+
+Assim o mesmo componente da tela da entidade aparece no cadastro embutido, sem cópia.
+
 ## Limite de caracteres — `maxLength`
 
 Em `text`, `email`, `password` e `textarea`, `maxLength` vira o `maxlength` nativo: a digitação

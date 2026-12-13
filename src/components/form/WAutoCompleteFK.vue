@@ -1335,5 +1335,14 @@ function confirmDelete(item: Record<string, unknown>) {
     "
     @update:field="setFormField"
     @save="saveForm"
-  />
+  >
+    <template v-if="$slots['after-fields']" #after-fields>
+      <slot
+        name="after-fields"
+        :form-data="formData"
+        :is-editing="isEditing"
+        :set-form-field="setFormField"
+      />
+    </template>
+  </WCrudFormDialog>
 </template>

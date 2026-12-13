@@ -1064,7 +1064,13 @@ defineExpose({ validateAll, clearErrors })
                 :can-delete="field.canDelete"
                 :auto-select-single="field.autoSelectSingle"
                 @update:model-value="(val, auto) => emit('update:field', field.field, val, auto)"
-              />
+              >
+                <!-- Conteúdo da tela abaixo dos campos do cadastro embutido (ex.: o mapa do
+                     ponto). Só é declarado quando a tela traz o slot. -->
+                <template v-if="slots[`fk-after-fields-${field.field}`]" #after-fields="fkSlot: Record<string, unknown>">
+                  <slot :name="`fk-after-fields-${field.field}`" v-bind="fkSlot" />
+                </template>
+              </WAutoCompleteFK>
 
               <!-- Date -->
               <WDatePicker

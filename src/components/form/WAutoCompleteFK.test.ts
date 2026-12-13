@@ -46,7 +46,11 @@ function lista(data: Linha[], rows = data.length) {
   return { data, page: 1, page_size: 20, rows }
 }
 
-function montar(props: Record<string, unknown> = {}, itens: Linha[] = []) {
+function montar(
+  props: Record<string, unknown> = {},
+  itens: Linha[] = [],
+  slots: Record<string, unknown> = {},
+) {
   const provider = {
     list: vi.fn().mockResolvedValue(lista(itens)),
     get: vi.fn().mockResolvedValue({ data: null }),
@@ -58,6 +62,7 @@ function montar(props: Record<string, unknown> = {}, itens: Linha[] = []) {
   }
   const wrapper = mount(WAutoCompleteFK, {
     props: { modelValue: null, endpoint: '/itens', ...props },
+    slots: slots as never,
     attachTo: document.body,
     global: {
       plugins: [PrimeVue],
@@ -466,6 +471,48 @@ describe('WAutoCompleteFK — cadastro embutido com campo obrigatório', () => {
     await flushPromises()
     expect(provider.create).not.toHaveBeenCalled()
     expect(wrapper.findComponent(WCrudFormDialog).text()).toMatch(/obrigat/i)
+    wrapper.unmount()
+  })
+})
+
+describe('WAutoCompleteFK — slot after-fields no cadastro embutido', () => {
+  it('a tela põe conteúdo abaixo dos campos e escreve no form pelo setFormField', async () => {
+    const { wrapper, provider } = montar(
+      { autoSelectSingle: false, canCreate: true, crudFields: campos },
+      [],
+      {
+        'after-fields': `<template #after-fields="{ formData, isEditing, setFormField }">
+          <button class="extra" :data-editing="String(isEditing)" @click="setFormField('codigo', 7)">
+            {{ formData.nome }}
+          </button>
+        </template>`,
+      },
+    )
+    await flushPromises()
+    await digitar(wrapper, 'Pluviômetro sede')
+    await input(wrapper).trigger('keydown', { key: 'Enter', code: 'Enter' })
+    await flushPromises()
+
+    const extra = document.body.querySelector<HTMLButtonElement>('.extra')
+    expect(extra?.textContent?.trim()).toBe('Pluviômetro sede')
+    expect(extra?.dataset.editing).toBe('false')
+    extra!.click()
+    await flushPromises()
+
+    wrapper.findComponent(WCrudFormDialog).vm.$emit('save')
+    await flushPromises()
+    expect(provider.create).toHaveBeenCalledWith('/itens', { codigo: 7, nome: 'Pluviômetro sede' })
+    wrapper.unmount()
+  })
+
+  it('sem o slot, nada extra é renderizado no form', async () => {
+    const { wrapper } = montar({ autoSelectSingle: false, canCreate: true, crudFields: campos })
+    await flushPromises()
+    await digitar(wrapper, 'Outro')
+    await input(wrapper).trigger('keydown', { key: 'Enter', code: 'Enter' })
+    await flushPromises()
+    expect(wrapper.findComponent(WCrudFormDialog).props('visible')).toBe(true)
+    expect(document.body.querySelector('.extra')).toBeNull()
     wrapper.unmount()
   })
 })

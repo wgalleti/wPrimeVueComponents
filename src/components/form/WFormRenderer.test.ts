@@ -980,3 +980,37 @@ describe('WFormRenderer — newRow', () => {
     expect(campo('d').style.getPropertyValue('--w-col-start')).toBe('1')
   })
 })
+
+describe('FieldDef type: fk — slot fk-after-fields-<campo>', () => {
+  // O stub expõe o que o WAutoCompleteFK recebe: renderiza o slot after-fields, se veio.
+  const FkStub = defineComponent({
+    name: 'WAutoCompleteFK',
+    setup(_, { slots }) {
+      return () =>
+        slots['after-fields']
+          ? slots['after-fields']({ formData: { nome: 'Sede' }, isEditing: false, setFormField: () => {} })
+          : null
+    },
+  })
+  const ponto: FieldDef = { field: 'ponto', label: 'Ponto', type: 'fk', endpoint: '/pontos' }
+
+  function montarFk(slots = {}) {
+    return mount(WFormRenderer, {
+      props: { fields: [ponto], formData: { ponto: null }, isEditing: false },
+      slots,
+      global: { plugins: [PrimeVue], stubs: { WAutoCompleteFK: FkStub } },
+    })
+  }
+
+  it('repassa o slot da tela para o cadastro embutido da FK', () => {
+    const w = montarFk({
+      'fk-after-fields-ponto': `<template #fk-after-fields-ponto="{ formData }"><p class="mapa">{{ formData.nome }}</p></template>`,
+    })
+    expect(w.find('.mapa').text()).toBe('Sede')
+  })
+
+  it('sem o slot da tela, a FK não recebe after-fields', () => {
+    const w = montarFk({ 'fk-after-fields-outro': '<p class="mapa">x</p>' })
+    expect(w.find('.mapa').exists()).toBe(false)
+  })
+})

@@ -103,6 +103,31 @@ import { pessoaColumns, pessoaForm } from '@/schemas/core/pessoa'
 />
 ```
 
+### Conteúdo abaixo dos campos do cadastro embutido (v2.12.0+)
+
+O sub-dialog de criar/editar repassa o slot `after-fields` do `WCrudFormDialog`. É para o que
+reage ao que está sendo digitado e não é campo: um mapa que marca o ponto, uma prévia, um aviso.
+O slot recebe `formData`, `isEditing` e `setFormField(campo, valor)` — escreva no form por ele.
+
+```vue
+<WAutoCompleteFK v-model="ponto" endpoint="/api/v1/pontos/" :crud="pontoCrud">
+  <template #after-fields="{ formData, setFormField }">
+    <MeuMapa
+      :latitude="formData.latitude"
+      :longitude="formData.longitude"
+      @update:coordenada="({ latitude, longitude }) => {
+        setFormField('latitude', latitude)
+        setFormField('longitude', longitude)
+      }"
+    />
+  </template>
+</WAutoCompleteFK>
+```
+
+Dentro de um `WFormRenderer` (FK declarada por `FieldDef`), o mesmo slot chega pelo nome
+`fk-after-fields-<campo>` — ver [WFormRenderer](./w-form-renderer.md#cadastro-embutido-da-fk-slot-fk-after-fields-campo).
+Sem o slot, o sub-dialog fica como sempre: só os campos.
+
 ## endpointParams
 
 Adicionado na **v0.3.3** para resolver um bug onde query strings no `endpoint` (ex: `/api/v1/produtos/?categoria=combustivel`) quebravam a URL de detalhe. O componente constroi URLs de detalhe concatenando `endpoint + id + /`, entao query strings no endpoint geravam URLs invalidas como `/api/v1/produtos/?categoria=combustivel019cea52.../`.
