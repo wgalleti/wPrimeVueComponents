@@ -42,12 +42,13 @@ html[data-w-look='fluent'] .p-toast-message-enter-active {
     transform var(--w-motion) var(--w-ease-out);
 }
 
-/* Modal: o maior overlay da tela ganha uma entrada mais presente (sobe e cresce com leve
-   mola) para o olho acompanhar de onde veio o foco. A opacidade segue a curva comum. */
+/* Modal: sobe de baixo da tela e assenta no centro, como uma folha. Curva longa e
+   desacelerada (sem rebote) para o trajeto ficar suave e limpo; a opacidade chega antes
+   do fim do trajeto, então o modal nunca "aparece" no meio do caminho. */
 html[data-w-look='fluent'] .p-dialog-enter-active {
   transition:
     opacity var(--w-motion) var(--w-ease-out),
-    transform var(--w-motion-modal) var(--w-ease-spring);
+    transform var(--w-motion-modal) var(--w-ease-sheet);
 }
 
 /* Saída mais curta que a entrada: o sistema responde rápido (fechar, dispensar). */
@@ -85,14 +86,14 @@ html[data-w-look='fluent'] .w-kpi-card--arrived > :not(.w-kpi-card__veil, .w-kpi
 
 /* ---- Deslocamento e escala: só sem preferência de movimento reduzido ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  /* Modal cresce do centro (exceção da regra de origem no gatilho), sem nascer de zero. */
+  /* Modal entra de baixo da tela (sem escala: o trajeto já diz de onde veio). */
   html[data-w-look='fluent'] .p-dialog-enter-from {
-    transform: translateY(var(--w-space-2)) scale(var(--w-scale-modal));
+    transform: translateY(var(--w-modal-rise));
   }
 
-  /* Na saída, só encolhe de leve: fechar é rápido e não precisa de trajeto. */
+  /* Na saída desce um trecho curto e some: fechar é rápido, sem refazer o trajeto. */
   html[data-w-look='fluent'] .p-dialog-leave-to {
-    transform: scale(var(--w-scale-enter));
+    transform: translateY(var(--w-space-6));
   }
 
   /* Overlay ancorado cresce a partir do gatilho. A origem NÃO é declarada aqui: o
