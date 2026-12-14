@@ -3133,7 +3133,7 @@
   grid-template-columns: 1fr;
   opacity: 1;
   visibility: visible;
-  transition-delay: 0s;
+  transition-delay: 0s; /* zero: abre sem atraso (o atraso é só na saída) */
 }
 
 .w-dock__command--compact .w-dock__reveal-inner {
