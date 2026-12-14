@@ -17,6 +17,9 @@ export interface CrudManagerConfig<T> {
   /** Nº de colunas do grid do form dialog (default 2). Campos usam `colSpan`
    *  para ocupar frações do grid; grupos podem sobrepor via `fieldGroup.columns`. */
   formColumns?: number
+  /** Contêiner do formulário de criar/editar: `'dialog'` (modal centrado, padrão)
+   *  ou `'drawer'` (gaveta à direita). A prop `formContainer` do `WCrudView` vence. */
+  formContainer?: 'dialog' | 'drawer'
   pk?: string
   pageSize?: number
   searchDebounce?: number

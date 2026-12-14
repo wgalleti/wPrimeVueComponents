@@ -173,7 +173,14 @@
           "type": "string | undefined",
           "required": false,
           "default": "\"480px\"",
-          "description": ""
+          "description": "Largura da janela: do dialog e, em `formContainer='drawer'`, da gaveta\n(que vira tela cheia abaixo de 599px)."
+        },
+        {
+          "name": "formContainer",
+          "type": "\"dialog\" | \"drawer\" | undefined",
+          "required": false,
+          "default": "\"dialog\"",
+          "description": "Contêiner do formulário: `'dialog'` (modal centrado, padrão) ou `'drawer'`\n(gaveta à direita). Mesmos slots, eventos, foco, Enter/Esc e botões.\nA gaveta não pendura no pane da aba (o Drawer do PrimeVue vai ao body)."
         },
         {
           "name": "formColumns",
@@ -428,6 +435,13 @@
           "description": ""
         },
         {
+          "name": "formContainer",
+          "type": "\"dialog\" | \"drawer\" | undefined",
+          "required": false,
+          "default": null,
+          "description": "Contêiner do formulário: `'dialog'` (modal, padrão) ou `'drawer'` (gaveta à\ndireita). Default: `formContainer` da config do useCrudManager."
+        },
+        {
           "name": "formColumns",
           "type": "number | undefined",
           "required": false,
@@ -576,7 +590,7 @@
         },
         {
           "name": "csvScope",
-          "type": "\"all\" | \"page\" | undefined",
+          "type": "\"page\" | \"all\" | undefined",
           "required": false,
           "default": "\"all\"",
           "description": ""
@@ -652,13 +666,8 @@
           "description": ""
         },
         {
-          "name": "update:selectedRow",
-          "type": "[value: Record<string, unknown> | null]",
-          "description": ""
-        },
-        {
-          "name": "update:collapsedGroups",
-          "type": "[value: string[]]",
+          "name": "row-click",
+          "type": "[data: Record<string, unknown>]",
           "description": ""
         },
         {
@@ -672,8 +681,13 @@
           "description": ""
         },
         {
-          "name": "row-click",
-          "type": "[data: Record<string, unknown>]",
+          "name": "update:selectedRow",
+          "type": "[value: Record<string, unknown> | null]",
+          "description": ""
+        },
+        {
+          "name": "update:collapsedGroups",
+          "type": "[value: string[]]",
           "description": ""
         }
       ],
@@ -1126,7 +1140,13 @@
           "description": ""
         }
       ],
-      "slots": []
+      "slots": [
+        {
+          "name": "after-fields",
+          "type": "{ formData: Record<string, unknown>; isEditing: boolean; setFormField: (field: string, value: unknown) => void; }",
+          "description": ""
+        }
+      ]
     },
     "WDatePicker": {
       "file": "src/components/form/WDatePicker.vue",
@@ -4440,7 +4460,7 @@
       "props": [
         {
           "name": "variant",
-          "type": "\"text\" | \"rows\" | \"card\" | \"block\" | undefined",
+          "type": "\"text\" | \"card\" | \"rows\" | \"block\" | undefined",
           "required": false,
           "default": "\"rows\"",
           "description": "`rows`: n linhas de tabela; `card`: bloco de card; `text`: n linhas de parágrafo;\n`block`: um retângulo só (figura de painel, área de gráfico)."

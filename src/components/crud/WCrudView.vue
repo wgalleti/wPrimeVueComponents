@@ -72,6 +72,9 @@ const props = withDefaults(
      *  Com `showHeader: false` a contagem vai para a toolbar. */
     hideCount?: boolean
     dialogWidth?: string
+    /** Contêiner do formulário: `'dialog'` (modal, padrão) ou `'drawer'` (gaveta à
+     *  direita). Default: `formContainer` da config do useCrudManager. */
+    formContainer?: 'dialog' | 'drawer'
     /** Nº de colunas do grid do form dialog (default: `formColumns` da config
      *  do useCrudManager, senão 2). */
     formColumns?: number
@@ -2106,6 +2109,7 @@ onMounted(() => {
         :saving="crud.saving.value"
         :disabled="crud.viewMode?.value ?? false"
         :width="dialogWidth"
+        :form-container="formContainer ?? crud.config.formContainer"
         :form-columns="formColumns ?? crud.config.formColumns"
         :keyboard-nav="crud.config.keyboardNav"
         :aside-width="asideWidth"

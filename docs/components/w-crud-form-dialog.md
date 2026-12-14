@@ -25,6 +25,16 @@ Normalmente voce nao usa este componente diretamente — o `WCrudView` ja o rend
 
 <ApiTable name="WCrudFormDialog" />
 
+## Formulario em gaveta
+
+`form-container="drawer"` troca o modal por uma gaveta a direita (`Drawer` do PrimeVue), sem
+mudar slots, eventos, foco inicial, Enter/Esc, botoes nem validacao. A largura e a da prop `width`;
+abaixo de 599px a gaveta ocupa a tela. No `WCrudView` a opcao e repassada por `form-container`.
+
+```vue
+<WCrudFormDialog form-container="drawer" width="560px" ... />
+```
+
 ## Tipos de Campo Suportados
 
 | Tipo | Componente PrimeVue | Descricao |

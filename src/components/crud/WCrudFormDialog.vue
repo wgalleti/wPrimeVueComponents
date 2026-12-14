@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import Dialog from 'primevue/dialog'
+import Drawer from 'primevue/drawer'
 import { useTabHost } from '@/types/routeTabs'
 import WButton from '@/components/ui/WButton.vue'
 import type { FieldDef } from '@/types/field'
@@ -20,7 +21,13 @@ const props = withDefaults(
     isEditing: boolean
     saving: boolean
     disabled?: boolean
+    /** Largura da janela: do dialog e, em `formContainer='drawer'`, da gaveta
+     *  (que vira tela cheia abaixo de 599px). */
     width?: string
+    /** Contêiner do formulário: `'dialog'` (modal centrado, padrão) ou `'drawer'`
+     *  (gaveta à direita). Mesmos slots, eventos, foco, Enter/Esc e botões.
+     *  A gaveta não pendura no pane da aba (o Drawer do PrimeVue vai ao body). */
+    formContainer?: 'dialog' | 'drawer'
     /** Nº de colunas do grid do form (repassado ao WFormRenderer; default 2). */
     formColumns?: number
     /** Navegação por teclado estilo desktop: foca o 1º campo ao abrir e o Enter
@@ -34,6 +41,7 @@ const props = withDefaults(
   }>(),
   {
     width: '480px',
+    formContainer: 'dialog',
     disabled: false,
     formColumns: undefined,
     asideWidth: undefined,
@@ -66,6 +74,24 @@ const { focusFirst, handleKeydown } = useFormKeyboardNav(formRef, {
   onSubmit: onSave,
 })
 
+const isDrawer = computed(() => props.formContainer === 'drawer')
+const containerProps = computed(() =>
+  isDrawer.value
+    ? {
+        position: 'right',
+        dismissable: false,
+        blockScroll: true,
+        class: 'w-crud-form-drawer',
+        style: { '--w-form-drawer-w': props.width },
+      }
+    : {
+        appendTo: tabHost?.hostEl.value ?? 'body',
+        style: { width: props.width },
+        draggable: false,
+        class: 'w-crud-form-dialog',
+      },
+)
+
 // Clear errors when dialog opens
 watch(
   () => props.visible,
@@ -78,14 +104,12 @@ watch(
 </script>
 
 <template>
-  <Dialog
-    :append-to="tabHost?.hostEl.value ?? 'body'"
+  <component
+    :is="isDrawer ? Drawer : Dialog"
+    v-bind="containerProps"
     :visible="visible"
     :header="title"
-    :style="{ width }"
     modal
-    :draggable="false"
-    class="w-crud-form-dialog"
     @update:visible="emit('update:visible', $event)"
     @show="focusFirst"
   >
@@ -161,5 +185,5 @@ watch(
         </slot>
       </div>
     </form>
-  </Dialog>
+  </component>
 </template>

@@ -324,6 +324,20 @@ do dialog). Ambos recebem `{ formData, isEditing }`.
 </WCrudView>
 ```
 
+## Formulário em gaveta
+
+Por padrão criar e editar abrem um modal. `form-container="drawer"` (ou `formContainer: 'drawer'`
+no config do `useCrudManager`; a prop vence) abre o mesmo formulario numa gaveta a direita: mesmos
+campos, slots, validacao, Enter/Esc e botoes. A largura da gaveta e a de `dialog-width` e, abaixo
+de 599px, ela vira tela cheia. Vale pelo uso: gaveta para editar olhando a lista; modal para tarefa curta.
+
+```vue
+<WCrudView :crud="crud" title="Produtos" dialog-width="560px" form-container="drawer" />
+```
+
+A gaveta nao pendura no pane da aba (o `Drawer` do PrimeVue vai ao `body`) e, com `#aside`,
+o painel empilha abaixo dos campos.
+
 ## Tabela e cards
 
 A visão alterna entre `table` (linha) e `cards` pelo botão da toolbar; `defaultView` decide a

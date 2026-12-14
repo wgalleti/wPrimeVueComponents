@@ -20,5 +20,20 @@ export default defineComponentMeta({
         saving: false,
       },
     },
+    {
+      name: 'Em gaveta',
+      props: {
+        visible: true,
+        title: 'Editar cliente',
+        formContainer: 'drawer',
+        fields: [
+          { field: 'nome', label: 'Nome', type: 'text', required: true },
+          { field: 'email', label: 'E-mail', type: 'text' },
+        ],
+        formData: { nome: 'Ana', email: 'ana@exemplo.com' },
+        isEditing: true,
+        saving: false,
+      },
+    },
   ],
 })

@@ -19,5 +19,12 @@ export default defineComponentMeta({
         composed: true,
       },
     },
+    {
+      name: 'Formulário em gaveta',
+      props: {
+        title: 'Clientes',
+        formContainer: 'drawer',
+      },
+    },
   ],
 })

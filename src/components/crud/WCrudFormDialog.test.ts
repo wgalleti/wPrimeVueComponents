@@ -147,3 +147,45 @@ describe('WCrudFormDialog — update:field', () => {
     w.unmount()
   })
 })
+
+describe('WCrudFormDialog — formContainer', () => {
+  async function abrir(props: Record<string, unknown> = {}) {
+    const w = montar({}, { formData: { nome: 'Ana', valor: 1 }, ...props })
+    await w.vm.$nextTick()
+    await w.vm.$nextTick()
+    return w
+  }
+
+  it('por padrão renderiza o Dialog, sem gaveta', async () => {
+    const w = await abrir()
+    expect(document.body.querySelector('.p-dialog.w-crud-form-dialog')).not.toBeNull()
+    expect(document.body.querySelector('.p-drawer')).toBeNull()
+    w.unmount()
+  })
+
+  it("formContainer='drawer' renderiza o Drawer com a largura da janela, sem Dialog", async () => {
+    const w = await abrir({ formContainer: 'drawer', width: '36rem' })
+    const gaveta = document.body.querySelector('.p-drawer.w-crud-form-drawer') as HTMLElement
+    expect(gaveta).not.toBeNull()
+    expect(gaveta.style.getPropertyValue('--w-form-drawer-w')).toBe('36rem')
+    expect(document.body.querySelector('.p-dialog')).toBeNull()
+    expect(document.body.querySelector('.p-drawer-title')?.textContent).toBe('Lançar')
+    w.unmount()
+  })
+
+  for (const formContainer of ['dialog', 'drawer']) {
+    it(`${formContainer}: Salvar emite save e Cancelar fecha`, async () => {
+      const w = await abrir({ formContainer })
+      const form = document.body.querySelector('form.w-crud-form') as HTMLFormElement
+      form.dispatchEvent(new Event('submit', { cancelable: true }))
+      await w.vm.$nextTick()
+      expect(w.emitted('save')).toHaveLength(1)
+      const cancelar = Array.from(form.querySelectorAll('button')).find((b) =>
+        b.textContent?.includes('Cancelar'),
+      ) as HTMLButtonElement
+      cancelar.click()
+      expect(w.emitted('update:visible')?.[0]).toEqual([false])
+      w.unmount()
+    })
+  }
+})

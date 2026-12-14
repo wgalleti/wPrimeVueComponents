@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { WCrudView, useCrudManager, useFormatters } from '@wgalleti/primevue-components'
+import { WCrudView, WSegmented, useCrudManager, useFormatters } from '@wgalleti/primevue-components'
 import type { ColumnDef, FieldDef, RowAction, KpiItem } from '@wgalleti/primevue-components'
 import Tag from 'primevue/tag'
 import { categorias } from '../mock/data'
@@ -93,6 +93,12 @@ const crud = useCrudManager<Produto>({
   rowActions,
   pageSize: 10,
 })
+
+const formContainer = ref<'dialog' | 'drawer'>('dialog')
+const containerOptions = [
+  { label: 'Modal', value: 'dialog', icon: 'pi pi-window-maximize' },
+  { label: 'Gaveta', value: 'drawer', icon: 'pi pi-arrow-left' },
+]
 </script>
 
 <template>
@@ -102,11 +108,23 @@ const crud = useCrudManager<Produto>({
     subtitle="FK, validacao, row actions customizadas, KPIs, linhas compostas"
     composed
     dialog-width="560px"
+    :form-container="formContainer"
     show-kpi
     kpi-icon="pi pi-shopping-cart"
     kpi-label="Total Produtos"
     :extra-kpis="extraKpis"
   >
+    <template #before-table>
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <span class="text-sm">Abrir formulário em:</span>
+        <WSegmented
+          v-model="formContainer"
+          :options="containerOptions"
+          size="sm"
+          aria-label="Abrir formulário em"
+        />
+      </div>
+    </template>
     <template #column-nome="{ data }">
       <div>
         <span class="font-semibold">{{ data.nome }}</span>

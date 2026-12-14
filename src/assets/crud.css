@@ -1926,6 +1926,63 @@
   min-height: var(--w-touch-h);
 }
 
+/* ---- Formulário em gaveta (onda 3) ------------------------------------- */
+
+/* `formContainer="drawer"`: a largura vem da prop `width` (a janela do formulário),
+   passada como --w-form-drawer-w. Abaixo de 599px a gaveta é a tela inteira. */
+.p-drawer-mask .p-drawer.w-crud-form-drawer {
+  width: min(var(--w-form-drawer-w), 100%);
+  background: var(--w-dialog-bg);
+  color: var(--w-fg);
+}
+
+.p-drawer.w-crud-form-drawer > .p-drawer-header {
+  padding-bottom: var(--w-space-2);
+}
+
+.p-drawer.w-crud-form-drawer > .p-drawer-content {
+  padding-bottom: var(--w-space-3);
+}
+
+/* O rodapé vai para o pé da gaveta, não logo depois do último campo. */
+.p-drawer.w-crud-form-drawer > .p-drawer-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.w-crud-form-drawer .w-crud-form {
+  flex: 1;
+}
+
+.w-crud-form-drawer .w-crud-form-footer {
+  margin-top: auto;
+}
+
+/* Gaveta estreita: o painel #aside empilha em qualquer viewport. */
+.w-crud-form-drawer .w-crud-form--with-aside {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 599px) {
+  .p-drawer-mask .p-drawer.w-crud-form-drawer {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Rodapé no alcance do polegar: ação primária cheia e por último. */
+  .w-crud-form-drawer .w-crud-form-footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    padding-bottom: max(var(--w-space-2), env(safe-area-inset-bottom));
+  }
+
+  .w-crud-form-drawer .w-crud-form-footer .p-button {
+    width: 100%;
+    justify-content: center;
+    min-height: var(--w-touch-h);
+  }
+}
+
 /* ---- Perfil fluent (onda 1) -------------------------------------------- */
 /* Cabeçalho legível (sem caixa alta nem caixa cinza), linha arejada e sem zebra.
    Desfaz também o `size="small"` do DataTable: o respiro vem de --w-cell-py. */

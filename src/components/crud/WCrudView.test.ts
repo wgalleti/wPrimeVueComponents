@@ -531,6 +531,38 @@ describe('WCrudView — slots do form dialog repassados pela tela', () => {
   })
 })
 
+describe('WCrudView — formContainer', () => {
+  async function abrir(config: Partial<CrudManagerConfig<Linha>>, props: Record<string, unknown>) {
+    const w = montar(config, props)
+    await flushPromises()
+    const crudView = w.findComponent(WCrudView)
+    ;(crudView.props('crud') as { openCreateDialog: () => void }).openCreateDialog()
+    await w.vm.$nextTick()
+    await w.vm.$nextTick()
+    return w
+  }
+
+  it('padrão abre o Dialog', async () => {
+    const w = await abrir({}, {})
+    expect(w.find('.p-dialog.w-crud-form-dialog').exists()).toBe(true)
+    expect(w.find('.p-drawer').exists()).toBe(false)
+    w.unmount()
+  })
+
+  it('prop formContainer="drawer" abre a gaveta', async () => {
+    const w = await abrir({}, { formContainer: 'drawer' })
+    expect(w.find('.p-drawer.w-crud-form-drawer form.w-crud-form').exists()).toBe(true)
+    expect(w.find('.p-dialog').exists()).toBe(false)
+    w.unmount()
+  })
+
+  it('config.formContainer vale quando a prop não vem', async () => {
+    const w = await abrir({ formContainer: 'drawer' }, {})
+    expect(w.find('.p-drawer.w-crud-form-drawer').exists()).toBe(true)
+    w.unmount()
+  })
+})
+
 describe('WCrudView — card pela largura da área da listagem', () => {
   type Callback = (entries: { target?: Element; contentRect: { width: number } }[]) => void
   let callbacks: Callback[] = []
