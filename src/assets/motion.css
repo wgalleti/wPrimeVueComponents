@@ -15,7 +15,7 @@
    deslocamento e escala só entram em `no-preference`.
    Opt-in: as regras sobre overlays e botões do PrimeVue só valem com o perfil
    `<html data-w-look="fluent">` (o visual clássico não muda num minor). A classe
-   `.w-row--flash` é nova e vale sempre — só anima quem a aplica.
+   `.w-row--flash` também só anima no perfil fluent (no clássico a classe é inerte).
    Desligar tudo: `--w-motion-fast`/`--w-motion` em 0s no app.
    ============================================================================= */
 
@@ -124,7 +124,7 @@ html[data-w-look='fluent'] .p-toast-message-enter-from {
      `.w-row--flash` ao <tr> por um instante (some sozinho; remova a classe no
      animationend ou deixe-a: a animação roda uma vez). Propósito: indicação de
      estado da própria linha, nunca da lista inteira. */
-  .w-row--flash > td {
+  html[data-w-look='fluent'] .w-row--flash > td {
     animation: w-row-flash var(--w-motion-slow) var(--w-ease-out);
   }
 

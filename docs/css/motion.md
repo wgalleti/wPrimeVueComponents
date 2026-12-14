@@ -8,7 +8,7 @@ vê "de vez em quando" e onde ele ajuda a entender o que aconteceu. Tudo mora em
 ::: tip Opt-in
 As regras sobre diálogo, gaveta, overlay, toast e botão só valem com o perfil visual novo
 (`<html data-w-look="fluent">`, ver [Visual](/guide/visual)). Sem ele, o PrimeVue anima como sempre.
-A classe `.w-row--flash` vale nos dois perfis: só anima a linha que a recebe.
+O realce de linha salva (`.w-row--flash`) também só anima no perfil fluent.
 :::
 
 ## O que anima, e por quê
