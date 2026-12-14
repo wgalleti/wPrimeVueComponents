@@ -47,7 +47,7 @@ html[data-w-look='fluent'] .p-toast-message-enter-active {
    do fim do trajeto, então o modal nunca "aparece" no meio do caminho. */
 html[data-w-look='fluent'] .p-dialog-enter-active {
   transition:
-    opacity var(--w-motion) var(--w-ease-out),
+    opacity var(--w-motion-slow) var(--w-ease-out),
     transform var(--w-motion-modal) var(--w-ease-sheet);
 }
 

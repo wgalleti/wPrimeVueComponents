@@ -15,7 +15,7 @@ O realce de linha salva (`.w-row--flash`) também só anima no perfil fluent.
 
 | Elemento | Classe do PrimeVue | Efeito | Entrada | Saída | Propósito |
 |---|---|---|---|---|---|
-| Diálogo | `.p-dialog-enter-*` / `-leave-*` | sobe de baixo da tela (`--w-modal-rise`) até o centro com curva longa sem rebote (`--w-ease-sheet`); a opacidade chega antes do fim. Sai descendo `--w-space-6` e sumindo | `--w-motion-modal` | `--w-motion-fast` | o olho acompanha para onde o foco foi |
+| Diálogo | `.p-dialog-enter-*` / `-leave-*` | sobe de baixo da tela (`--w-modal-rise`) até o centro com ease-out suave sem rebote (`--w-ease-sheet`); a opacidade (`--w-motion-slow`) chega antes do fim. Sai descendo `--w-space-6` e sumindo | `--w-motion-modal` | `--w-motion-fast` | o olho acompanha para onde o foco foi |
 | Gaveta | `.p-drawer-*` (por lado) | desliza do lado de origem; `full` usa escala | `--w-motion` | `--w-motion-fast` | continuidade espacial: sai por onde entrou |
 | Select, AutoComplete, DatePicker, Menu, TieredMenu, ContextMenu, Popover | `.p-anchored-overlay-*` | opacidade + escala a partir do gatilho (origem `top`/`bottom` vem do PrimeVue, inline) | `--w-motion` | `--w-motion-fast` | evitar mudança brusca |
 | Toast | `.p-toast-message-enter-*` | opacidade + sobe `--w-space-3` | `--w-motion` | a do PrimeVue | indicação de estado |
