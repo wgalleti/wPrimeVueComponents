@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.12.0](https://github.com/wgalleti/wPrimeVueComponents/compare/v2.11.0...v2.12.0) (2026-12-14)
+
+### Funcionalidades
+
+* **form:** forward an after-fields slot to the FK embedded form ([990bebf](https://github.com/wgalleti/wPrimeVueComponents/commit/990bebfe67900a7925faf6c6757896b78dda06bc))
 ## [2.11.0](https://github.com/wgalleti/wPrimeVueComponents/compare/v2.10.0...v2.11.0) (2026-12-07)
 
 ### Funcionalidades
