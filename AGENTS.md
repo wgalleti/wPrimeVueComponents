@@ -129,7 +129,7 @@ Lembrete: o deploy das docs roda a cada push na main — componente sem doc = bu
 ## Padrão de CSS (OBRIGATÓRIO — `yarn style:check` no CI)
 
 - **Todo valor sai de `src/assets/tokens.css`** pelo prefixo `--w-*` (cor, espaço, tipografia, raio, sombra, movimento, densidade, medidas de elemento). Nenhum CSS de componente escreve literal, lê `--p-*` direto ou o nome curto do app (`--fg`, `--space-2`) — `tokens.css` faz a ponte `app → PrimeVue → default`.
-- **CSS mora em `src/assets/<domínio>.css`** (`base`, `crud`, `form`, `ui`, `viz`, `tabs`, `markdown`, `touch` por último) — não em `<style>` do SFC, salvo bloco `scoped` pequeno e também só com tokens. Novo componente: classe `.w-<nome>` (BEM com `__` e `--`) no arquivo do domínio.
+- **CSS mora em `src/assets/<domínio>.css`** (`base`, `crud`, `form`, `ui`, `viz`, `tabs`, `markdown`, `motion`, `touch` por último) — não em `<style>` do SFC, salvo bloco `scoped` pequeno e também só com tokens. Novo componente: classe `.w-<nome>` (BEM com `__` e `--`) no arquivo do domínio.
 - **Zero utilitária Tailwind e zero `style=""` com literal nos templates**; `:style` só com `var(--w-*)` ou knob por instância (`--w-col-span`).
 - **Sem variante `.dark` à mão** — o tema vem pelo token.
 - **Literal só com exceção declarada**: comentário no fim da linha dizendo por quê (hoje: o que fica sobre a foto de satélite no `WMapSelect` e o palco do `WImageCropper`).

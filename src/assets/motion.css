@@ -1,0 +1,136 @@
+/* =============================================================================
+   motion.css — camada de movimento da suíte (onda 2 do visual fluente)
+
+   Regra de casa (skill movimento): tela de uso diário quase não anima. Aqui só
+   entra o que o usuário vê "de vez em quando" (diálogo, gaveta, menu, seletor,
+   toast) e o retorno ao gesto (botão afunda no clique). Linha da grade, filtro,
+   troca de aba e ação de teclado NÃO animam.
+
+   Técnica: o PrimeVue 4 anima overlay com `animation` (keyframe de 300ms, 500ms na
+   gaveta). Aqui trocamos por `transition` (interrompível: abrir e fechar rápido
+   reverte do ponto onde está), só `transform` + `opacity`, entrada mais lenta que
+   a saída, curva e duração por token. Mesmo modelo do WStackDialog (ui.css).
+
+   Movimento reduzido: o bloco comum fica só com opacidade (ajuda a entender);
+   deslocamento e escala só entram em `no-preference`.
+   Opt-in: as regras sobre overlays e botões do PrimeVue só valem com o perfil
+   `<html data-w-look="fluent">` (o visual clássico não muda num minor). A classe
+   `.w-row--flash` é nova e vale sempre — só anima quem a aplica.
+   Desligar tudo: `--w-motion-fast`/`--w-motion` em 0s no app.
+   ============================================================================= */
+
+/* ---- Base: troca keyframe por transição de opacidade (vale também em reduce) -- */
+
+/* Diálogo, gaveta, overlay ancorado (Select, AutoComplete, DatePicker, Menu,
+   TieredMenu, ContextMenu, Popover) e entrada do Toast. */
+html[data-w-look='fluent'] .p-dialog-enter-active,
+html[data-w-look='fluent'] .p-dialog-leave-active,
+html[data-w-look='fluent'] .p-drawer-enter-active,
+html[data-w-look='fluent'] .p-drawer-leave-active,
+html[data-w-look='fluent'] .p-anchored-overlay-enter-active,
+html[data-w-look='fluent'] .p-anchored-overlay-leave-active,
+html[data-w-look='fluent'] .p-toast-message-enter-active {
+  animation: none;
+}
+
+html[data-w-look='fluent'] .p-dialog-enter-active,
+html[data-w-look='fluent'] .p-drawer-enter-active,
+html[data-w-look='fluent'] .p-anchored-overlay-enter-active,
+html[data-w-look='fluent'] .p-toast-message-enter-active {
+  transition:
+    opacity var(--w-motion) var(--w-ease-out),
+    transform var(--w-motion) var(--w-ease-out);
+}
+
+/* Saída mais curta que a entrada: o sistema responde rápido (fechar, dispensar). */
+html[data-w-look='fluent'] .p-dialog-leave-active,
+html[data-w-look='fluent'] .p-drawer-leave-active,
+html[data-w-look='fluent'] .p-anchored-overlay-leave-active {
+  transition:
+    opacity var(--w-motion-fast) var(--w-ease),
+    transform var(--w-motion-fast) var(--w-ease);
+}
+
+html[data-w-look='fluent'] .p-dialog-enter-from,
+html[data-w-look='fluent'] .p-dialog-leave-to,
+html[data-w-look='fluent'] .p-drawer-enter-from,
+html[data-w-look='fluent'] .p-drawer-leave-to,
+html[data-w-look='fluent'] .p-anchored-overlay-enter-from,
+html[data-w-look='fluent'] .p-anchored-overlay-leave-to,
+html[data-w-look='fluent'] .p-toast-message-enter-from {
+  opacity: 0;
+}
+
+/* ---- Deslocamento e escala: só sem preferência de movimento reduzido ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Modal cresce do centro (exceção da regra de origem no gatilho), sem nascer de zero. */
+  html[data-w-look='fluent'] .p-dialog-enter-from,
+  html[data-w-look='fluent'] .p-dialog-leave-to {
+    transform: scale(var(--w-scale-enter));
+  }
+
+  /* Overlay ancorado cresce a partir do gatilho. `top` serve ao caso comum (abre
+     para baixo); o PrimeVue não expõe classe de "aberto para cima" neste ponto. */
+  html[data-w-look='fluent'] .p-anchored-overlay-enter-from,
+  html[data-w-look='fluent'] .p-anchored-overlay-leave-to {
+    transform: scale(var(--w-scale-enter));
+    transform-origin: top;
+  }
+
+  /* Gaveta: continuidade espacial, sai por onde entrou. Move na tela: ease-in-out. */
+  html[data-w-look='fluent'] .p-drawer-enter-active {
+    transition-timing-function: var(--w-ease-in-out);
+  }
+
+  html[data-w-look='fluent'] .p-drawer-left .p-drawer-enter-from,
+  html[data-w-look='fluent'] .p-drawer-left .p-drawer-leave-to {
+    transform: translateX(-100%);
+  }
+
+  html[data-w-look='fluent'] .p-drawer-right .p-drawer-enter-from,
+  html[data-w-look='fluent'] .p-drawer-right .p-drawer-leave-to {
+    transform: translateX(100%);
+  }
+
+  html[data-w-look='fluent'] .p-drawer-top .p-drawer-enter-from,
+  html[data-w-look='fluent'] .p-drawer-top .p-drawer-leave-to {
+    transform: translateY(-100%);
+  }
+
+  html[data-w-look='fluent'] .p-drawer-bottom .p-drawer-enter-from,
+  html[data-w-look='fluent'] .p-drawer-bottom .p-drawer-leave-to {
+    transform: translateY(100%);
+  }
+
+  html[data-w-look='fluent'] .p-drawer-full .p-drawer-enter-from,
+  html[data-w-look='fluent'] .p-drawer-full .p-drawer-leave-to {
+    transform: scale(var(--w-scale-enter));
+  }
+
+  /* Toast: entra de cima, curto. A saída fica com a do PrimeVue (ela recolhe a
+     altura e os vizinhos sobem sem pulo). */
+  html[data-w-look='fluent'] .p-toast-message-enter-from {
+    transform: translateY(calc(var(--w-space-3) * -1));
+  }
+
+  /* Retorno ao gesto: o botão afunda no clique. Só a descida anima; a volta é
+     imediata e preserva a transição de cor do tema. Vale também no toque. */
+  html[data-w-look='fluent'] .p-button:active:not(:disabled) {
+    scale: var(--w-scale-press);
+    transition: scale var(--w-motion-fast) var(--w-ease-out);
+  }
+
+  /* Realce de "salvo/novo" numa linha da grade: um componente aplica
+     `.w-row--flash` ao <tr> por um instante (some sozinho; remova a classe no
+     animationend ou deixe-a: a animação roda uma vez). Propósito: indicação de
+     estado da própria linha, nunca da lista inteira. */
+  .w-row--flash > td {
+    animation: w-row-flash var(--w-motion-slow) var(--w-ease-out);
+  }
+
+  @keyframes w-row-flash {
+    from {
+      background-color: var(--w-success-soft);
+    }
+  }
+}

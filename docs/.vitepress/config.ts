@@ -161,6 +161,7 @@ export default defineConfig({
         text: 'CSS',
         items: [
           { text: 'Classes CSS', link: '/css/classes' },
+          { text: 'Movimento', link: '/css/motion' },
         ],
       },
     ],

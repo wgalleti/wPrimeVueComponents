@@ -9,6 +9,7 @@ import './assets/ui.css'
 import './assets/viz.css'
 import './assets/tabs.css'
 import './assets/markdown.css'
+import './assets/motion.css'
 import './assets/touch.css'
 
 // Plugin
