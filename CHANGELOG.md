@@ -2,6 +2,30 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.13.0](https://github.com/wgalleti/wPrimeVueComponents/compare/v2.12.0...v2.13.0) (2026-12-14)
+
+### Funcionalidades
+
+* **build:** ship the stylesheet split by domain ([c2c0d74](https://github.com/wgalleti/wPrimeVueComponents/commit/c2c0d74e70e15fc2277c03718a9b06b7fd05c41f))
+* **crud:** highlight the row that was just saved ([5128a55](https://github.com/wgalleti/wPrimeVueComponents/commit/5128a55e925004685b3e8fb8dcc9e645caa008ba))
+* **crud:** open the CRUD form in a side drawer ([7c00efa](https://github.com/wgalleti/wPrimeVueComponents/commit/7c00efa8d72528b9152977b88d128b035f51bd69))
+* **theme:** add the opt-in fluent look and a token-aligned preset ([1c3b6ce](https://github.com/wgalleti/wPrimeVueComponents/commit/1c3b6ce269124f6dfacc610df9e35782f4b98aaa))
+* **ui:** add an opt-in motion layer for overlays and buttons ([6fdc33c](https://github.com/wgalleti/wPrimeVueComponents/commit/6fdc33c7dec0f5174e768d929a99b6e2f8f1edb6))
+* **ui:** bring the modal up from the bottom of the screen ([b2f9577](https://github.com/wgalleti/wPrimeVueComponents/commit/b2f95773b61e7c3846457e2ea781a7b3294139fc))
+* **ui:** fade content in after the skeleton and respect flipped overlays ([40c5671](https://github.com/wgalleti/wPrimeVueComponents/commit/40c56719ee27ff530135622fa0b97c0a37ce2519))
+* **ui:** give the modal a more noticeable opening under the fluent look ([ed29108](https://github.com/wgalleti/wPrimeVueComponents/commit/ed291089cb0c5bca504b175c0b040a42d8e47a5d))
+
+### Correções
+
+* **ui:** declare the zero transition delay of the compact dock ([0825fc0](https://github.com/wgalleti/wPrimeVueComponents/commit/0825fc0a823d8a030b765bd52a20cf2cde9be385))
+* **ui:** keep the saved-row highlight inside the fluent look ([09c5361](https://github.com/wgalleti/wPrimeVueComponents/commit/09c5361b414f905a16c4512cdd4cec9630176601))
+* **ui:** slow the modal rise so the path is visible ([cd30f21](https://github.com/wgalleti/wPrimeVueComponents/commit/cd30f21849419cf00dbda7b54927ae1376ac587f))
+
+### Documentação
+
+* move project instructions to AGENTS.md and fix the stack description ([79c2e5b](https://github.com/wgalleti/wPrimeVueComponents/commit/79c2e5b2e8ccad8eec01c466ab19765b151fa6cf))
+* record the fluent visual front (context, tasks, validation) ([c7ef53b](https://github.com/wgalleti/wPrimeVueComponents/commit/c7ef53bb236397a297930cc4a8d3e072f946d8bb))
+* update the fluent front pending list ([8d08e39](https://github.com/wgalleti/wPrimeVueComponents/commit/8d08e39ed661e7d991d8f3706bdcedabb7eed60c))
 ## [2.12.0](https://github.com/wgalleti/wPrimeVueComponents/compare/v2.11.0...v2.12.0) (2026-12-14)
 
 ### Funcionalidades
