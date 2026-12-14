@@ -17,8 +17,9 @@ O realce de linha salva (`.w-row--flash`) também só anima no perfil fluent.
 |---|---|---|---|---|---|
 | Diálogo | `.p-dialog-enter-*` / `-leave-*` | opacidade + escala de `--w-scale-enter` a 1, do centro | `--w-motion` | `--w-motion-fast` | evitar mudança brusca |
 | Gaveta | `.p-drawer-*` (por lado) | desliza do lado de origem; `full` usa escala | `--w-motion` | `--w-motion-fast` | continuidade espacial: sai por onde entrou |
-| Select, AutoComplete, DatePicker, Menu, TieredMenu, ContextMenu, Popover | `.p-anchored-overlay-*` | opacidade + escala a partir do topo (gatilho) | `--w-motion` | `--w-motion-fast` | evitar mudança brusca |
+| Select, AutoComplete, DatePicker, Menu, TieredMenu, ContextMenu, Popover | `.p-anchored-overlay-*` | opacidade + escala a partir do gatilho (origem `top`/`bottom` vem do PrimeVue, inline) | `--w-motion` | `--w-motion-fast` | evitar mudança brusca |
 | Toast | `.p-toast-message-enter-*` | opacidade + sobe `--w-space-3` | `--w-motion` | a do PrimeVue | indicação de estado |
+| Conteúdo no lugar do esqueleto (`.w-kpi-card--arrived`, classe solta `.w-fade-in`) | — | só opacidade (também em movimento reduzido) | `--w-motion` | — | evitar mudança brusca |
 | Botão (`.p-button:active`) | — | afunda até `--w-scale-press` | `--w-motion-fast` | imediata | retorno ao gesto |
 | Linha da grade (`.w-row--flash`) | — | realce `--w-success-soft` que se desfaz | `--w-motion-slow` | — | indicação de estado da própria linha |
 
@@ -54,6 +55,6 @@ Tokens em `tokens.css`, bloco "Movimento":
 
 ## Limites conhecidos
 
-- O overlay ancorado sempre cresce a partir do topo, mesmo quando abre para cima.
+- A troca esqueleto → conteúdo do `WCrudView` ainda não faz fade (o `WKpiCard` faz); use `.w-fade-in` no conteúdo que entra.
 - A saída do Toast mantém a animação do PrimeVue, que recolhe a altura para os vizinhos subirem
   sem pulo.

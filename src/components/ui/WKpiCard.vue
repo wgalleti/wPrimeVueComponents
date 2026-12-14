@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
 import Skeleton from 'primevue/skeleton'
 import type { RouteLocationRaw } from 'vue-router'
 
@@ -79,6 +79,11 @@ const { showSkeleton } = useDelayedLoading(() => !!loader && !!props.loading, {
   minDuration: loader?.minDuration,
 })
 const esqueleto = computed(() => !loader && props.loading)
+/** Marca que o conteúdo acabou de substituir o esqueleto: o perfil fluent o faz entrar com fade (motion.css). */
+const chegou = ref(false)
+watch(esqueleto, (agora, antes) => {
+  if (antes && !agora) chegou.value = true
+})
 
 /** Sob o véu o card não age: engole clique (inclusive o de RouterLink) e Enter/Espaço antes de o root vê-los. */
 function bloquear(event: MouseEvent | KeyboardEvent) {
@@ -104,6 +109,7 @@ function bloquear(event: MouseEvent | KeyboardEvent) {
         'w-kpi-card--active': active,
         'w-kpi-card--tint-value': tint === 'value',
         'w-kpi-card--brand-loader': loader,
+        'w-kpi-card--arrived': chegou,
       },
     ]"
     :aria-busy="showSkeleton ? 'true' : undefined"

@@ -61,6 +61,20 @@ html[data-w-look='fluent'] .p-toast-message-enter-from {
   opacity: 0;
 }
 
+/* ---- Chegada do conteúdo no lugar do esqueleto ------------------------------- */
+/* Só opacidade (vale também em movimento reduzido). `.w-fade-in` é a classe solta,
+   para quem troca esqueleto por conteúdo num `v-if` e quer o mesmo fade. */
+@keyframes w-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+html[data-w-look='fluent'] .w-fade-in,
+html[data-w-look='fluent'] .w-kpi-card--arrived > :not(.w-kpi-card__veil, .w-kpi-card__loading) {
+  animation: w-fade-in var(--w-motion) var(--w-ease-out) both;
+}
+
 /* ---- Deslocamento e escala: só sem preferência de movimento reduzido ---------- */
 @media (prefers-reduced-motion: no-preference) {
   /* Modal cresce do centro (exceção da regra de origem no gatilho), sem nascer de zero. */
@@ -69,12 +83,12 @@ html[data-w-look='fluent'] .p-toast-message-enter-from {
     transform: scale(var(--w-scale-enter));
   }
 
-  /* Overlay ancorado cresce a partir do gatilho. `top` serve ao caso comum (abre
-     para baixo); o PrimeVue não expõe classe de "aberto para cima" neste ponto. */
+  /* Overlay ancorado cresce a partir do gatilho. A origem NÃO é declarada aqui: o
+     `absolutePosition`/`relativePosition` do PrimeVue grava `style.transformOrigin`
+     ("top" ou "bottom", conforme abriu para baixo ou para cima) inline no overlay. */
   html[data-w-look='fluent'] .p-anchored-overlay-enter-from,
   html[data-w-look='fluent'] .p-anchored-overlay-leave-to {
     transform: scale(var(--w-scale-enter));
-    transform-origin: top;
   }
 
   /* Gaveta: continuidade espacial, sai por onde entrou. Move na tela: ease-in-out. */
