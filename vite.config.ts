@@ -7,7 +7,18 @@ import dts from 'vite-plugin-dts'
 import { resolve } from 'path'
 
 // Mesma ordem do `src/index.ts` (cascata): tokens e base primeiro, touch por último.
-const STYLE_DOMAINS = ['tokens', 'base', 'crud', 'form', 'ui', 'viz', 'tabs', 'markdown', 'motion', 'touch']
+const STYLE_DOMAINS = [
+  'tokens',
+  'base',
+  'crud',
+  'form',
+  'ui',
+  'viz',
+  'tabs',
+  'markdown',
+  'motion',
+  'touch',
+]
 
 // CSS por domínio em `dist/style/<domínio>.css` (export `./style/*`), além do agregado
 // `style.css`. `map.css` é o leaflet de terceiros, que o WMapSelect importa.
@@ -18,13 +29,17 @@ function perDomainStyles(): Plugin {
     apply: 'build',
     async closeBundle() {
       // domínio novo em src/assets sem entrada aqui sumiria do `./style/*` em silêncio
-      const missing = readdirSync(resolve(import.meta.dirname, 'src/assets'))
-        .filter((f) => f.endsWith('.css') && !STYLE_DOMAINS.includes(f.slice(0, -4)))
-      if (missing.length) throw new Error(`STYLE_DOMAINS (vite.config.ts) não lista: ${missing.join(', ')}`)
+      const missing = readdirSync(resolve(import.meta.dirname, 'src/assets')).filter(
+        (f) => f.endsWith('.css') && !STYLE_DOMAINS.includes(f.slice(0, -4)),
+      )
+      if (missing.length)
+        throw new Error(`STYLE_DOMAINS (vite.config.ts) não lista: ${missing.join(', ')}`)
       const out = resolve(import.meta.dirname, 'dist/style')
       mkdirSync(out, { recursive: true })
       const sources = [
-        ...STYLE_DOMAINS.map((d) => [d, resolve(import.meta.dirname, `src/assets/${d}.css`)] as const),
+        ...STYLE_DOMAINS.map(
+          (d) => [d, resolve(import.meta.dirname, `src/assets/${d}.css`)] as const,
+        ),
         ['map', resolve(import.meta.dirname, 'node_modules/leaflet/dist/leaflet.css')] as const,
       ]
       for (const [name, file] of sources) {
