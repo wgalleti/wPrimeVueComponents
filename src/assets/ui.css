@@ -3529,3 +3529,11 @@
     transform: none;
   }
 }
+
+/* ---- Perfil fluent (onda 1) -------------------------------------------- */
+/* Cartão: a hierarquia vem da sombra suave; a borda vira só um fio de contorno. */
+html[data-w-look='fluent'] .w-kpi-card,
+html[data-w-look='fluent'] .w-info-card {
+  border-color: var(--w-line-subtle);
+  box-shadow: var(--w-shadow-sm);
+}

@@ -33,6 +33,7 @@ export default defineConfig({
           { text: 'Migração entre versões', link: '/migration' },
           { text: 'API gRPC (Connect)', link: '/guide/grpc-connect' },
           { text: 'Playground local', link: '/guide/playground' },
+          { text: 'Visual (fluent e preset)', link: '/guide/visual' },
         ],
       },
       {

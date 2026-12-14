@@ -835,3 +835,17 @@
   grid-column: 1 / -1;
   margin-top: calc(var(--w-space-1) - var(--w-space-4));
 }
+
+/* ---- Perfil fluent (onda 1) -------------------------------------------- */
+/* Foco em anel suave nos campos do formulário (o contorno do tema fica por baixo). */
+html[data-w-look='fluent'] .w-crud-form .p-inputtext:focus-visible,
+html[data-w-look='fluent'] .w-crud-form .p-select:focus-within,
+html[data-w-look='fluent'] .w-crud-form .p-multiselect:focus-within,
+html[data-w-look='fluent'] .w-crud-form .p-inputnumber-input:focus-visible {
+  box-shadow: var(--w-focus-ring-shadow);
+}
+
+html[data-w-look='fluent'] .w-datepicker-panel,
+html[data-w-look='fluent'] .w-autocompletefk-toolbar {
+  box-shadow: var(--w-shadow-md);
+}

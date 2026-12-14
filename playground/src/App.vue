@@ -34,6 +34,19 @@ function toggleTheme() {
   isDark.value = !isDark.value
   document.documentElement.classList.toggle('dark', isDark.value)
 }
+
+const isFluent = ref(document.documentElement.dataset.wLook === 'fluent')
+
+function toggleLook() {
+  isFluent.value = !isFluent.value
+  if (isFluent.value) document.documentElement.dataset.wLook = 'fluent'
+  else delete document.documentElement.dataset.wLook
+  try {
+    localStorage.setItem('w-look', isFluent.value ? 'fluent' : 'classic')
+  } catch {
+    /* sem storage: vale só nesta sessão */
+  }
+}
 </script>
 
 <template>
@@ -90,6 +103,14 @@ function toggleTheme() {
         >
           <i :class="isDark ? 'pi pi-sun' : 'pi pi-moon'" class="text-sm" />
           {{ isDark ? 'Modo claro' : 'Modo escuro' }}
+        </button>
+        <button
+          class="w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-xs font-medium text-[#9ca3af] hover:text-white hover:bg-white/[0.05] transition-colors duration-150"
+          :aria-pressed="isFluent"
+          @click="toggleLook"
+        >
+          <i class="pi pi-palette text-sm" />
+          Visual: {{ isFluent ? 'fluent' : 'clássico' }}
         </button>
       </div>
     </aside>

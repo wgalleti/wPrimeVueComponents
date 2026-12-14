@@ -258,3 +258,20 @@
     transition: none;
   }
 }
+
+/* ---- Perfil fluent (onda 1) -------------------------------------------- */
+/* Diálogo e overlays do PrimeVue: sombra em camadas no lugar da borda dura. */
+html[data-w-look='fluent'] .p-dialog {
+  border-color: transparent;
+  border-radius: var(--w-radius-xl);
+  box-shadow: var(--w-shadow-lg);
+}
+
+html[data-w-look='fluent'] .p-select-overlay,
+html[data-w-look='fluent'] .p-multiselect-overlay,
+html[data-w-look='fluent'] .p-popover,
+html[data-w-look='fluent'] .p-datepicker-panel {
+  border-color: var(--w-line-subtle);
+  border-radius: var(--w-radius-lg);
+  box-shadow: var(--w-shadow-md);
+}

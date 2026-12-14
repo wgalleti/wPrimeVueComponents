@@ -1,6 +1,5 @@
 import { createApp } from 'vue'
 import PrimeVue from 'primevue/config'
-import Aura from '@primevue/themes/aura'
 import { definePreset } from '@primevue/themes'
 import ToastService from 'primevue/toastservice'
 import ConfirmationService from 'primevue/confirmationservice'
@@ -9,6 +8,7 @@ import 'primeicons/primeicons.css'
 import './assets/styles/main.css'
 
 import { WPrimeVuePlugin } from '@wgalleti/primevue-components'
+import { WPreset } from '@wgalleti/primevue-components/preset'
 import { api } from './plugins/axios'
 import { router } from './router'
 import App from './App.vue'
@@ -29,7 +29,7 @@ const carbonSurface = {
   950: '#0b0d10',
 }
 
-const WorkHardPreset = definePreset(Aura, {
+const WorkHardPreset = definePreset(WPreset, {
   semantic: {
     primary: {
       50: '#fff7ed',
@@ -50,6 +50,14 @@ const WorkHardPreset = definePreset(Aura, {
     },
   },
 })
+
+// Visual clássico/fluent: atributo no <html> antes da primeira pintura (como a densidade).
+try {
+  const look = localStorage.getItem('w-look')
+  if (look === 'fluent') document.documentElement.dataset.wLook = look
+} catch {
+  /* sem storage: fica no clássico */
+}
 
 const app = createApp(App)
 

@@ -1925,3 +1925,41 @@
   justify-content: center;
   min-height: var(--w-touch-h);
 }
+
+/* ---- Perfil fluent (onda 1) -------------------------------------------- */
+/* Cabeçalho legível (sem caixa alta nem caixa cinza), linha arejada e sem zebra.
+   Desfaz também o `size="small"` do DataTable: o respiro vem de --w-cell-py. */
+html[data-w-look='fluent'] .w-crud-table .p-datatable-thead > tr > th {
+  font-size: var(--w-text-xs);
+  font-weight: var(--w-fw-medium);
+  text-transform: none;
+  letter-spacing: normal;
+  background: transparent;
+  padding-top: var(--w-space-3);
+  padding-bottom: var(--w-space-3);
+}
+
+html[data-w-look='fluent'] .w-crud-table .p-datatable-tbody > tr > td {
+  padding-top: var(--w-cell-py);
+  padding-bottom: var(--w-cell-py);
+  border-color: var(--w-line-subtle);
+}
+
+html[data-w-look='fluent'] .w-crud-table .p-datatable-tbody > tr:hover:not(.p-datatable-row-selected) {
+  background: var(--w-row-hover);
+}
+
+html[data-w-look='fluent'] .w-crud-kpi-label {
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+html[data-w-look='fluent'] .w-crud-kpi {
+  border-color: var(--w-line-subtle);
+  box-shadow: var(--w-shadow-sm);
+}
+
+html[data-w-look='fluent'] .p-dialog.w-crud-form-dialog {
+  border-color: transparent;
+  box-shadow: var(--w-shadow-lg);
+}

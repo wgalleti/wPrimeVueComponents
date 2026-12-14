@@ -28,6 +28,8 @@ export default defineConfig({
         components: resolve(import.meta.dirname, 'src/components/index.ts'),
         composables: resolve(import.meta.dirname, 'src/composables/index.ts'),
         types: resolve(import.meta.dirname, 'src/types/index.ts'),
+        // Preset do PrimeVue alinhado aos tokens: `@wgalleti/primevue-components/preset`.
+        preset: resolve(import.meta.dirname, 'src/preset/index.ts'),
         // Plugins Vite (Node) para o app consumidor: `@wgalleti/primevue-components/vite`.
         vite: resolve(import.meta.dirname, 'src/vite/index.ts'),
         // Provedor gRPC (Connect): subpath próprio para o projeto REST não precisar dos peers.
@@ -70,6 +72,8 @@ export default defineConfig({
         /^markdown-it-.*/,
         /^highlight\.js.*/,
         /^primevue\/.*/,
+        // peer opcional do entry `./preset`: o app consumidor o instala
+        /^@primeuix\/.*/,
         // dependência como as de cima; embutida, o preserveModules a gravaria em dist/node_modules,
         // pasta que o npm pack descarta.
         /^maska(\/.*)?$/,

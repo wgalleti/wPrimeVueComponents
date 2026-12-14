@@ -157,6 +157,14 @@
     0 0 0 1px rgb(15 23 42 / 8%)
   );
   --w-shadow-hover: var(--shadow-hover, 0 18px 40px -26px rgb(15 23 42 / 50%));
+  /* Cor-base das sombras em camadas do perfil fluent: parte do fundo e escurece, então
+     vale nos dois temas sem variante escura. */
+  --w-shadow-ink: var(--shadow-ink, color-mix(in oklch, black 80%, var(--w-surface)));
+  --w-shadow-sm: var(--shadow-sm, 0 1px 3px rgb(15 23 42 / 8%), 0 1px 2px rgb(15 23 42 / 5%));
+  /* Anel de foco (o preset do PrimeVue lê estes três): padrão = o do Aura. */
+  --w-focus-ring-w: var(--focus-ring-w, 1px);
+  --w-focus-ring-offset: var(--focus-ring-offset, 2px);
+  --w-focus-ring-shadow: var(--focus-ring-shadow, none);
   /* Fundo do diálogo do tema: o rodapé fixo do formulário precisa casar com ele. */
   --w-dialog-bg: var(--p-dialog-background, var(--w-surface));
   --w-overlay-shadow: var(--p-overlay-popover-shadow, var(--w-shadow-md));
@@ -308,6 +316,62 @@ html[data-density='compact'] {
   --w-cell-py: var(--cell-py, 0.4375rem);
   --w-card-pad: var(--card-pad, 1rem);
   --w-field-gap: var(--field-gap, 0.25rem);
+}
+
+/* Perfil fluent: <html data-w-look="fluent">. Opt-in, como a densidade — o visual
+   padrão não muda. Raios maiores, hierarquia por sombra em camadas (não por borda
+   dura), sem zebrado, hover sutil, saída de movimento com curva própria e controles
+   mais arejados. A cadeia lê o nome curto do app primeiro, então quem já o define
+   continua mandando. Combina com data-density (a densidade vence nos controles). */
+html[data-w-look='fluent'] {
+  --w-radius-xs: var(--radius-xs, 0.25rem);
+  --w-radius-sm: var(--radius-sm, 0.5rem);
+  --w-radius: var(--radius, 0.625rem);
+  --w-radius-md: var(--radius-md, 0.625rem);
+  --w-radius-lg: var(--radius-lg, 0.875rem);
+  --w-radius-xl: var(--radius-xl, var(--raio, 1.25rem));
+
+  --w-shadow-xs: var(
+    --shadow-xs,
+    0 1px 2px color-mix(in oklch, var(--w-shadow-ink) 6%, transparent)
+  );
+  --w-shadow-sm: var(
+    --shadow-sm,
+    0 1px 2px color-mix(in oklch, var(--w-shadow-ink) 6%, transparent),
+    0 2px 6px color-mix(in oklch, var(--w-shadow-ink) 5%, transparent)
+  );
+  --w-shadow-md: var(
+    --shadow-md,
+    0 1px 2px color-mix(in oklch, var(--w-shadow-ink) 5%, transparent),
+    0 4px 8px color-mix(in oklch, var(--w-shadow-ink) 6%, transparent),
+    0 12px 24px -4px color-mix(in oklch, var(--w-shadow-ink) 8%, transparent)
+  );
+  --w-shadow-lg: var(
+    --shadow-lg,
+    0 2px 4px color-mix(in oklch, var(--w-shadow-ink) 6%, transparent),
+    0 8px 16px color-mix(in oklch, var(--w-shadow-ink) 8%, transparent),
+    0 28px 56px -8px color-mix(in oklch, var(--w-shadow-ink) 16%, transparent)
+  );
+  --w-shadow-hover: var(
+    --shadow-hover,
+    0 2px 4px color-mix(in oklch, var(--w-shadow-ink) 6%, transparent),
+    0 12px 28px -6px color-mix(in oklch, var(--w-shadow-ink) 14%, transparent)
+  );
+  --w-focus-ring-w: var(--focus-ring-w, 2px);
+  --w-focus-ring-offset: var(--focus-ring-offset, 1px);
+  --w-focus-ring-shadow: var(
+    --focus-ring-shadow,
+    0 0 0 4px color-mix(in oklch, var(--w-primary) 18%, transparent)
+  );
+
+  --w-control-h: var(--control-h, 2.5rem);
+  --w-control-h-sm: var(--control-h-sm, 2.125rem);
+  --w-cell-py: var(--cell-py, 0.875rem);
+  --w-card-pad: var(--card-pad, 1.5rem);
+
+  --w-ease: var(--ease, cubic-bezier(0.2, 0, 0, 1));
+  --w-zebra: transparent;
+  --w-row-hover: color-mix(in oklch, var(--w-primary) 6%, transparent);
 }
 
 /* Faixas de largura da suíte — media query não aceita var(); os cortes ficam
