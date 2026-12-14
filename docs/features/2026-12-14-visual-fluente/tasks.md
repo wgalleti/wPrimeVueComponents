@@ -9,7 +9,7 @@
 - [x] 4 — CSS por domínio (`./style/<domínio>.css`, `map.css` = leaflet); exemplo só-CRUD 10,4 KB gzip vs 33,5 KB do agregado
 
 ## Pendências conhecidas
-- Nenhum componente aplica `.w-row--flash` ainda (precisa de um `.vue` marcar a linha salva).
-- Fade skeleton → conteúdo não feito: `WSkeleton`/`WLoader` trocam por `v-if` sem classe no conteúdo.
+- `.w-row--flash`: aplicado pelo `WCrudView` após salvar (tabela); cards e edição inline por célula não piscam.
+- Fade skeleton → conteúdo: só no `WKpiCard` e na classe `.w-fade-in`. O `WCrudView` fica sem, de propósito: a troca acontece a cada página e filtro.
 - O `Drawer` do PrimeVue 4 não tem `appendTo`: a gaveta vai ao `body`, não ao pane da aba (`useTabHost`).
-- Overlay ancorado sempre cresce do topo, mesmo quando abre para cima.
+- Overlay ancorado: origem calculada pelo PrimeVue (inline), cresce de baixo quando abre para cima — não conferido no navegador.
