@@ -12,7 +12,7 @@ Biblioteca de componentes Vue 3 baseada em PrimeVue 4 para padronizar componente
 | UI Base | PrimeVue 4.x em modo **styled** (preset sobre Aura; peer `^4.2.0`). PrimeVue 5 fora de escopo por decisão de investimento |
 | Styling | CSS próprio por tokens `--w-*` em `src/assets/*.css` (ver "Padrão de CSS"). Sem Tailwind no pacote; o playground usa Tailwind 3.4 só para a casca |
 | Language | TypeScript 5.7+ (strict mode) |
-| Build | Vite 6.x (library mode) |
+| Build | Vite 8.x (library mode) |
 | HTTP | Axios 1.x (injetado via plugin, NÃO bundleado) |
 | Dates | dayjs 1.x |
 | Masks | maska 3.x |
@@ -91,6 +91,7 @@ A pasta `components/` é organizada por domínio. Novos componentes que não sej
 - Peer dependencies: vue, primevue, axios, dayjs (NÃO bundlear)
 - Dependencies bundleadas: maska
 - package.json exports: `"."`, `"./components"`, `"./composables"`, `"./types"`
+- CSS: `"./style.css"` (agregado) e `"./style/*"` (um arquivo por domínio em `dist/style/`, gerado pelo plugin `perDomainStyles` do `vite.config.ts`; `map.css` = leaflet). Domínio novo em `src/assets/` entra na lista `STYLE_DOMAINS` do plugin, na ordem do `src/index.ts`
 
 ## Development
 

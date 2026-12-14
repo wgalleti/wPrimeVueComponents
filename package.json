@@ -46,6 +46,7 @@
       "require": "./dist/preset.cjs"
     },
     "./style.css": "./dist/primevue-components.css",
+    "./style/*": "./dist/style/*",
     "./connect": {
       "types": "./dist/connect.d.ts",
       "import": "./dist/connect.js",
@@ -169,6 +170,7 @@
     "eslint-plugin-vue": "~10.10.0",
     "globals": "^17.11.0",
     "jsdom": "^30.0.1",
+    "lightningcss": "^1.33.0",
     "prettier": "^3.4.0",
     "primeicons": "^7.0.0",
     "primevue": "^4.2.0",
