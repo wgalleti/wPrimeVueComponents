@@ -849,12 +849,31 @@ watch(
   },
 )
 
+// Realce da linha recém-salva (`.w-row--flash`; só anima no perfil fluent). Sai depois de
+// FLASH_MS (= --w-motion-slow) ou no próximo save.
+const FLASH_MS = 400
+const flashId = ref<unknown>(null)
+let flashTimer: ReturnType<typeof setTimeout> | undefined
+
+async function saveAndFlash() {
+  const saved = await props.crud.save()
+  if (!saved) return
+  clearTimeout(flashTimer)
+  flashId.value = (saved as Record<string, unknown>)[props.crud.config.pk || 'id'] ?? null
+  flashTimer = setTimeout(() => (flashId.value = null), FLASH_MS)
+}
+
 // Seleção múltipla: o DataTable não destaca a linha ativa sozinho.
 function rowClass(row: Record<string, unknown>) {
   const pk = props.crud.config.pk || 'id'
-  return isMultiSelect.value && selectedRow.value?.[pk] === row[pk]
-    ? 'p-datatable-row-selected'
-    : undefined
+  return (
+    [
+      isMultiSelect.value && selectedRow.value?.[pk] === row[pk] ? 'p-datatable-row-selected' : '',
+      flashId.value != null && flashId.value === row[pk] ? 'w-row--flash' : '',
+    ]
+      .filter(Boolean)
+      .join(' ') || undefined
+  )
 }
 
 function onTableRowClick(e: { originalEvent: Event; data: Record<string, unknown> }) {
@@ -1279,6 +1298,7 @@ if (urlSync && urlDialogOn()) {
   }
 }
 onBeforeUnmount(() => {
+  clearTimeout(flashTimer)
   unmounted = true
   dialogSeq++
 })
@@ -2120,7 +2140,7 @@ onMounted(() => {
           }
         "
         @update:field="(field, val, auto) => crud.setFormField(field, val, auto)"
-        @save="crud.save()"
+        @save="saveAndFlash"
       >
         <template
           v-for="field in crud.config.form.filter((f) => $slots[`field-${f.field}`])"

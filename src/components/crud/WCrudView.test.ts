@@ -10,6 +10,7 @@ import dayjs from 'dayjs'
 import PrimeVue from 'primevue/config'
 import Tooltip from 'primevue/tooltip'
 import WCrudView from './WCrudView.vue'
+import WCrudFormDialog from './WCrudFormDialog.vue'
 import { useCrudManager } from '@/composables/useCrudManager'
 import { W_DATA_PROVIDER_KEY, W_CONFIG_KEY } from '@/types/plugin'
 import type { DataProvider } from '@/types/dataProvider'
@@ -1559,5 +1560,34 @@ describe('WCrudView — loader de marca (opt-in)', () => {
     expect(w.find('.w-crud-loader').exists()).toBe(false)
     expect(w.find('.w-skeleton').exists()).toBe(false)
     w.unmount()
+  })
+})
+
+describe('WCrudView — realce da linha salva', () => {
+  it('depois do save a linha recebe w-row--flash e perde a classe em seguida', async () => {
+    vi.useFakeTimers()
+    try {
+      const update = vi.fn().mockResolvedValue({ data: { id: 1, nome: 'Soja 2', ativo: true } })
+      const w = montar({ fetchDetailOnEdit: false }, {}, { update })
+      await flushPromises()
+      const crud = w.findComponent(WCrudView).props('crud') as {
+        openEditDialog: (r: Linha) => void
+        setFormField: (f: string, v: unknown) => void
+      }
+      crud.openEditDialog({ id: 1, nome: 'Soja', ativo: true })
+      await flushPromises()
+      crud.setFormField('nome', 'Soja 2')
+      expect(w.find('tr.w-row--flash').exists()).toBe(false)
+      w.findComponent(WCrudFormDialog).vm.$emit('save')
+      await flushPromises()
+      expect(update).toHaveBeenCalled()
+      expect(w.find('tr.w-row--flash').exists()).toBe(true)
+      await vi.advanceTimersByTimeAsync(500)
+      await nextTick()
+      expect(w.find('tr.w-row--flash').exists()).toBe(false)
+      w.unmount()
+    } finally {
+      vi.useRealTimers()
+    }
   })
 })

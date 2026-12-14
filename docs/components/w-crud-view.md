@@ -165,6 +165,10 @@ esqueleto (tabela e cartões) e o spinner da máscara da recarga pelo `WLoader`,
 ao `delay`/`minDuration` do loader. A área da lista guarda uma altura mínima por token (não colapsa
 antes do atraso). `:skeleton="false"` continua desligando o esqueleto/loader da primeira carga.
 
+## Realce da linha salva
+
+Depois de salvar pelo formulário e recarregar a lista, a linha criada ou atualizada pisca em verde por um instante (`.w-row--flash`). O realce só aparece no perfil fluent; no clássico a classe é inerte.
+
 ## Slots
 
 ### `header-actions`
