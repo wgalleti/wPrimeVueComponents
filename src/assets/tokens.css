@@ -297,6 +297,8 @@
   --w-ease-in-out: var(--ease-in-out, cubic-bezier(0.77, 0, 0.175, 1)); /* mover na tela (gaveta) */
   --w-scale-enter: var(--scale-enter, 0.97); /* escala de partida de overlay: nunca nasce de 0 */
   --w-scale-press: var(--scale-press, 0.98); /* botão afunda no clique */
+  --w-scale-modal: var(--scale-modal, 0.95); /* escala de partida do modal: presente sem saltar */
+  --w-motion-modal: var(--motion-modal, 320ms); /* entrada do modal: a mola assenta no fim */
 
   /* ---- Derivados da suíte (já existiam; agora sobre o vocabulário --w-) -- */
   /* Faixa do zebrado: tint do primário, relativo ao fundo. É color-mix com

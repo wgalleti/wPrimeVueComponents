@@ -42,6 +42,14 @@ html[data-w-look='fluent'] .p-toast-message-enter-active {
     transform var(--w-motion) var(--w-ease-out);
 }
 
+/* Modal: o maior overlay da tela ganha uma entrada mais presente (sobe e cresce com leve
+   mola) para o olho acompanhar de onde veio o foco. A opacidade segue a curva comum. */
+html[data-w-look='fluent'] .p-dialog-enter-active {
+  transition:
+    opacity var(--w-motion) var(--w-ease-out),
+    transform var(--w-motion-modal) var(--w-ease-spring);
+}
+
 /* Saída mais curta que a entrada: o sistema responde rápido (fechar, dispensar). */
 html[data-w-look='fluent'] .p-dialog-leave-active,
 html[data-w-look='fluent'] .p-drawer-leave-active,
@@ -78,7 +86,11 @@ html[data-w-look='fluent'] .w-kpi-card--arrived > :not(.w-kpi-card__veil, .w-kpi
 /* ---- Deslocamento e escala: só sem preferência de movimento reduzido ---------- */
 @media (prefers-reduced-motion: no-preference) {
   /* Modal cresce do centro (exceção da regra de origem no gatilho), sem nascer de zero. */
-  html[data-w-look='fluent'] .p-dialog-enter-from,
+  html[data-w-look='fluent'] .p-dialog-enter-from {
+    transform: translateY(var(--w-space-2)) scale(var(--w-scale-modal));
+  }
+
+  /* Na saída, só encolhe de leve: fechar é rápido e não precisa de trajeto. */
   html[data-w-look='fluent'] .p-dialog-leave-to {
     transform: scale(var(--w-scale-enter));
   }
