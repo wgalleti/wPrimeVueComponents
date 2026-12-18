@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.15.1](https://github.com/wgalleti/wPrimeVueComponents/compare/v2.15.0...v2.15.1) (2026-12-18)
+
+### Correções
+
+* **form:** move the autofocus mark to the field the user is in so the dialog does not steal focus ([2ea52d4](https://github.com/wgalleti/wPrimeVueComponents/commit/2ea52d4313e95759e1e5d5f38a2015f0906047da))
+* **ui:** keep the AutoComplete list still while typing ([df9f5a1](https://github.com/wgalleti/wPrimeVueComponents/commit/df9f5a1002dc6bcb8355097757496fc79f171a33))
 ## [2.15.0](https://github.com/wgalleti/wPrimeVueComponents/compare/v2.14.0...v2.15.0) (2026-12-18)
 
 ### Funcionalidades
