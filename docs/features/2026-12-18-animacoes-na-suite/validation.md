@@ -29,3 +29,8 @@
 - `docs/css/motion.md` reescrito: o que anima (overlay, indicação de estado, fora do perfil), o que fica parado e por quê, tokens novos, desvio do modal de 700ms (D1), nota do `--w-ease-spring` (D4) e exceções `stroke-dasharray`, `flex` e `grid-template-columns` (D6). Cabeçalho do `motion.css` aponta para a doc.
 - Portões finais, suíte inteira: `style:check`, `type-check`, `test` (93 arquivos, 1262 testes), `meta:check`, `docs:check`, `lint` (0 erros), `build`, `docs:build` (sem link morto) e `yarn --cwd playground build`: todos passam. Nenhum build gerou arquivo versionado.
 - Fica para o release: versão 2.14.0 (minor: aba e paleta param por padrão, D2/D3). `yarn release` e push não rodaram; o push dispara a publicação da doc.
+
+## Conferências de fechamento (2026-12-18)
+- Flash do cartão num salvamento real (`/advanced-crud`, modo cartão, perfil fluent, editando o Produto 001 no mock): o `MutationObserver` registrou `.w-crud-card--flash` com `w-row-flash` em 0.38s, e o fundo partiu de `--w-success-soft` até a superfície. Print: `prints/onda3-cartao-salvo-fluent.jpg`.
+- Em aberto: movimento reduzido (este navegador não emula `prefers-reduced-motion`), dock compacto (o playground não usa o modo compacto), D8 e overlay abrindo para cima.
+- Docs fora da frente atualizadas: a tabela de tokens em `docs/css/classes.md` e as pendências em `docs/features/2026-12-14-visual-fluente/tasks.md`.

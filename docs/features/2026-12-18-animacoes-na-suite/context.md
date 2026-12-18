@@ -8,7 +8,7 @@
 - Versão: minor (2.14.0). Movimento novo entra só atrás de `html[data-w-look="fluent"]`.
 - Feature nova, não onda 5 da visual-fluente (fechada; esta toca o clássico). As pendências dela (`2026-12-14-visual-fluente/tasks.md`) entram aqui.
 
-**Recomendações valendo salvo objeção** (detalhe em `notes.md`): D1 modal fluent de 700ms fica, como desvio declarado · D4 `--w-ease-spring` mantém o nome · D5 portão `(hover: hover) and (pointer: fine)` só nos três hovers que deslocam · D6 sai a animação de `width` na célula da grade; flex, stroke e grid ficam como exceção declarada · D7 literais viram token, glyph-swap sem blur · D8 `WStackDialog` decidido pelo print · D9 `.w-chegada` e `.w-fade-in` ficam, com a diferença explicada · D10 `FLASH_MS` vira 380.
+**Recomendações valendo salvo objeção** (detalhe em `notes.md`): D1 modal fluent de 700ms fica, como desvio declarado · D4 `--w-ease-spring` mantém o nome · D5 portão `(hover: hover) and (pointer: fine)` só nos três hovers que deslocam · D6 sai a animação de `width` na célula da grade; flex, stroke e grid ficam como exceção declarada · D7 literais viram token, glyph-swap sem blur · D8 `WStackDialog` decidido pelo print (**em aberto**: o playground não tem `WStackDialog`; por ora só a escala virou o token `--w-scale-enter`) · D9 `.w-chegada` e `.w-fade-in` ficam, com a diferença explicada · D10 `FLASH_MS` vira 380.
 
 **Trilha B (figura viva).** O app preenche o slot `illustration` do `WEmptyState`; a suíte ganha só exemplo e doc. Nenhuma dependência nova no `package.json`.
 

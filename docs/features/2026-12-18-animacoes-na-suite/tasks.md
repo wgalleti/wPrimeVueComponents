@@ -16,13 +16,13 @@
 - [x] tabs + base: aba lê os tokens, padrão 0s (D2); glyph-swap sem blur — `tabs.css`, `base.css`, `docs/components/w-tab-nav.md`
 - [x] crud + form: `crud.css:991-992` em token; sai `crud.css:338`; `FLASH_MS` 380; regra de `WImageCropper.vue:362` vai para `form.css`
 - [x] Checks: `style:check`, `type-check`, `test`, `meta:check`, `docs:check`, `lint`
-- [x] Conferência no playground (claro, escuro, movimento reduzido): aba, paleta, kanban, dock, WStackDialog × WDialog (D8); prints em `prints/`
+- [x] Conferência no playground: aba (estilo computado), paleta e kanban, com prints em `prints/`. **Abertos:** movimento reduzido (este navegador não emula), dock compacto (o playground não usa o modo compacto) e D8 (o playground não tem `WStackDialog`)
 
 ## Onda 3 — movimento novo no fluent (serial em `motion.css`)
 - [x] Flash no cartão recém-salvo — `motion.css`, `WCrudView.vue`. A célula salva NÃO anima: a edição por célula grava no Enter, e ação de teclado não anima
 - [x] Passo que virou o atual em `WProgressFlow` (estado que vem do servidor). `WStepFlow` fica parado: o passo muda pelo clique de quem já está olhando
 - [x] Escalonar o `WKpiGrid`: descartado. `chegou` (`WKpiCard.vue:83-86`) dispara sempre que o esqueleto sai, ou seja, em toda carga do painel, que se abre várias vezes por dia; fica só o fade que já existe
-- [x] Pendência herdada: overlay ancorado — conferido em parte (ver `validation.md`)
+- [ ] Pendência herdada: overlay ancorado que abre para cima — conferido só para baixo (ver `validation.md`)
 
 ## Onda 4 — figura viva no estado vazio
 - [x] Exemplo no playground: `WEmptyState` com o Fichário no slot `illustration` (kernel e figura copiados sem edição, host `HairlineFigure.vue`); `docs/components/w-empty-state.md` ganhou a seção Ilustração
