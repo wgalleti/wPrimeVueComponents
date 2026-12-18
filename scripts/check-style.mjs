@@ -29,11 +29,13 @@ const PROPS_DE_TOKEN =
 const PX_PERMITIDO = /^(0|1|2|3)px$/
 const COR_LITERAL = /#[0-9a-fA-F]{3,8}\b|\b(rgba?|hsla?|oklch|oklab)\(/
 const DECLARADO = /\/\*.*\*\/\s*$/
+const DURACAO = /(?<![\w.-])\d*\.?\d+m?s\b/
 
 function checarCss(arquivo, css, offset = 0) {
   const linhas = css.split('\n')
   let emComentario = false
   let emMedia = false
+  let emTransicao = false // transition/animation aberta em várias linhas, ainda sem `;`
   for (let i = 0; i < linhas.length; i++) {
     const n = i + 1 + offset
     let l = linhas[i]
@@ -68,6 +70,12 @@ function checarCss(arquivo, css, offset = 0) {
           `\`${nome}\` é o nome curto do app — a suíte lê só --w-* (tokens.css faz a ponte)`,
         )
     }
+    // transition/animation em várias linhas: o literal vem nas linhas de continuação (erro na linha do literal)
+    if (emTransicao) {
+      if (!DECLARADO.test(l) && DURACAO.test(codigo))
+        erro(arquivo, n, 'duração literal — --w-motion-*')
+      if (/[;}]/.test(codigo)) emTransicao = false
+    } else if (/^\s*(transition|animation)[a-z-]*\s*:[^;{}]*$/.test(codigo)) emTransicao = true
     // Exceção declarada: comentário no fim da linha libera o literal daquela linha.
     if (DECLARADO.test(l)) continue
     for (const m of codigo.matchAll(/var\(\s*(--[a-z0-9-]+)\s*(,\s*([^)]*))?/g))
@@ -113,7 +121,7 @@ function checarCss(arquivo, css, offset = 0) {
     }
     if (prop === 'font-weight' && /^\d{3}$/.test(valor.trim()))
       erro(arquivo, n, 'font-weight numérico — --w-fw-*')
-    if (/^(transition|animation)/.test(prop) && /(?<![\w.-])\d*\.?\d+m?s\b/.test(valor))
+    if (/^(transition|animation)/.test(prop) && DURACAO.test(valor))
       erro(arquivo, n, 'duração literal — --w-motion-*')
     if (
       prop === 'z-index' &&
