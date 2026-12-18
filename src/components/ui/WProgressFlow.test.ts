@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { readFileSync } from 'node:fs'
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { nextTick } from 'vue'
 import WProgressFlow from './WProgressFlow.vue'
 
 const steps = [
@@ -44,5 +45,30 @@ describe('WProgressFlow', () => {
     expect(bloco).toMatch(/\.w-progress-flow--horizontal \{\s*flex-direction: column;/)
     expect(bloco).toMatch(/\.w-progress-flow__step \{[^}]*flex-direction: row;/)
     expect(bloco).toMatch(/::after \{[^}]*width: 1px;/)
+  })
+
+  describe('realce do passo que chegou', () => {
+    const arrived = (w: ReturnType<typeof mount>) =>
+      w.findAll('.w-progress-flow__step').map((i) => i.classes('w-progress-flow__step--arrived'))
+
+    it('não aparece na montagem', () => {
+      const w = mount(WProgressFlow, { props: { steps, currentStep: 'b' } })
+      expect(arrived(w)).toEqual([false, false, false])
+    })
+
+    it('aparece no passo novo depois de mudar a prop e some com o tempo', async () => {
+      vi.useFakeTimers()
+      try {
+        const w = mount(WProgressFlow, { props: { steps, currentStep: 'a' } })
+        await w.setProps({ currentStep: 'b' })
+        expect(arrived(w)).toEqual([false, true, false])
+        await vi.advanceTimersByTimeAsync(500)
+        await nextTick()
+        expect(arrived(w)).toEqual([false, false, false])
+        w.unmount()
+      } finally {
+        vi.useRealTimers()
+      }
+    })
   })
 })

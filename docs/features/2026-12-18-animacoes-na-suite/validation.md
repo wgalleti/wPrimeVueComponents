@@ -12,3 +12,8 @@
 - Paleta Ctrl+K abre sem entrada animada, no claro/clássico e no escuro/fluent: `prints/onda2-paleta-*.jpg`, `prints/onda2-kanban-hover.png`.
 - D8 (`WStackDialog` × `WDialog`): o playground não tem `WStackDialog`; a escala virou o token `--w-scale-enter` (mesmo valor, 0.97) e a curva ficou como estava. Sem print.
 - Não conferido: movimento reduzido no navegador (os blocos `prefers-reduced-motion` não mudaram) e o dock aberto.
+
+## Onda 3 (2026-12-18)
+- `check-style`, `type-check` e vitest de `WCrudView.test.ts` + `WProgressFlow.test.ts` (97 testes) passam. Testes novos: cartão com `.w-crud-card--flash` depois do save e sem ela depois do tempo; passo `--arrived` ausente na montagem, presente após trocar `currentStep`, ausente depois do tempo.
+- Estilo computado no navegador: no fluent, `.w-crud-card--flash` roda `w-row-flash` em 0.38s e o marcador do passo roda `w-progress-arrive` em 0.38s ease-out partindo de `scale(0.97)`; no clássico, nenhum dos dois anima.
+- Overlay ancorado: o PrimeVue grava `transform-origin: center top` inline ao abrir para baixo, e `motion.css` não declara origem, então a origem segue a que o PrimeVue grava. A abertura para cima não foi reproduzida no playground (a lista de 2 itens sempre cabe embaixo, mesmo com 340px de altura).

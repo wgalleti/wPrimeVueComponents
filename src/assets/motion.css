@@ -147,17 +147,31 @@ html[data-w-look='fluent'] .w-kpi-card--arrived > :not(.w-kpi-card__veil, .w-kpi
     transition: scale var(--w-motion-fast) var(--w-ease-out);
   }
 
-  /* Realce de "salvo/novo" numa linha da grade: um componente aplica
-     `.w-row--flash` ao <tr> por um instante (some sozinho; remova a classe no
-     animationend ou deixe-a: a animação roda uma vez). Propósito: indicação de
-     estado da própria linha, nunca da lista inteira. */
-  html[data-w-look='fluent'] .w-row--flash > td {
+  /* Realce de "salvo/novo" numa linha da grade ou num cartão: um componente aplica
+     `.w-row--flash` ao <tr> (ou `.w-crud-card--flash` ao cartão) por um instante (some
+     sozinho; a animação roda uma vez). O cartão tem fundo próprio e reaproveita o mesmo
+     keyframe. Propósito: indicação de estado do próprio item, nunca da lista inteira. */
+  html[data-w-look='fluent'] .w-row--flash > td,
+  html[data-w-look='fluent'] .w-crud-card--flash {
     animation: w-row-flash var(--w-motion-slow) var(--w-ease-out);
   }
 
   @keyframes w-row-flash {
     from {
       background-color: var(--w-success-soft);
+    }
+  }
+
+  /* Passo que acabou de virar o atual no WProgressFlow: o marcador entra com escala e
+     opacidade parciais até o natural. Só na troca (a classe nasce no watch), uma vez. */
+  html[data-w-look='fluent'] .w-progress-flow__step--arrived .w-progress-flow__marker {
+    animation: w-progress-arrive var(--w-motion-slow) var(--w-ease-out);
+  }
+
+  @keyframes w-progress-arrive {
+    from {
+      transform: scale(var(--w-scale-enter));
+      opacity: 0.5;
     }
   }
 }

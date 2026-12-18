@@ -849,8 +849,8 @@ watch(
   },
 )
 
-// Realce da linha recém-salva (`.w-row--flash`; só anima no perfil fluent). Sai depois de
-// FLASH_MS (= --w-motion-slow) ou no próximo save.
+// Realce da linha (`.w-row--flash`) e do cartão (`.w-crud-card--flash`) recém-salvos; só
+// anima no perfil fluent. Sai depois de FLASH_MS (= --w-motion-slow) ou no próximo save.
 const FLASH_MS = 380
 const flashId = ref<unknown>(null)
 let flashTimer: ReturnType<typeof setTimeout> | undefined
@@ -863,13 +863,16 @@ async function saveAndFlash() {
   flashTimer = setTimeout(() => (flashId.value = null), FLASH_MS)
 }
 
+const isFlash = (row: Record<string, unknown>) =>
+  flashId.value != null && flashId.value === row[props.crud.config.pk || 'id']
+
 // Seleção múltipla: o DataTable não destaca a linha ativa sozinho.
 function rowClass(row: Record<string, unknown>) {
   const pk = props.crud.config.pk || 'id'
   return (
     [
       isMultiSelect.value && selectedRow.value?.[pk] === row[pk] ? 'p-datatable-row-selected' : '',
-      flashId.value != null && flashId.value === row[pk] ? 'w-row--flash' : '',
+      isFlash(row) ? 'w-row--flash' : '',
     ]
       .filter(Boolean)
       .join(' ') || undefined
@@ -1942,7 +1945,7 @@ onMounted(() => {
                 v-for="(row, idx) in section.items"
                 :key="(row[crud.config.pk || 'id'] as string | number) ?? idx"
                 role="listitem"
-                :class="
+                :class="[
                   cardBare
                     ? 'w-crud-card-bare'
                     : [
@@ -1951,8 +1954,9 @@ onMounted(() => {
                           'w-crud-card--selected':
                             selectedRow === row || (isMultiSelect && isChecked(row)),
                         },
-                      ]
-                "
+                      ],
+                  { 'w-crud-card--flash': isFlash(row) },
+                ]"
                 @click="onCardClick($event, row)"
                 @dblclick="onCardDblClick(row)"
                 @contextmenu="!cardBare && onCardContextMenu($event, row)"

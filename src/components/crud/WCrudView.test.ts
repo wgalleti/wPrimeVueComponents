@@ -1590,4 +1590,30 @@ describe('WCrudView — realce da linha salva', () => {
       vi.useRealTimers()
     }
   })
+
+  it('no modo cartão, depois do save o cartão do registro recebe w-crud-card--flash e perde em seguida', async () => {
+    vi.useFakeTimers()
+    try {
+      const update = vi.fn().mockResolvedValue({ data: { id: 1, nome: 'Soja 2', ativo: true } })
+      const w = montar({ fetchDetailOnEdit: false }, { defaultView: 'cards' }, { update })
+      await flushPromises()
+      const crud = w.findComponent(WCrudView).props('crud') as {
+        openEditDialog: (r: Linha) => void
+        setFormField: (f: string, v: unknown) => void
+      }
+      crud.openEditDialog({ id: 1, nome: 'Soja', ativo: true })
+      await flushPromises()
+      crud.setFormField('nome', 'Soja 2')
+      expect(w.find('.w-crud-card--flash').exists()).toBe(false)
+      w.findComponent(WCrudFormDialog).vm.$emit('save')
+      await flushPromises()
+      expect(w.find('.w-crud-card.w-crud-card--flash').exists()).toBe(true)
+      await vi.advanceTimersByTimeAsync(500)
+      await nextTick()
+      expect(w.find('.w-crud-card--flash').exists()).toBe(false)
+      w.unmount()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
 })

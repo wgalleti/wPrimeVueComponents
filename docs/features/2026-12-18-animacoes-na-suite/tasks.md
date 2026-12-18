@@ -19,10 +19,10 @@
 - [x] Conferência no playground (claro, escuro, movimento reduzido): aba, paleta, kanban, dock, WStackDialog × WDialog (D8); prints em `prints/`
 
 ## Onda 3 — movimento novo no fluent (serial em `motion.css`)
-- [ ] Flash no card e na célula recém-salvos (pendência herdada) — `motion.css`, `WCrudView.vue`, `WInlineCell.vue`
-- [ ] Passo que mudou em `WStepFlow` e `WProgressFlow` (se aceito)
-- [ ] Escalonar a primeira carga do `WKpiGrid` (se aceito e se `chegou` não dispara a cada recarga)
-- [ ] Pendência herdada: overlay ancorado que abre para cima cresce de baixo — conferir no navegador
+- [x] Flash no cartão recém-salvo — `motion.css`, `WCrudView.vue`. A célula salva NÃO anima: a edição por célula grava no Enter, e ação de teclado não anima
+- [x] Passo que virou o atual em `WProgressFlow` (estado que vem do servidor). `WStepFlow` fica parado: o passo muda pelo clique de quem já está olhando
+- [x] Escalonar o `WKpiGrid`: descartado. `chegou` (`WKpiCard.vue:83-86`) dispara sempre que o esqueleto sai, ou seja, em toda carga do painel, que se abre várias vezes por dia; fica só o fade que já existe
+- [x] Pendência herdada: overlay ancorado — conferido em parte (ver `validation.md`)
 
 ## Onda 4 — figura viva no estado vazio
 - [ ] Exemplo no playground: `WEmptyState` com figura Hairline no slot `illustration`, com reduce e sem ponteiro fino; `docs/components/w-empty-state.md`
