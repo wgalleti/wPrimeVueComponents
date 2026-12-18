@@ -2,6 +2,27 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.14.0](https://github.com/wgalleti/wPrimeVueComponents/compare/v2.13.0...v2.14.0) (2026-12-18)
+
+### Funcionalidades
+
+* **ui:** flash the saved card and mark the step that just became current ([c44050d](https://github.com/wgalleti/wPrimeVueComponents/commit/c44050d480758ee8901971eaacec0605cbdadce2))
+* **ui:** keep tab switches still by default and drop the blur from the icon swap ([c6e1388](https://github.com/wgalleti/wPrimeVueComponents/commit/c6e1388d8321fae62d4239905ba436a1b33ec7a7))
+* **ui:** open the command palette without animation and gate hover lifts ([65e164f](https://github.com/wgalleti/wPrimeVueComponents/commit/65e164f6ad690d0871d072ff9c0a397ccb8c508f))
+
+### Correções
+
+* **crud:** read card transitions from motion tokens and stop animating progress width ([d64781c](https://github.com/wgalleti/wPrimeVueComponents/commit/d64781c103db7f3a24d1461c5742c66713d5ec5c))
+* **scripts:** check literal durations in multi-line transitions ([9fcefb2](https://github.com/wgalleti/wPrimeVueComponents/commit/9fcefb20b6b257169ae76cc6e82d994889ea75ca))
+* **viz:** lift kanban and timeline cards only under a fine pointer ([d329fd2](https://github.com/wgalleti/wPrimeVueComponents/commit/d329fd2bbb159c86df9717175613941a431c77a5))
+
+### Documentação
+
+* list the new motion tokens and close the fluent pending items ([21ed53a](https://github.com/wgalleti/wPrimeVueComponents/commit/21ed53a52fc39d90c3c4a1ad578642a49c808bdc))
+* **motion:** document what animates, what stays still and the declared exceptions ([6a35cc5](https://github.com/wgalleti/wPrimeVueComponents/commit/6a35cc5112e5dfb2582c126c17244ac0910e74ee))
+* open the motion across the suite feature with waves 0 to 2 ([56513fb](https://github.com/wgalleti/wPrimeVueComponents/commit/56513fba9272184d8b81ab51c96ddc4e20a6d26b))
+* **playground:** show a live line figure in the empty state illustration slot ([681370f](https://github.com/wgalleti/wPrimeVueComponents/commit/681370fcbfb89b68ee1bdacbbadee78e9488a148))
+* **playground:** show the step a server update moves the progress flow to ([5fd2841](https://github.com/wgalleti/wPrimeVueComponents/commit/5fd2841c512792cb109eb476d8231f0d8e7c3292))
 ## [2.13.0](https://github.com/wgalleti/wPrimeVueComponents/compare/v2.12.0...v2.13.0) (2026-12-14)
 
 ### Funcionalidades
