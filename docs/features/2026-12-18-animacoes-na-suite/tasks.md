@@ -1,0 +1,33 @@
+# Tarefas
+
+## Onda 0 — decidir (sessão dona)
+- [x] D2 e D3 respondidas (aba e paleta param; minor)
+- [x] Pasta da feature aberta; tabela dos 66 em `notes.md`
+- [x] Perguntas abertas do `context.md` respondidas
+
+## Onda 1 — tokens e régua (serial, um escritor)
+- [x] Tokens que faltam em `src/assets/tokens.css`: `--w-tab-enter-duration` (0s), `--w-tab-enter-ease`, deslocamento e escala da aba, escala do glyph-swap; `--w-motion-stagger` se o escalonamento do KPI entrar
+- [x] `scripts/check-style.mjs` passa a ver `transition` em várias linhas
+- [x] `yarn style:check` reprova `crud.css:991-992` e `ui.css:3123-3124` (confirma o validador)
+
+## Onda 2 — acertar o que já mexe (paralelo, um subagente por conjunto)
+- [x] ui: `ui.css:3123-3124`, `:3392` em token; curva de entrada `:2586`; laço linear `:2809`; portão de hover `:3504`; paleta sem transição (D3) — `ui.css`, `WCommandPalette.vue`
+- [x] viz: portão de hover `viz.css:734`, `:1464`; curva `:779`
+- [x] tabs + base: aba lê os tokens, padrão 0s (D2); glyph-swap sem blur — `tabs.css`, `base.css`, `docs/components/w-tab-nav.md`
+- [x] crud + form: `crud.css:991-992` em token; sai `crud.css:338`; `FLASH_MS` 380; regra de `WImageCropper.vue:362` vai para `form.css`
+- [x] Checks: `style:check`, `type-check`, `test`, `meta:check`, `docs:check`, `lint`
+- [x] Conferência no playground (claro, escuro, movimento reduzido): aba, paleta, kanban, dock, WStackDialog × WDialog (D8); prints em `prints/`
+
+## Onda 3 — movimento novo no fluent (serial em `motion.css`)
+- [ ] Flash no card e na célula recém-salvos (pendência herdada) — `motion.css`, `WCrudView.vue`, `WInlineCell.vue`
+- [ ] Passo que mudou em `WStepFlow` e `WProgressFlow` (se aceito)
+- [ ] Escalonar a primeira carga do `WKpiGrid` (se aceito e se `chegou` não dispara a cada recarga)
+- [ ] Pendência herdada: overlay ancorado que abre para cima cresce de baixo — conferir no navegador
+
+## Onda 4 — figura viva no estado vazio
+- [ ] Exemplo no playground: `WEmptyState` com figura Hairline no slot `illustration`, com reduce e sem ponteiro fino; `docs/components/w-empty-state.md`
+
+## Onda 5 — documentar e fechar
+- [ ] Reescrever `docs/css/motion.md`: o que anima, tokens novos, exceções (D6), desvio (D1), o que fica parado e por quê
+- [ ] Cabeçalho de `src/assets/motion.css`; `validation.md`
+- [ ] `build` e `docs:build`; commits locais, sem push
