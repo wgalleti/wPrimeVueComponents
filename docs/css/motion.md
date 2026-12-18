@@ -30,7 +30,7 @@ document.documentElement.dataset.wMotion = 'on'
 |---|---|---|---|---|---|
 | Diálogo | `.p-dialog-enter-*` / `-leave-*` | sobe de baixo da tela (`--w-modal-rise`) até o centro, ease-out suave sem rebote (`--w-ease-sheet`); a opacidade (`--w-motion-slow`) chega antes do fim. Sai descendo `--w-space-6` e sumindo | `--w-motion-modal` | `--w-motion-fast` | o olho acompanha para onde o foco foi |
 | Gaveta | `.p-drawer-*` (por lado) | desliza do lado de origem em ease-in-out; `full` usa escala | `--w-motion` | `--w-motion-fast` | continuidade espacial: sai por onde entrou |
-| Select, AutoComplete, DatePicker, Menu, TieredMenu, ContextMenu, Popover | `.p-anchored-overlay-*` | opacidade + escala a partir do gatilho (a origem `top`/`bottom` vem do PrimeVue, inline) | `--w-motion` | `--w-motion-fast` | evitar mudança brusca |
+| Select, DatePicker, Menu, TieredMenu, ContextMenu, Popover | `.p-anchored-overlay-*` | opacidade + escala a partir do gatilho (a origem `top`/`bottom` vem do PrimeVue, inline) | `--w-motion` | `--w-motion-fast` | evitar mudança brusca |
 | Toast | `.p-toast-message-enter-*` | opacidade + sobe `--w-space-3` | `--w-motion` | a do PrimeVue | indicação de estado |
 | Botão | `.p-button:active` | afunda até `--w-scale-press` | `--w-motion-fast` | imediata | retorno ao gesto |
 
@@ -67,6 +67,7 @@ reduzido.
 |---|---|
 | Troca de aba (`WTabViewport`) | ação de rotina, vista o dia todo. O painel tem a animação pronta, mas a duração padrão é `0s`; o app que a quiser declara `--tab-enter-duration: 380ms` |
 | Paleta de comandos (`Ctrl+K`) | aberta pelo teclado: abre na hora |
+| Lista do AutoComplete (`.p-autocomplete-overlay`) | abre e se refaz a cada tecla; com transição, a lista velha ainda sai enquanto a nova entra |
 | Célula salva na edição por célula | grava no Enter; ação de teclado não anima |
 | `WStepFlow` | o passo muda pelo clique de quem já está olhando para ele |
 | Primeira carga do `WKpiGrid` | o painel recarrega várias vezes por dia; escalonar os cards só atrasaria o número. Fica o fade do esqueleto |

@@ -25,7 +25,7 @@
 
 /* ---- Base: troca keyframe por transição de opacidade (vale também em reduce) -- */
 
-/* Diálogo, gaveta, overlay ancorado (Select, AutoComplete, DatePicker, Menu,
+/* Diálogo, gaveta, overlay ancorado (Select, DatePicker, Menu,
    TieredMenu, ContextMenu, Popover) e entrada do Toast. */
 html:is([data-w-look='fluent'], [data-w-motion='on']) .p-dialog-enter-active,
 html:is([data-w-look='fluent'], [data-w-motion='on']) .p-dialog-leave-active,
@@ -62,6 +62,13 @@ html:is([data-w-look='fluent'], [data-w-motion='on']) .p-anchored-overlay-leave-
   transition:
     opacity var(--w-motion-fast) var(--w-ease),
     transform var(--w-motion-fast) var(--w-ease);
+}
+
+/* AutoComplete fica parado: a lista abre e se refaz a cada tecla, e com transição a lista
+   velha ainda sai enquanto a nova entra (duas listas na tela). Ação de teclado não anima. */
+html:is([data-w-look='fluent'], [data-w-motion='on'])
+  .p-autocomplete-overlay:is(.p-anchored-overlay-enter-active, .p-anchored-overlay-leave-active) {
+  transition: none;
 }
 
 html:is([data-w-look='fluent'], [data-w-motion='on']) .p-dialog-enter-from,
