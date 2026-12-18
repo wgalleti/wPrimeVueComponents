@@ -2583,7 +2583,7 @@
 }
 
 .w-chegada {
-  animation: w-chegada var(--w-motion-fast) var(--w-ease) both;
+  animation: w-chegada var(--w-motion-fast) var(--w-ease-out) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2806,7 +2806,7 @@
 .w-progress--indeterminate .w-progress-fill {
   width: 40%;
   transform: none;
-  animation: w-progress-slide var(--w-motion-loop) var(--w-ease) infinite;
+  animation: w-progress-slide var(--w-motion-loop) linear infinite;
 }
 
 @keyframes w-progress-slide {
@@ -3120,9 +3120,9 @@
   opacity: 0;
   visibility: hidden;
   transition:
-    grid-template-columns var(--w-motion) ease-out,
-    opacity var(--w-motion) ease-out,
-    visibility 0s linear var(--w-motion);
+    grid-template-columns var(--w-motion) var(--w-ease-out),
+    opacity var(--w-motion) var(--w-ease-out),
+    visibility 0s linear var(--w-motion); /* visibilidade troca seco, só o atraso conta */
 }
 
 .w-dock__command--compact.is-open {
@@ -3389,7 +3389,7 @@
 .p-dialog.w-stack-dialog.p-dialog-enter-from,
 .p-dialog.w-stack-dialog.p-dialog-leave-to {
   opacity: 0;
-  transform: scale(0.97);
+  transform: scale(var(--w-scale-enter));
 }
 
 @media (min-width: 1280px) {
@@ -3501,8 +3501,13 @@
 }
 
 .w-question-card--interactive:hover {
-  transform: translateY(calc(var(--w-space-05) * -1));
   box-shadow: var(--w-shadow-hover);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .w-question-card--interactive:hover {
+    transform: translateY(calc(var(--w-space-05) * -1));
+  }
 }
 
 .w-question-card--interactive:focus-visible {

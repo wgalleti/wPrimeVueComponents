@@ -185,78 +185,71 @@ function aoTeclar(e: KeyboardEvent) {
 
 <template>
   <Teleport to="body">
-    <Transition name="w-command-palette">
-      <div v-if="visible" ref="overlay" class="w-command-palette" @click.self="visible = false">
-        <div
-          class="w-command-palette__janela"
-          role="dialog"
-          aria-modal="true"
-          :aria-label="label"
-          @keydown="aoTeclar"
-          @click="campo?.focus()"
-        >
-          <div class="w-command-palette__busca">
-            <i class="pi pi-search" aria-hidden="true" />
-            <input
-              ref="campo"
-              v-model="termo"
-              class="w-command-palette__entrada"
-              type="text"
-              role="combobox"
-              autocomplete="off"
-              :placeholder="placeholder"
-              :aria-label="placeholder"
-              aria-autocomplete="list"
-              aria-haspopup="listbox"
-              :aria-expanded="!!plana.length"
-              :aria-controls="idLista"
-              :aria-activedescendant="ativo ? idOpcao(ativo) : undefined"
-            />
-          </div>
+    <div v-if="visible" ref="overlay" class="w-command-palette" @click.self="visible = false">
+      <div
+        class="w-command-palette__janela"
+        role="dialog"
+        aria-modal="true"
+        :aria-label="label"
+        @keydown="aoTeclar"
+        @click="campo?.focus()"
+      >
+        <div class="w-command-palette__busca">
+          <i class="pi pi-search" aria-hidden="true" />
+          <input
+            ref="campo"
+            v-model="termo"
+            class="w-command-palette__entrada"
+            type="text"
+            role="combobox"
+            autocomplete="off"
+            :placeholder="placeholder"
+            :aria-label="placeholder"
+            aria-autocomplete="list"
+            aria-haspopup="listbox"
+            :aria-expanded="!!plana.length"
+            :aria-controls="idLista"
+            :aria-activedescendant="ativo ? idOpcao(ativo) : undefined"
+          />
+        </div>
 
-          <div :id="idLista" class="w-command-palette__lista" role="listbox" :aria-label="label">
+        <div :id="idLista" class="w-command-palette__lista" role="listbox" :aria-label="label">
+          <div v-for="secao in secoes" :key="secao.titulo" role="group" :aria-label="secao.titulo">
+            <p class="w-command-palette__secao" aria-hidden="true">{{ secao.titulo }}</p>
             <div
-              v-for="secao in secoes"
-              :key="secao.titulo"
-              role="group"
-              :aria-label="secao.titulo"
+              v-for="item in secao.itens"
+              :id="idOpcao(item)"
+              :key="`${secao.titulo}-${item.id}`"
+              class="w-command-palette__opcao"
+              role="option"
+              :aria-selected="ativo?.id === item.id"
+              :data-ativa="ativo?.id === item.id"
+              @mousemove="indice = plana.findIndex((i) => i.id === item.id)"
+              @click="escolher(item)"
             >
-              <p class="w-command-palette__secao" aria-hidden="true">{{ secao.titulo }}</p>
-              <div
-                v-for="item in secao.itens"
-                :id="idOpcao(item)"
-                :key="`${secao.titulo}-${item.id}`"
-                class="w-command-palette__opcao"
-                role="option"
-                :aria-selected="ativo?.id === item.id"
-                :data-ativa="ativo?.id === item.id"
-                @mousemove="indice = plana.findIndex((i) => i.id === item.id)"
-                @click="escolher(item)"
+              <i v-if="item.icon" :class="item.icon" aria-hidden="true" />
+              <span class="w-command-palette__nome">{{ item.label }}</span>
+              <span
+                v-if="item.hint || (item.group && termo.trim())"
+                class="w-command-palette__dica"
               >
-                <i v-if="item.icon" :class="item.icon" aria-hidden="true" />
-                <span class="w-command-palette__nome">{{ item.label }}</span>
-                <span
-                  v-if="item.hint || (item.group && termo.trim())"
-                  class="w-command-palette__dica"
-                >
-                  {{ item.hint || item.group }}
-                </span>
-              </div>
+                {{ item.hint || item.group }}
+              </span>
             </div>
           </div>
-
-          <p class="w-command-palette__vazio" role="status" aria-live="polite">
-            {{ plana.length ? '' : `Nada encontrado para “${termo}”.` }}
-          </p>
-
-          <footer class="w-command-palette__rodape" aria-hidden="true">
-            <span><kbd>↑</kbd><kbd>↓</kbd> escolher</span>
-            <span><kbd>Enter</kbd> abrir</span>
-            <span><kbd>Esc</kbd> fechar</span>
-          </footer>
         </div>
+
+        <p class="w-command-palette__vazio" role="status" aria-live="polite">
+          {{ plana.length ? '' : `Nada encontrado para “${termo}”.` }}
+        </p>
+
+        <footer class="w-command-palette__rodape" aria-hidden="true">
+          <span><kbd>↑</kbd><kbd>↓</kbd> escolher</span>
+          <span><kbd>Enter</kbd> abrir</span>
+          <span><kbd>Esc</kbd> fechar</span>
+        </footer>
       </div>
-    </Transition>
+    </div>
   </Teleport>
 </template>
 
@@ -390,34 +383,5 @@ function aoTeclar(e: KeyboardEvent) {
 
 .w-command-palette__rodape kbd + kbd {
   margin-left: var(--w-space-05);
-}
-
-.w-command-palette-enter-active,
-.w-command-palette-leave-active {
-  transition: opacity var(--w-motion-fast) var(--w-ease);
-}
-
-.w-command-palette-enter-active .w-command-palette__janela,
-.w-command-palette-leave-active .w-command-palette__janela {
-  transition: transform var(--w-motion) var(--w-ease-spring);
-}
-
-.w-command-palette-enter-from,
-.w-command-palette-leave-to {
-  opacity: 0;
-}
-
-.w-command-palette-enter-from .w-command-palette__janela,
-.w-command-palette-leave-to .w-command-palette__janela {
-  transform: translateY(calc(-1 * var(--w-space-2)));
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .w-command-palette-enter-active,
-  .w-command-palette-leave-active,
-  .w-command-palette-enter-active .w-command-palette__janela,
-  .w-command-palette-leave-active .w-command-palette__janela {
-    transition: none;
-  }
 }
 </style>
