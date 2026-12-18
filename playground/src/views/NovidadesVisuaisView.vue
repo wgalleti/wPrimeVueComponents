@@ -7,6 +7,7 @@ import {
   WDock,
   WFrequencyDots,
   WOccupancyRing,
+  WProgressFlow,
   WQuestionCard,
   WResourceTimeline,
   WSplitBar,
@@ -45,6 +46,19 @@ const voltar = (i: number) => {
   if (!pilha.value.length) aberta.value = false
 }
 const comando = ref('')
+
+const etapas = [
+  { key: 'recebido', label: 'Recebido' },
+  { key: 'separacao', label: 'Em separação' },
+  { key: 'faturado', label: 'Faturado' },
+  { key: 'entregue', label: 'Entregue' },
+]
+const etapaAtual = ref('recebido')
+// Simula o servidor avançando o pedido: é o caso em que o passo muda sem a pessoa clicar nele.
+const avancarEtapa = () => {
+  const i = etapas.findIndex((e) => e.key === etapaAtual.value)
+  etapaAtual.value = etapas[(i + 1) % etapas.length].key
+}
 </script>
 
 <template>
@@ -84,6 +98,17 @@ const comando = ref('')
       >
         <template #illustration><HairlineFigure /></template>
       </WEmptyState>
+    </section>
+
+    <section class="flex flex-col gap-4">
+      <h2 class="text-xl font-bold">Passo que o servidor avançou</h2>
+      <WProgressFlow :steps="etapas" :current-step="etapaAtual" />
+      <Button
+        class="self-start"
+        severity="secondary"
+        label="Simular avanço do servidor"
+        @click="avancarEtapa"
+      />
     </section>
 
     <Button label="Abrir gaveta" @click="abrir" />
