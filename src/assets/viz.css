@@ -731,9 +731,15 @@
 }
 
 .w-kanban-board__card:hover {
-  transform: translateY(-1px);
   border-color: color-mix(in oklch, var(--w-kanban-accent) 40%, var(--w-border));
   box-shadow: var(--w-shadow-md);
+}
+
+/* O deslocamento do hover só existe com ponteiro fino; no toque ele gruda. */
+@media (hover: hover) and (pointer: fine) {
+  .w-kanban-board__card:hover {
+    transform: translateY(-1px);
+  }
 }
 
 .w-kanban-board__card:active {
@@ -776,7 +782,7 @@
   border-radius: var(--w-radius-full);
   background: var(--w-kanban-accent);
   box-shadow: 0 0 0 3px color-mix(in oklch, var(--w-kanban-accent) 16%, transparent);
-  animation: w-kanban-indicator var(--w-motion-fast) var(--w-ease);
+  animation: w-kanban-indicator var(--w-motion-fast) var(--w-ease-out);
 }
 
 @keyframes w-kanban-indicator {
@@ -1460,8 +1466,10 @@
   transition: transform var(--w-motion-fast) var(--w-ease);
 }
 
-.w-resource-timeline__event:hover {
-  transform: translateY(calc(var(--w-space-05) * -1));
+@media (hover: hover) and (pointer: fine) {
+  .w-resource-timeline__event:hover {
+    transform: translateY(calc(var(--w-space-05) * -1));
+  }
 }
 
 .w-resource-timeline__event:focus-visible {
@@ -1535,7 +1543,7 @@
 /* Pulso: SÓ opacidade. `transform` no path SVG o Leaflet reprojeta a cada zoom
    e a animação brigaria com ele. */
 .w-map-select__radius--pulse {
-  animation: w-map-select-pulso var(--w-motion-pulse) var(--w-ease) infinite;
+  animation: w-map-select-pulso var(--w-motion-pulse) linear infinite;
 }
 
 @keyframes w-map-select-pulso {
