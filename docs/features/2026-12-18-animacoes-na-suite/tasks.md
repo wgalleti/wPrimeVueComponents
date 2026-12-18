@@ -25,9 +25,9 @@
 - [x] Pendência herdada: overlay ancorado — conferido em parte (ver `validation.md`)
 
 ## Onda 4 — figura viva no estado vazio
-- [ ] Exemplo no playground: `WEmptyState` com figura Hairline no slot `illustration`, com reduce e sem ponteiro fino; `docs/components/w-empty-state.md`
+- [x] Exemplo no playground: `WEmptyState` com o Fichário no slot `illustration` (kernel e figura copiados sem edição, host `HairlineFigure.vue`); `docs/components/w-empty-state.md` ganhou a seção Ilustração
 
 ## Onda 5 — documentar e fechar
-- [ ] Reescrever `docs/css/motion.md`: o que anima, tokens novos, exceções (D6), desvio (D1), o que fica parado e por quê
-- [ ] Cabeçalho de `src/assets/motion.css`; `validation.md`
+- [x] Reescrever `docs/css/motion.md`: o que anima, tokens novos, exceções (D6), desvio (D1), o que fica parado e por quê
+- [x] Cabeçalho de `src/assets/motion.css`; `validation.md`
 - [ ] `build` e `docs:build`; commits locais, sem push

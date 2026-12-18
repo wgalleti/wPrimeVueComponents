@@ -32,21 +32,21 @@
 | WButton | A | só gesto (já, fluent) |
 | WCalendarGrid | B | só gesto |
 | WCheckList | B | não anima |
-| WCommandPalette | A | remove (D3) |
+| WCommandPalette | A | removido (D3): abre na hora |
 | WCountUp | C | mantém |
 | WDetailHeader | B | não anima |
 | WDialog | C | anima (já); 700ms é D1 |
 | WDock | D | mantém; curva em token |
-| WEmptyState | D | sem entrada automática; figura pelo slot |
+| WEmptyState | D | sem entrada automática; figura viva pelo slot `illustration` (exemplo do Fichário no playground) |
 | WFlipCard | C | mantém; curva de mover ease-in-out |
 | WFormSection | A | não anima |
 | WFrequencyDots | B | não anima |
 | WGroupedSelectList | B | só gesto (já) |
 | WInfoCard | B | não anima |
-| WInlineCell | A | só gesto; flash ao salvar (fluent) |
+| WInlineCell | A | só gesto; sem flash: a célula grava no Enter e ação de teclado não anima |
 | WKanbanBoard | B | mantém; portão no hover que desloca |
 | WKpiCard | C | anima (já, fluent) |
-| WKpiGrid | C | candidato: escalonar a primeira carga (fluent) |
+| WKpiGrid | C | parado: o escalonamento foi descartado (o painel recarrega várias vezes por dia); fica o fade do WKpiCard |
 | WLoader | C | mantém |
 | WMapSelect | C | mantém; pulso infinito em aberto |
 | WMarkdownToc | B | só gesto |
@@ -59,7 +59,7 @@
 | WPermissionMatrix | B | não anima |
 | WPopover | C | anima (já, fluent) |
 | WProgress | C | mantém; laço linear |
-| WProgressFlow | C | candidato: cor do passo que mudou (fluent) |
+| WProgressFlow | C | marcador do passo que virou o atual entra de `--w-scale-enter` (fluent) |
 | WQuestionCard | C | mantém; portão no hover que desloca |
 | WResourceTimeline | B | só gesto; portão no hover que desloca |
 | WSectionAccordion | B | não anima |
@@ -71,8 +71,8 @@
 | WStackDialog | C | mantém; token na escala; D8 pelo print |
 | WStackDrawer | C | anima (já, fluent) |
 | WStatusTag | A | não anima |
-| WStepFlow | C | candidato: cor do passo que mudou (fluent) |
+| WStepFlow | C | parado: o passo muda pelo clique de quem já olha para ele |
 | WStepSection | B | só gesto (já) |
 | WTabBar | A | só gesto |
 | WTabNav | A | só gesto |
-| WTabViewport | A | remove do padrão (D2) |
+| WTabViewport | A | parado por padrão (D2); `--tab-enter-duration: 380ms` devolve |

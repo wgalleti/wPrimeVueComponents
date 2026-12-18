@@ -3,8 +3,10 @@
 
    Regra de casa (skill movimento): tela de uso diário quase não anima. Aqui só
    entra o que o usuário vê "de vez em quando" (diálogo, gaveta, menu, seletor,
-   toast) e o retorno ao gesto (botão afunda no clique). Linha da grade, filtro,
-   troca de aba e ação de teclado NÃO animam.
+   toast), o retorno ao gesto (botão afunda no clique) e a indicação de estado
+   (registro recém-salvo, passo que virou o atual). Linha da grade, filtro, troca
+   de aba, paleta Ctrl+K, célula salva no Enter e ação de teclado NÃO animam.
+   Inventário completo, exceções e o desvio do modal: docs/css/motion.md.
 
    Técnica: o PrimeVue 4 anima overlay com `animation` (keyframe de 300ms, 500ms na
    gaveta). Aqui trocamos por `transition` (interrompível: abrir e fechar rápido
@@ -14,8 +16,9 @@
    Movimento reduzido: o bloco comum fica só com opacidade (ajuda a entender);
    deslocamento e escala só entram em `no-preference`.
    Opt-in: as regras sobre overlays e botões do PrimeVue só valem com o perfil
-   `<html data-w-look="fluent">` (o visual clássico não muda num minor). A classe
-   `.w-row--flash` também só anima no perfil fluent (no clássico a classe é inerte).
+   `<html data-w-look="fluent">` (o visual clássico não muda num minor). As classes
+   de realce (`.w-row--flash`, `.w-crud-card--flash`, `.w-progress-flow__step--arrived`)
+   também só animam no perfil fluent (no clássico ficam inertes).
    Desligar tudo: `--w-motion-fast`/`--w-motion` em 0s no app.
    ============================================================================= */
 

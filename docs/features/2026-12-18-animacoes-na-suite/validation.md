@@ -17,3 +17,15 @@
 - `check-style`, `type-check` e vitest de `WCrudView.test.ts` + `WProgressFlow.test.ts` (97 testes) passam. Testes novos: cartão com `.w-crud-card--flash` depois do save e sem ela depois do tempo; passo `--arrived` ausente na montagem, presente após trocar `currentStep`, ausente depois do tempo.
 - Estilo computado no navegador: no fluent, `.w-crud-card--flash` roda `w-row-flash` em 0.38s e o marcador do passo roda `w-progress-arrive` em 0.38s ease-out partindo de `scale(0.97)`; no clássico, nenhum dos dois anima.
 - Overlay ancorado: o PrimeVue grava `transform-origin: center top` inline ao abrir para baixo, e `motion.css` não declara origem, então a origem segue a que o PrimeVue grava. A abertura para cima não foi reproduzida no playground (a lista de 2 itens sempre cabe embaixo, mesmo com 340px de altura).
+
+## Onda 4 (2026-12-18)
+- `kernel.js` copiado byte a byte (`cmp` ok), `fichario.js` sem edição, LICENSE MIT junto. Nada em `src/`, nenhuma dependência nova no `package.json` da suíte.
+- `check-style`, `type-check`, `lint` (0 erros), `docs:check` e `yarn --cwd playground build` (o `?raw` resolve) passam.
+- Navegador: a seção "Estado vazio com figura viva" renderiza sem erro no console; com o ponteiro sobre o fichário a gaveta desliza para fora, no claro e no escuro, com as linhas nas cores da suíte (`--w-fg`, `--w-fg-muted`, `--w-border-strong`, `--w-border`). Prints: `prints/onda4-fichario-*.png`.
+- Texto ajustado na sessão dona: a descrição pedia para "subir o ponteiro", o que não vale no toque; virou "As fichas que você criar ficam guardadas aqui, por gaveta."
+- Não conferido: movimento reduzido no navegador (o kernel lê `prefers-reduced-motion` e pousa as molas na hora) e toque real (sem ponteiro, a figura fica no repouso).
+
+## Onda 5 e fechamento (2026-12-18)
+- `docs/css/motion.md` reescrito: o que anima (overlay, indicação de estado, fora do perfil), o que fica parado e por quê, tokens novos, desvio do modal de 700ms (D1), nota do `--w-ease-spring` (D4) e exceções `stroke-dasharray`, `flex` e `grid-template-columns` (D6). Cabeçalho do `motion.css` aponta para a doc.
+- Portões finais, suíte inteira: `style:check`, `type-check`, `test` (93 arquivos, 1262 testes), `meta:check`, `docs:check`, `lint` (0 erros), `build`, `docs:build` (sem link morto) e `yarn --cwd playground build`: todos passam. Nenhum build gerou arquivo versionado.
+- Fica para o release: versão 2.14.0 (minor: aba e paleta param por padrão, D2/D3). `yarn release` e push não rodaram; o push dispara a publicação da doc.
