@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import Button from 'primevue/button'
 import {
   WCountUp,
+  WEmptyState,
   WDock,
   WFrequencyDots,
   WOccupancyRing,
@@ -11,6 +12,7 @@ import {
   WSplitBar,
   WStackDrawer,
 } from '@wgalleti/primevue-components'
+import HairlineFigure from '../components/HairlineFigure.vue'
 import type { StackDrawerItem } from '@wgalleti/primevue-components'
 
 const dia = (h: number, m = 0) => new Date(2026, 11, 7, h, m)
@@ -71,6 +73,18 @@ const comando = ref('')
       @select="(e) => (comando = `Aula: ${e.title}`)"
     />
     <p>{{ comando }}</p>
+
+    <section class="flex flex-col gap-4">
+      <h2 class="text-xl font-bold">Estado vazio com figura viva</h2>
+      <WEmptyState
+        title="Nenhuma ficha arquivada"
+        description="As fichas que você criar ficam guardadas aqui, por gaveta."
+        action-label="Nova ficha"
+        action-icon="pi pi-plus"
+      >
+        <template #illustration><HairlineFigure /></template>
+      </WEmptyState>
+    </section>
 
     <Button label="Abrir gaveta" @click="abrir" />
     <WStackDrawer v-model:visible="aberta" :stack="pilha" root-label="Alunos" @navigate="voltar">
