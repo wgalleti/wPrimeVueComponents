@@ -297,6 +297,19 @@ const vFocusMarker = {
   },
 }
 
+/**
+ * O rastro `autofocus` acompanha o campo onde a pessoa já está. O Dialog só chama o
+ * `focus()` quando termina de entrar; se a pessoa já clicou e digitou noutro campo
+ * durante a entrada, o foco voltaria ao primeiro campo e fecharia a lista que ela abriu.
+ */
+function onFocusIn(e: FocusEvent): void {
+  const alvo = e.target
+  if (!(alvo instanceof HTMLElement) || !alvo.matches('input, textarea')) return
+  if (alvo.hasAttribute('autofocus')) return
+  rootEl.value?.querySelectorAll('[autofocus]').forEach((el) => el.removeAttribute('autofocus'))
+  alvo.setAttribute('autofocus', '')
+}
+
 // --- Mask format conversion (PrimeVue InputMask -> maska) ---
 
 function convertMask(mask?: string): string | undefined {
@@ -694,7 +707,7 @@ defineExpose({ validateAll, clearErrors })
 </script>
 
 <template>
-  <div ref="rootEl" class="w-crud-form">
+  <div ref="rootEl" class="w-crud-form" @focusin="onFocusIn">
     <div v-for="group in groupedFields" :key="group.id" class="w-crud-form-group">
       <div v-if="group.title" class="w-crud-form-group-header">
         <h3 class="w-crud-form-group-title">{{ group.title }}</h3>

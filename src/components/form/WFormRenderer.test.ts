@@ -291,6 +291,20 @@ describe('WFormRenderer — marca do foco inicial', () => {
     expect(inputs[0].attributes('autofocus')).toBeUndefined()
     expect(inputs[1].attributes('autofocus')).toBeDefined()
   })
+
+  it('a marca segue o campo onde a pessoa já entrou (o Dialog não a tira de lá ao assentar)', async () => {
+    const w = montar(
+      [
+        { field: 'plantas_metro', label: 'Plantas', type: 'number' },
+        { field: 'germinacao', label: 'Germinação', type: 'number' },
+      ],
+      { plantas_metro: null, germinacao: null },
+    )
+    const inputs = w.findAll('input')
+    await inputs[1].trigger('focusin')
+    expect(inputs[0].attributes('autofocus')).toBeUndefined()
+    expect(inputs[1].attributes('autofocus')).toBeDefined()
+  })
 })
 
 // ---------------------------------------------------------------------------
