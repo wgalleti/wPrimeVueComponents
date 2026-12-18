@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.15.0](https://github.com/wgalleti/wPrimeVueComponents/compare/v2.14.0...v2.15.0) (2026-12-18)
+
+### Funcionalidades
+
+* **ui:** add data-w-motion to turn on the suite motion without the fluent look ([5e5e0a8](https://github.com/wgalleti/wPrimeVueComponents/commit/5e5e0a82a4c37332af8fc015549a768b367d6dac))
 ## [2.14.0](https://github.com/wgalleti/wPrimeVueComponents/compare/v2.13.0...v2.14.0) (2026-12-18)
 
 ### Funcionalidades
