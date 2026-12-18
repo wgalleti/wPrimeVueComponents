@@ -11,13 +11,20 @@ estão listadas em [Exceções declaradas](#excecoes-declaradas).
 
 ::: tip Opt-in
 As regras sobre diálogo, gaveta, overlay, toast, botão e realces de "salvo" só valem com o perfil
-visual novo (`<html data-w-look="fluent">`, ver [Visual](/guide/visual)). Sem ele, o PrimeVue
+visual novo (`<html data-w-look="fluent">`, ver [Visual](/guide/visual)) ou com
+`<html data-w-motion="on">`, que liga só o movimento e mantém o visual clássico (raio, sombra,
+zebrado, cabeçalho da tabela e altura dos campos não mudam). Sem nenhum dos dois, o PrimeVue
 anima como sempre e as classes de realce ficam inertes.
+
+```ts
+// main.ts, antes da primeira pintura: só o movimento, sem o visual fluent
+document.documentElement.dataset.wMotion = 'on'
+```
 :::
 
 ## O que anima, e por quê
 
-### Overlays e retorno ao gesto (perfil fluent)
+### Overlays e retorno ao gesto (perfil fluent ou `data-w-motion`)
 
 | Elemento | Classe | Efeito | Entrada | Saída | Propósito |
 |---|---|---|---|---|---|
@@ -27,7 +34,7 @@ anima como sempre e as classes de realce ficam inertes.
 | Toast | `.p-toast-message-enter-*` | opacidade + sobe `--w-space-3` | `--w-motion` | a do PrimeVue | indicação de estado |
 | Botão | `.p-button:active` | afunda até `--w-scale-press` | `--w-motion-fast` | imediata | retorno ao gesto |
 
-### Indicação de estado (perfil fluent)
+### Indicação de estado (perfil fluent ou `data-w-motion`)
 
 | Elemento | Classe | Efeito | Duração | Quando |
 |---|---|---|---|---|

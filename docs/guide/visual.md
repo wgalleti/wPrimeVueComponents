@@ -11,6 +11,16 @@ document.documentElement.dataset.wLook = 'fluent'
 
 Ou direto no HTML: `<html data-w-look="fluent">`. Para voltar ao padrão, remova o atributo. Funciona junto com `data-density="compact"` (a densidade vence nos controles).
 
+## Só o movimento
+
+Quem quer o movimento do perfil (diálogo subindo, gaveta, overlay, toast, botão, realces de "salvo") sem mudar raio, sombra, zebrado nem cabeçalho da tabela liga `data-w-motion`:
+
+```ts
+document.documentElement.dataset.wMotion = 'on'
+```
+
+Detalhes em [Movimento](/css/motion).
+
 ## O que o perfil muda
 
 | Token | Padrão | Fluent |

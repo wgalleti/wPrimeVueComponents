@@ -16,9 +16,10 @@
    Movimento reduzido: o bloco comum fica só com opacidade (ajuda a entender);
    deslocamento e escala só entram em `no-preference`.
    Opt-in: as regras sobre overlays e botões do PrimeVue só valem com o perfil
-   `<html data-w-look="fluent">` (o visual clássico não muda num minor). As classes
-   de realce (`.w-row--flash`, `.w-crud-card--flash`, `.w-progress-flow__step--arrived`)
-   também só animam no perfil fluent (no clássico ficam inertes).
+   `<html data-w-look="fluent">` ou com `<html data-w-motion="on">`, que liga só o
+   movimento e mantém o visual clássico (o visual clássico não muda num minor). As
+   classes de realce (`.w-row--flash`, `.w-crud-card--flash`,
+   `.w-progress-flow__step--arrived`) seguem a mesma chave (sem ela ficam inertes).
    Desligar tudo: `--w-motion-fast`/`--w-motion` em 0s no app.
    ============================================================================= */
 
@@ -26,20 +27,20 @@
 
 /* Diálogo, gaveta, overlay ancorado (Select, AutoComplete, DatePicker, Menu,
    TieredMenu, ContextMenu, Popover) e entrada do Toast. */
-html[data-w-look='fluent'] .p-dialog-enter-active,
-html[data-w-look='fluent'] .p-dialog-leave-active,
-html[data-w-look='fluent'] .p-drawer-enter-active,
-html[data-w-look='fluent'] .p-drawer-leave-active,
-html[data-w-look='fluent'] .p-anchored-overlay-enter-active,
-html[data-w-look='fluent'] .p-anchored-overlay-leave-active,
-html[data-w-look='fluent'] .p-toast-message-enter-active {
+html:is([data-w-look='fluent'], [data-w-motion='on']) .p-dialog-enter-active,
+html:is([data-w-look='fluent'], [data-w-motion='on']) .p-dialog-leave-active,
+html:is([data-w-look='fluent'], [data-w-motion='on']) .p-drawer-enter-active,
+html:is([data-w-look='fluent'], [data-w-motion='on']) .p-drawer-leave-active,
+html:is([data-w-look='fluent'], [data-w-motion='on']) .p-anchored-overlay-enter-active,
+html:is([data-w-look='fluent'], [data-w-motion='on']) .p-anchored-overlay-leave-active,
+html:is([data-w-look='fluent'], [data-w-motion='on']) .p-toast-message-enter-active {
   animation: none;
 }
 
-html[data-w-look='fluent'] .p-dialog-enter-active,
-html[data-w-look='fluent'] .p-drawer-enter-active,
-html[data-w-look='fluent'] .p-anchored-overlay-enter-active,
-html[data-w-look='fluent'] .p-toast-message-enter-active {
+html:is([data-w-look='fluent'], [data-w-motion='on']) .p-dialog-enter-active,
+html:is([data-w-look='fluent'], [data-w-motion='on']) .p-drawer-enter-active,
+html:is([data-w-look='fluent'], [data-w-motion='on']) .p-anchored-overlay-enter-active,
+html:is([data-w-look='fluent'], [data-w-motion='on']) .p-toast-message-enter-active {
   transition:
     opacity var(--w-motion) var(--w-ease-out),
     transform var(--w-motion) var(--w-ease-out);
@@ -48,28 +49,28 @@ html[data-w-look='fluent'] .p-toast-message-enter-active {
 /* Modal: sobe de baixo da tela e assenta no centro, como uma folha. Curva longa e
    desacelerada (sem rebote) para o trajeto ficar suave e limpo; a opacidade chega antes
    do fim do trajeto, então o modal nunca "aparece" no meio do caminho. */
-html[data-w-look='fluent'] .p-dialog-enter-active {
+html:is([data-w-look='fluent'], [data-w-motion='on']) .p-dialog-enter-active {
   transition:
     opacity var(--w-motion-slow) var(--w-ease-out),
     transform var(--w-motion-modal) var(--w-ease-sheet);
 }
 
 /* Saída mais curta que a entrada: o sistema responde rápido (fechar, dispensar). */
-html[data-w-look='fluent'] .p-dialog-leave-active,
-html[data-w-look='fluent'] .p-drawer-leave-active,
-html[data-w-look='fluent'] .p-anchored-overlay-leave-active {
+html:is([data-w-look='fluent'], [data-w-motion='on']) .p-dialog-leave-active,
+html:is([data-w-look='fluent'], [data-w-motion='on']) .p-drawer-leave-active,
+html:is([data-w-look='fluent'], [data-w-motion='on']) .p-anchored-overlay-leave-active {
   transition:
     opacity var(--w-motion-fast) var(--w-ease),
     transform var(--w-motion-fast) var(--w-ease);
 }
 
-html[data-w-look='fluent'] .p-dialog-enter-from,
-html[data-w-look='fluent'] .p-dialog-leave-to,
-html[data-w-look='fluent'] .p-drawer-enter-from,
-html[data-w-look='fluent'] .p-drawer-leave-to,
-html[data-w-look='fluent'] .p-anchored-overlay-enter-from,
-html[data-w-look='fluent'] .p-anchored-overlay-leave-to,
-html[data-w-look='fluent'] .p-toast-message-enter-from {
+html:is([data-w-look='fluent'], [data-w-motion='on']) .p-dialog-enter-from,
+html:is([data-w-look='fluent'], [data-w-motion='on']) .p-dialog-leave-to,
+html:is([data-w-look='fluent'], [data-w-motion='on']) .p-drawer-enter-from,
+html:is([data-w-look='fluent'], [data-w-motion='on']) .p-drawer-leave-to,
+html:is([data-w-look='fluent'], [data-w-motion='on']) .p-anchored-overlay-enter-from,
+html:is([data-w-look='fluent'], [data-w-motion='on']) .p-anchored-overlay-leave-to,
+html:is([data-w-look='fluent'], [data-w-motion='on']) .p-toast-message-enter-from {
   opacity: 0;
 }
 
@@ -82,70 +83,70 @@ html[data-w-look='fluent'] .p-toast-message-enter-from {
   }
 }
 
-html[data-w-look='fluent'] .w-fade-in,
-html[data-w-look='fluent'] .w-kpi-card--arrived > :not(.w-kpi-card__veil, .w-kpi-card__loading) {
+html:is([data-w-look='fluent'], [data-w-motion='on']) .w-fade-in,
+html:is([data-w-look='fluent'], [data-w-motion='on']) .w-kpi-card--arrived > :not(.w-kpi-card__veil, .w-kpi-card__loading) {
   animation: w-fade-in var(--w-motion) var(--w-ease-out) both;
 }
 
 /* ---- Deslocamento e escala: só sem preferência de movimento reduzido ---------- */
 @media (prefers-reduced-motion: no-preference) {
   /* Modal entra de baixo da tela (sem escala: o trajeto já diz de onde veio). */
-  html[data-w-look='fluent'] .p-dialog-enter-from {
+  html:is([data-w-look='fluent'], [data-w-motion='on']) .p-dialog-enter-from {
     transform: translateY(var(--w-modal-rise));
   }
 
   /* Na saída desce um trecho curto e some: fechar é rápido, sem refazer o trajeto. */
-  html[data-w-look='fluent'] .p-dialog-leave-to {
+  html:is([data-w-look='fluent'], [data-w-motion='on']) .p-dialog-leave-to {
     transform: translateY(var(--w-space-6));
   }
 
   /* Overlay ancorado cresce a partir do gatilho. A origem NÃO é declarada aqui: o
      `absolutePosition`/`relativePosition` do PrimeVue grava `style.transformOrigin`
      ("top" ou "bottom", conforme abriu para baixo ou para cima) inline no overlay. */
-  html[data-w-look='fluent'] .p-anchored-overlay-enter-from,
-  html[data-w-look='fluent'] .p-anchored-overlay-leave-to {
+  html:is([data-w-look='fluent'], [data-w-motion='on']) .p-anchored-overlay-enter-from,
+  html:is([data-w-look='fluent'], [data-w-motion='on']) .p-anchored-overlay-leave-to {
     transform: scale(var(--w-scale-enter));
   }
 
   /* Gaveta: continuidade espacial, sai por onde entrou. Move na tela: ease-in-out. */
-  html[data-w-look='fluent'] .p-drawer-enter-active {
+  html:is([data-w-look='fluent'], [data-w-motion='on']) .p-drawer-enter-active {
     transition-timing-function: var(--w-ease-in-out);
   }
 
-  html[data-w-look='fluent'] .p-drawer-left .p-drawer-enter-from,
-  html[data-w-look='fluent'] .p-drawer-left .p-drawer-leave-to {
+  html:is([data-w-look='fluent'], [data-w-motion='on']) .p-drawer-left .p-drawer-enter-from,
+  html:is([data-w-look='fluent'], [data-w-motion='on']) .p-drawer-left .p-drawer-leave-to {
     transform: translateX(-100%);
   }
 
-  html[data-w-look='fluent'] .p-drawer-right .p-drawer-enter-from,
-  html[data-w-look='fluent'] .p-drawer-right .p-drawer-leave-to {
+  html:is([data-w-look='fluent'], [data-w-motion='on']) .p-drawer-right .p-drawer-enter-from,
+  html:is([data-w-look='fluent'], [data-w-motion='on']) .p-drawer-right .p-drawer-leave-to {
     transform: translateX(100%);
   }
 
-  html[data-w-look='fluent'] .p-drawer-top .p-drawer-enter-from,
-  html[data-w-look='fluent'] .p-drawer-top .p-drawer-leave-to {
+  html:is([data-w-look='fluent'], [data-w-motion='on']) .p-drawer-top .p-drawer-enter-from,
+  html:is([data-w-look='fluent'], [data-w-motion='on']) .p-drawer-top .p-drawer-leave-to {
     transform: translateY(-100%);
   }
 
-  html[data-w-look='fluent'] .p-drawer-bottom .p-drawer-enter-from,
-  html[data-w-look='fluent'] .p-drawer-bottom .p-drawer-leave-to {
+  html:is([data-w-look='fluent'], [data-w-motion='on']) .p-drawer-bottom .p-drawer-enter-from,
+  html:is([data-w-look='fluent'], [data-w-motion='on']) .p-drawer-bottom .p-drawer-leave-to {
     transform: translateY(100%);
   }
 
-  html[data-w-look='fluent'] .p-drawer-full .p-drawer-enter-from,
-  html[data-w-look='fluent'] .p-drawer-full .p-drawer-leave-to {
+  html:is([data-w-look='fluent'], [data-w-motion='on']) .p-drawer-full .p-drawer-enter-from,
+  html:is([data-w-look='fluent'], [data-w-motion='on']) .p-drawer-full .p-drawer-leave-to {
     transform: scale(var(--w-scale-enter));
   }
 
   /* Toast: entra de cima, curto. A saída fica com a do PrimeVue (ela recolhe a
      altura e os vizinhos sobem sem pulo). */
-  html[data-w-look='fluent'] .p-toast-message-enter-from {
+  html:is([data-w-look='fluent'], [data-w-motion='on']) .p-toast-message-enter-from {
     transform: translateY(calc(var(--w-space-3) * -1));
   }
 
   /* Retorno ao gesto: o botão afunda no clique. Só a descida anima; a volta é
      imediata e preserva a transição de cor do tema. Vale também no toque. */
-  html[data-w-look='fluent'] .p-button:active:not(:disabled) {
+  html:is([data-w-look='fluent'], [data-w-motion='on']) .p-button:active:not(:disabled) {
     scale: var(--w-scale-press);
     transition: scale var(--w-motion-fast) var(--w-ease-out);
   }
@@ -154,8 +155,8 @@ html[data-w-look='fluent'] .w-kpi-card--arrived > :not(.w-kpi-card__veil, .w-kpi
      `.w-row--flash` ao <tr> (ou `.w-crud-card--flash` ao cartão) por um instante (some
      sozinho; a animação roda uma vez). O cartão tem fundo próprio e reaproveita o mesmo
      keyframe. Propósito: indicação de estado do próprio item, nunca da lista inteira. */
-  html[data-w-look='fluent'] .w-row--flash > td,
-  html[data-w-look='fluent'] .w-crud-card--flash {
+  html:is([data-w-look='fluent'], [data-w-motion='on']) .w-row--flash > td,
+  html:is([data-w-look='fluent'], [data-w-motion='on']) .w-crud-card--flash {
     animation: w-row-flash var(--w-motion-slow) var(--w-ease-out);
   }
 
@@ -167,7 +168,7 @@ html[data-w-look='fluent'] .w-kpi-card--arrived > :not(.w-kpi-card__veil, .w-kpi
 
   /* Passo que acabou de virar o atual no WProgressFlow: o marcador entra com escala e
      opacidade parciais até o natural. Só na troca (a classe nasce no watch), uma vez. */
-  html[data-w-look='fluent'] .w-progress-flow__step--arrived .w-progress-flow__marker {
+  html:is([data-w-look='fluent'], [data-w-motion='on']) .w-progress-flow__step--arrived .w-progress-flow__marker {
     animation: w-progress-arrive var(--w-motion-slow) var(--w-ease-out);
   }
 
