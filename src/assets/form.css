@@ -849,3 +849,8 @@ html[data-w-look='fluent'] .w-datepicker-panel,
 html[data-w-look='fluent'] .w-autocompletefk-toolbar {
   box-shadow: var(--w-shadow-md);
 }
+
+/* WImageCropper: o véu de ações aparece em fade (a regra vivia no <style> do SFC) */
+.w-imgcropper-actions {
+  transition: opacity var(--w-motion-fast) var(--w-ease);
+}

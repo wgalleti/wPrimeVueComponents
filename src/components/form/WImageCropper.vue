@@ -359,7 +359,6 @@ function confirmCrop() {
   padding: var(--w-space-1);
   background: color-mix(in oklch, #000 45%, transparent); /* véu sobre a foto */
   opacity: 0;
-  transition: opacity var(--w-motion-fast) var(--w-ease);
 }
 .w-imgcropper-preview:hover .w-imgcropper-actions,
 .w-imgcropper-preview:focus-within .w-imgcropper-actions {

@@ -851,7 +851,7 @@ watch(
 
 // Realce da linha recém-salva (`.w-row--flash`; só anima no perfil fluent). Sai depois de
 // FLASH_MS (= --w-motion-slow) ou no próximo save.
-const FLASH_MS = 400
+const FLASH_MS = 380
 const flashId = ref<unknown>(null)
 let flashTimer: ReturnType<typeof setTimeout> | undefined
 

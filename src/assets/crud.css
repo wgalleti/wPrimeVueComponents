@@ -335,7 +335,6 @@
   width: var(--w-progress); /* knob por instância: o renderer escreve a porcentagem */
   border-radius: inherit;
   background: var(--w-primary);
-  transition: width var(--w-motion) var(--w-ease);
 }
 
 .w-cell-progress__label {
@@ -988,8 +987,8 @@
   background: var(--w-surface);
   cursor: default;
   transition:
-    border-color 0.15s,
-    box-shadow 0.15s;
+    border-color var(--w-motion-fast) var(--w-ease),
+    box-shadow var(--w-motion-fast) var(--w-ease);
 }
 
 .w-crud-card:hover {
