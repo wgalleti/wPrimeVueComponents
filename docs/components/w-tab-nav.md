@@ -160,14 +160,17 @@ contêiner, o pane cresce com o conteúdo e o dialog centraliza no meio da pági
 
 ### Animação de entrada da página
 
-Cada pane entra com fade + leve deslocamento (o `v-show` alterna `display`, e a animação
-CSS reinicia sempre que o pane volta a ser renderizado — cobre a primeira abertura **e** a
-troca entre abas). Calibragem via CSS vars do app consumidor, com fallbacks locais:
+Troca de aba é ação frequente, então por padrão o pane **não anima**. O app devolve a entrada
+(fade + leve deslocamento) com `--tab-enter-duration: 380ms`, ou direto por
+`--w-tab-enter-duration`. O `v-show` alterna `display` e a animação CSS reinicia sempre que o
+pane volta a ser renderizado — cobre a primeira abertura **e** a troca entre abas.
 
 | Var | Default | Papel |
 |---|---|---|
-| `--w-tab-enter-duration` | `var(--motion-slow, 380ms)` | duração; `0s` desliga |
-| `--w-tab-enter-ease` | `var(--ease-spring, cubic-bezier(0.34, 1.4, 0.64, 1))` | curva da entrada |
+| `--w-tab-enter-duration` | `0s` | duração; troca de aba não anima, `380ms` devolve a entrada |
+| `--w-tab-enter-ease` | `var(--w-ease-out)` | curva da entrada |
+| `--w-tab-enter-shift` | `0.625rem` | quanto o painel sobe ao entrar |
+| `--w-tab-enter-scale` | `0.995` | escala de onde o painel parte |
 
 `prefers-reduced-motion: reduce` desativa a animação automaticamente.
 

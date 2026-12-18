@@ -300,6 +300,13 @@
   --w-ease-sheet: var(--ease-sheet, cubic-bezier(0.5, 1, 0.89, 1)); /* folha que sobe: ease-out suave (quad), o trajeto fica visível, sem rebote */
   --w-modal-rise: var(--modal-rise, 40vh); /* modal parte de baixo da tela */
   --w-motion-modal: var(--motion-modal, 700ms); /* trajeto do modal de baixo até o centro */
+  /* Troca de aba: parada por padrão (o que se vê cem vezes por dia não anima). O app que quiser
+     a entrada do painel de volta declara --tab-enter-duration: 380ms. */
+  --w-tab-enter-duration: var(--tab-enter-duration, 0s);
+  --w-tab-enter-ease: var(--tab-enter-ease, var(--w-ease-out));
+  --w-tab-enter-shift: var(--tab-enter-shift, 0.625rem); /* o painel sobe isto ao entrar */
+  --w-tab-enter-scale: var(--tab-enter-scale, 0.995);
+  --w-glyph-swap-scale: var(--glyph-swap-scale, 0.9); /* troca de ícone: parte de 90%, nunca de muito menor */
 
   /* ---- Derivados da suíte (já existiam; agora sobre o vocabulário --w-) -- */
   /* Faixa do zebrado: tint do primário, relativo ao fundo. É color-mix com

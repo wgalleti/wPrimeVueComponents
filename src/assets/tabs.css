@@ -375,18 +375,18 @@
      qualquer z-index ≥ 1. */
   z-index: 0;
   isolation: isolate;
-  /* Entrada da página: o v-show alterna display e a animação reinicia sempre
-     que o pane volta a ser renderizado — cobre a primeira abertura E a troca
-     entre abas. Calibrável pelos tokens do app consumidor (fallbacks locais);
-     desligue com `--w-tab-enter-duration: 0s`. */
-  animation: w-tab-enter var(--w-tab-enter-duration, var(--w-motion-slow))
-    var(--w-tab-enter-ease, var(--w-ease-spring)) backwards;
+  /* Entrada da página: troca de aba é ação frequente, então o padrão é PARADO
+     (duração 0s). O app devolve a entrada com `--tab-enter-duration: 380ms`
+     (token curto do app) ou `--w-tab-enter-duration`; o v-show alterna display
+     e a animação reinicia a cada troca. Com 0s o fill `backwards` não segura o
+     `from`: o painel nasce com opacidade 1. */
+  animation: w-tab-enter var(--w-tab-enter-duration) var(--w-tab-enter-ease) backwards;
 }
 
 @keyframes w-tab-enter {
   from {
     opacity: 0;
-    transform: translateY(0.625rem) scale(0.995);
+    transform: translateY(var(--w-tab-enter-shift)) scale(var(--w-tab-enter-scale));
   }
   to {
     opacity: 1;
